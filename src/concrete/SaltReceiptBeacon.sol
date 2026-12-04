@@ -3,8 +3,8 @@
 pragma solidity =0.8.25;
 
 import {UpgradeableBeacon} from "@openzeppelin-contracts-5.7.0/proxy/beacon/UpgradeableBeacon.sol";
-import {LibSaltDeploy} from "../generated/LibSaltDeploy.sol";
+import {LibSaltReceiptDeploy} from "../lib/LibSaltReceiptDeploy.sol";
 import {LibSaltConfig} from "../lib/LibSaltConfig.sol";
 
 /// @notice The owner must never call `renounceOwnership`.
-contract SaltReceiptBeacon is UpgradeableBeacon(LibSaltDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS, LibSaltConfig.beaconInitialOwner()) {}
+contract SaltReceiptBeacon is UpgradeableBeacon(LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS, LibSaltConfig.beaconInitialOwner()) {}
