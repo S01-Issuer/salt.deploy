@@ -9,7 +9,7 @@ out = 'out'
 
 solc = "0.8.25"
 optimizer = true
-optimizer_runs = 100000
+optimizer_runs = 183
 
 evm_version = "cancun"
 
