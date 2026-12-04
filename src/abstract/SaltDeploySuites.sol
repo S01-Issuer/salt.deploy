@@ -10,7 +10,6 @@ import {
     RainDeploySuitesBase
 } from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
 import {ExternalDeployment} from "rain-deploy-0.1.47/src/abstract/RainDeployDeclarationChecks.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.47/src/lib/LibRainDeployDeclaration.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.47/src/lib/LibRainDeployZoltuMechanism.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.47/src/lib/LibRegistryAuthority.sol";
