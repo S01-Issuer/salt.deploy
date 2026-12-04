@@ -75,13 +75,22 @@ contract Build is BuildScript, SaltDeploySuites {
 
     /// @inheritdoc BuildScript
     function regenerateSnapshots() internal override {
-        // The beacon constructors resolve their owner from the registry; generated code depends on no bound value.
+        // Beacon owner and clone admin are resolved from the registry at construction; no generated code depends on the bound value.
         vm.etch(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE);
         vm.prank(LibRegistryAuthority.ROOT_AUTHORITY);
         IConfigRegistryV5(CONFIG_REGISTRY_ADDRESS)
             .registerV5(
                 LibRegistryAuthority.ROOT_AUTHORITY,
                 LibSaltConfig.BEACON_INITIAL_OWNER_NAME,
+                "address",
+                abi.encode(address(1)),
+                ""
+            );
+        vm.prank(LibRegistryAuthority.ROOT_AUTHORITY);
+        IConfigRegistryV5(CONFIG_REGISTRY_ADDRESS)
+            .registerV5(
+                LibRegistryAuthority.ROOT_AUTHORITY,
+                LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME,
                 "address",
                 abi.encode(address(1)),
                 ""

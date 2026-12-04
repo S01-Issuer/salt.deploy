@@ -10,6 +10,8 @@ out = 'out'
 solc = "0.8.25"
 optimizer = true
 optimizer_runs = 183
+# `script/Build.sol` concatenates whole bytecode constants, which exceeds the default script gas limit.
+gas_limit = "18446744073709551615"
 
 evm_version = "cancun"
 
@@ -23,6 +25,10 @@ fs_permissions = [
   { access = "read-write", path = "./src" },
 ]
 libs = ["dependencies"]
+remappings = [
+  # OpenZeppelin upgradeable imports unversioned paths: OpenZeppelin/openzeppelin-contracts-upgradeable#232
+  "@openzeppelin/contracts/=dependencies/@openzeppelin-contracts-5.7.0/",
+]
 
 # Snapshot pins move with any source edit, so they would score every mutant killed.
 [profile.mutation]
@@ -40,6 +46,13 @@ forge-std = "1.17.0"
 "rain-solmem" = "0.1.28"
 "@openzeppelin-contracts" = "5.7.0"
 "@openzeppelin-contracts-upgradeable" = "5.7.0"
+"rain-extrospection" = "0.1.33"
+"rain-lib-memkv" = "0.2.0"
+"rain-math-fixedpoint" = "0.2.6"
+"rain-math-float" = "0.3.13"
+"rain-verify-interface" = "0.1.0"
+"safe-global-safe-smart-account" = "1.4.1-3"
+"solady" = "0.1.26"
 
 [soldeer]
 recursive_deps = false

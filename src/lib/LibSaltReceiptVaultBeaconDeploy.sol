@@ -9,6 +9,11 @@ import {
     BYTECODE_HASH as SALT_RECEIPT_VAULT_BEACON_HASH
 } from "../generated/candidate/SaltReceiptVaultBeacon.sol";
 
+/// @title LibSaltReceiptVaultBeaconDeploy
+/// @notice The deterministic Zoltu deploy address and code hash of
+/// `SaltReceiptVaultBeacon`, aliased from its generated snapshot so that snapshot stays the
+/// single source of truth. The import path never moves, so consumers are
+/// unaffected by which snapshot it names.
 library LibSaltReceiptVaultBeaconDeploy {
     address constant SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS = SALT_RECEIPT_VAULT_BEACON_ADDR;
     bytes32 constant SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH = SALT_RECEIPT_VAULT_BEACON_HASH;
