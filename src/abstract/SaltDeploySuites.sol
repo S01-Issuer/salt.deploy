@@ -55,6 +55,10 @@ import {
     CREATION_CODE as SALT_AUTHORIZER_CREATION_CODE,
     RUNTIME_CODE as SALT_AUTHORIZER_RUNTIME_CODE
 } from "../generated/candidate/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS,
+    RUNTIME_CODE as SALT_AUTHORIZER_CLONE_RUNTIME_CODE
+} from "../generated/candidate/SaltAuthorizerClone.sol";
 import {RUNTIME_CODE as SALT_TOKEN_PROXY_RUNTIME_CODE} from "../generated/SaltTokenProxy.sol";
 import {LibSaltReceiptVaultDeploy} from "../lib/LibSaltReceiptVaultDeploy.sol";
 import {LibSaltReceiptDeploy} from "../lib/LibSaltReceiptDeploy.sol";
@@ -282,17 +286,27 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             beaconPerNetwork: params.beaconPerNetwork,
             data: params.data,
             salt: params.salt,
-            dependencies: three(
-                CLONE_FACTORY_ADDRESS,
-                CLONE_FACTORY_RUNTIME_CODE,
-                CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_RUNTIME_CODE,
-                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-                SALT_RECEIPT_VAULT_RUNTIME_CODE
-            ),
+            dependencies: tokenDependencies(),
             runtimeCode: SALT_TOKEN_PROXY_RUNTIME_CODE
         });
         return suites;
+    }
+
+    /// What the token's `initialize` calls: the factory and registry, the receipt beacon it binds the receipt to, and
+    /// the authoriser clone the RBAC binding names.
+    function tokenDependencies() internal pure returns (DeployDependency[] memory) {
+        DeployDependency[] memory dependencies = new DeployDependency[](4);
+        dependencies[0] = DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, runtimeCode: CLONE_FACTORY_RUNTIME_CODE});
+        dependencies[1] =
+            DeployDependency({deployedAddress: CONFIG_REGISTRY_ADDRESS, runtimeCode: CONFIG_REGISTRY_RUNTIME_CODE});
+        dependencies[2] = DeployDependency({
+            deployedAddress: LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS,
+            runtimeCode: SALT_RECEIPT_BEACON_RUNTIME_CODE
+        });
+        dependencies[3] = DeployDependency({
+            deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, runtimeCode: SALT_AUTHORIZER_CLONE_RUNTIME_CODE
+        });
+        return dependencies;
     }
 
     function zoltu(
@@ -335,18 +349,6 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         DeployDependency[] memory dependencies = new DeployDependency[](2);
         dependencies[0] = DeployDependency({deployedAddress: a, runtimeCode: aCode});
         dependencies[1] = DeployDependency({deployedAddress: b, runtimeCode: bCode});
-        return dependencies;
-    }
-
-    function three(address a, bytes memory aCode, address b, bytes memory bCode, address c, bytes memory cCode)
-        internal
-        pure
-        returns (DeployDependency[] memory)
-    {
-        DeployDependency[] memory dependencies = new DeployDependency[](3);
-        dependencies[0] = DeployDependency({deployedAddress: a, runtimeCode: aCode});
-        dependencies[1] = DeployDependency({deployedAddress: b, runtimeCode: bCode});
-        dependencies[2] = DeployDependency({deployedAddress: c, runtimeCode: cCode});
         return dependencies;
     }
 }
