@@ -24,6 +24,10 @@ fs_permissions = [
 ]
 libs = ["dependencies"]
 
+# Snapshot pins move with any source edit, so they would score every mutant killed.
+[profile.mutation]
+no_match_contract = "SaltDeploySnapshotTest"
+
 [dependencies]
 forge-std = "1.17.0"
 "rain-deploy" = "0.1.47"
