@@ -25,12 +25,7 @@ import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.15/src/generated/0_1_15/CloneFactory.sol";
-import {
-    DEPLOYED_ADDRESS as CLONE_FACTORY_V8_ADDRESS,
-    RUNTIME_CODE as CLONE_FACTORY_V8_RUNTIME_CODE,
-    BYTECODE_HASH as CLONE_FACTORY_V8_CODEHASH
-} from "rain-factory-deploy-0.2.15/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.15/src/generated/candidate/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE,
@@ -106,11 +101,9 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
 
     /// Dependencies no suite deploys.
     function externalDeployments() internal pure returns (ExternalDeployment[] memory) {
-        ExternalDeployment[] memory externals = new ExternalDeployment[](3);
+        ExternalDeployment[] memory externals = new ExternalDeployment[](2);
         externals[0] = ExternalDeployment({deployedAddress: CLONE_FACTORY_ADDRESS, codeHash: CLONE_FACTORY_CODEHASH});
         externals[1] =
-            ExternalDeployment({deployedAddress: CLONE_FACTORY_V8_ADDRESS, codeHash: CLONE_FACTORY_V8_CODEHASH});
-        externals[2] =
             ExternalDeployment({deployedAddress: CONFIG_REGISTRY_ADDRESS, codeHash: CONFIG_REGISTRY_CODEHASH});
         return externals;
     }
@@ -133,7 +126,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH,
             SALT_RECEIPT_VAULT_RUNTIME_CODE,
             RECEIPT_VAULT_PATH,
-            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_V8_ADDRESS, CLONE_FACTORY_V8_RUNTIME_CODE)
+            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE)
         );
     }
 
@@ -261,7 +254,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         returns (RegistryBeaconProxyParams memory)
     {
         return RegistryBeaconProxyParams({
-            factory: CLONE_FACTORY_V8_ADDRESS,
+            factory: CLONE_FACTORY_ADDRESS,
             registry: CONFIG_REGISTRY_ADDRESS,
             authority: LibRegistryAuthority.ROOT_AUTHORITY,
             beaconName: LibSaltConfig.VAULT_BEACON_NAME,
@@ -290,8 +283,8 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             data: params.data,
             salt: params.salt,
             dependencies: three(
-                CLONE_FACTORY_V8_ADDRESS,
-                CLONE_FACTORY_V8_RUNTIME_CODE,
+                CLONE_FACTORY_ADDRESS,
+                CLONE_FACTORY_RUNTIME_CODE,
                 CONFIG_REGISTRY_ADDRESS,
                 CONFIG_REGISTRY_RUNTIME_CODE,
                 LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
