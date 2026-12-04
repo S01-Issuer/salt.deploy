@@ -16,7 +16,9 @@ import {LibSaltReceiptVaultBeaconReleased} from "./LibSaltReceiptVaultBeaconRele
 
 import {LibSaltReceiptBeaconReleased} from "./LibSaltReceiptBeaconReleased.sol";
 
-import {LibSaltOffchainAssetReceiptVaultAuthorizerV1Released} from "./LibSaltOffchainAssetReceiptVaultAuthorizerV1Released.sol";
+import {
+    LibSaltOffchainAssetReceiptVaultAuthorizerV1Released
+} from "./LibSaltOffchainAssetReceiptVaultAuthorizerV1Released.sol";
 
 import {LibSaltAuthorizerCloneReleased} from "./LibSaltAuthorizerCloneReleased.sol";
 

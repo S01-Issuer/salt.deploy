@@ -7,7 +7,9 @@ import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
 } from "rain-vats-0.2.27/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
-import {LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy} from "./LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.sol";
+import {
+    LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy
+} from "./LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 
 bytes32 constant SALT_AUTHORISER_CLONE_SALT = keccak256("salt.authoriser.v1");

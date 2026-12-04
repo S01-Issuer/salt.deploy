@@ -7,4 +7,6 @@ import {LibSaltReceiptVaultDeploy} from "../lib/LibSaltReceiptVaultDeploy.sol";
 import {LibSaltConfig} from "../lib/LibSaltConfig.sol";
 
 /// @notice The owner must never call `renounceOwnership`.
-contract SaltReceiptVaultBeacon is UpgradeableBeacon(LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS, LibSaltConfig.beaconInitialOwner()) {}
+contract SaltReceiptVaultBeacon is
+    UpgradeableBeacon(LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS, LibSaltConfig.beaconInitialOwner())
+{}

@@ -60,7 +60,9 @@ import {LibSaltReceiptVaultDeploy} from "../lib/LibSaltReceiptVaultDeploy.sol";
 import {LibSaltReceiptDeploy} from "../lib/LibSaltReceiptDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../lib/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltReceiptBeaconDeploy} from "../lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy} from "../lib/LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.sol";
+import {
+    LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy
+} from "../lib/LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../lib/LibSaltConfig.sol";
 import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
@@ -126,7 +128,9 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH,
             SALT_RECEIPT_VAULT_RUNTIME_CODE,
             RECEIPT_VAULT_PATH,
-            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE)
+            two(
+                CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE
+            )
         );
     }
 
@@ -265,11 +269,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         });
     }
 
-    function tokenSuites(DeployDeclaration memory declared)
-        internal
-        pure
-        returns (RegistryBeaconProxyDeploy[] memory)
-    {
+    function tokenSuites(DeployDeclaration memory declared) internal pure returns (RegistryBeaconProxyDeploy[] memory) {
         RegistryBeaconProxyParams memory params =
             tokenParams(LibCloneCandidates.chainIds(declared), SALT_TOKEN_PROXY_RUNTIME_CODE);
         RegistryBeaconProxyDeploy[] memory suites = new RegistryBeaconProxyDeploy[](1);
