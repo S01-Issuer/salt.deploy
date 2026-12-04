@@ -1,0 +1,77 @@
+[external.package]
+name = "salt-deploy"
+version = "0.0.0"
+
+[profile.default]
+src = 'src'
+test = 'test'
+out = 'out'
+
+solc = "0.8.25"
+optimizer = true
+optimizer_runs = 100000
+
+evm_version = "cancun"
+
+bytecode_hash = "none"
+cbor_metadata = false
+
+fs_permissions = [
+  { access = "read", path = "./foundry.toml" },
+  { access = "read", path = "./.env.example" },
+  { access = "read-write", path = "./.staged-config" },
+  { access = "read-write", path = "./src" },
+]
+libs = ["dependencies"]
+
+[dependencies]
+forge-std = "1.17.0"
+"rain-deploy" = "0.1.47"
+"rain-factory" = "0.2.24"
+"rain-factory-deploy" = "0.2.15"
+"rain-vats" = "0.2.27"
+"rain-metadata" = "0.1.46"
+"rain-sol-codegen" = "0.1.39"
+"rain-string" = "0.3.11"
+"rain-solmem" = "0.1.28"
+"@openzeppelin-contracts" = "5.7.0"
+"@openzeppelin-contracts-upgradeable" = "5.7.0"
+
+[soldeer]
+recursive_deps = false
+
+# rain-deploy:generated:rpc_endpoints:begin
+[rpc_endpoints]
+arbitrum = "${ARBITRUM_RPC_URL}"
+base = "${BASE_RPC_URL}"
+base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
+bsc = "${BSC_RPC_URL}"
+ethereum = "${ETHEREUM_RPC_URL}"
+flare = "${FLARE_RPC_URL}"
+hyperevm = "${HYPEREVM_RPC_URL}"
+polygon = "${POLYGON_RPC_URL}"
+robinhood = "${ROBINHOOD_RPC_URL}"
+zerog = "${ZEROG_RPC_URL}"
+# rain-deploy:generated:rpc_endpoints:end
+
+# `rainix-manual-sol-artifacts` passes `--verify` by default and exports exactly
+# these variable names. Generated with `[rpc_endpoints]`, from the same
+# declaration, so the two cannot name different networks.
+#
+# Robinhood Chain (4663) is not indexed by Etherscan V2; its entry points at its
+# Blockscout. That explorer has rejected non-browser clients, so if `--verify`
+# fails there, verify afterwards through Sourcify: `forge verify-contract
+# --verifier sourcify --chain 4663 ...`.
+# rain-deploy:generated:etherscan:begin
+[etherscan]
+arbitrum = { key = "${CI_DEPLOY_ARBITRUM_ETHERSCAN_API_KEY}", chain = 42161 }
+base = { key = "${CI_DEPLOY_BASE_ETHERSCAN_API_KEY}", chain = 8453 }
+base_sepolia = { key = "${CI_DEPLOY_BASE_SEPOLIA_ETHERSCAN_API_KEY}", chain = 84532 }
+bsc = { key = "${CI_DEPLOY_BSC_ETHERSCAN_API_KEY}", chain = 56 }
+ethereum = { key = "${CI_DEPLOY_ETHEREUM_ETHERSCAN_API_KEY}", chain = 1 }
+flare = { key = "${CI_DEPLOY_FLARE_ETHERSCAN_API_KEY}", chain = 14 }
+hyperevm = { key = "${CI_DEPLOY_HYPEREVM_ETHERSCAN_API_KEY}", chain = 999 }
+polygon = { key = "${CI_DEPLOY_POLYGON_ETHERSCAN_API_KEY}", chain = 137 }
+robinhood = { key = "${CI_DEPLOY_ROBINHOOD_ETHERSCAN_API_KEY}", chain = 4663, url = "https://robinhoodchain.blockscout.com/api" }
+zerog = { key = "${CI_DEPLOY_ZEROG_ETHERSCAN_API_KEY}", chain = 16661, url = "https://chainscan.0g.ai/open/api" }
+# rain-deploy:generated:etherscan:end
