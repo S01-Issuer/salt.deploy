@@ -72,9 +72,10 @@ library LibSaltMigrations {
     /// @param migration The migration.
     function assertRecorded(bytes32 migration) internal view {
         uint256 record = applied(migration);
+        // slither-disable-start timestamp
         // forge-lint: disable-next-line(block-timestamp)
-        // slither-disable-next-line timestamp
         if (record != block.timestamp) revert RecordMismatch(migration, block.timestamp, record);
+        // slither-disable-end timestamp
         bytes32 lineHead = head();
         if (lineHead != migration) revert LineHeadMismatch(lineHead);
     }
