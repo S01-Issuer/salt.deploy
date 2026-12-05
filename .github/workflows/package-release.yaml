@@ -6,10 +6,7 @@ on:
       - sol-v*
 jobs:
   release:
-    # `rainix-tag-release`'s `release` job declares `contents: write` (the
-    # GitHub release + tag), and a called workflow can only narrow the token it
-    # is handed, never widen it. Declared here rather than left to the
-    # repository default, so the run cannot end in `startup_failure` on a repo
+    # A called workflow can only narrow its token, and rainix-tag-release needs `contents: write` for the release + tag.
     permissions:
       contents: write
     uses: rainlanguage/rainix/.github/workflows/rainix-tag-release.yaml@main
