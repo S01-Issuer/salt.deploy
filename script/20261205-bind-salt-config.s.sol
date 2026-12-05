@@ -74,14 +74,16 @@ contract BindSaltConfig is SafeBundleScript {
             OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
             abi.encode(
                 OffchainAssetReceiptVaultRbacV1({
-                    owner: LibSaltGovernance.GOVERNANCE_TIMELOCK, authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
+                    owner: LibSaltGovernance.GOVERNANCE_TIMELOCK,
+                    authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
                 })
             ),
             ""
         );
         names[3] = LibSaltConfig.RECEIPT_BEACON_NAME;
-        values[3] =
-            ConfigBinding("", "address", abi.encode(LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS), "");
+        values[3] = ConfigBinding(
+            "", "address", abi.encode(LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS), ""
+        );
         names[4] = LibSaltConfig.VAULT_BEACON_NAME;
         values[4] = ConfigBinding(
             "", "address", abi.encode(LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS), ""
