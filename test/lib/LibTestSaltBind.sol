@@ -45,7 +45,7 @@ library LibTestSaltBind {
         bytes[] memory values = new bytes[](5);
         names[0] = LibSaltConfig.BEACON_INITIAL_OWNER_NAME;
         types[0] = "address";
-        values[0] = abi.encode(LibSaltGovernance.GOVERNANCE_TIMELOCK);
+        values[0] = abi.encode(LibSaltGovernance.GOVERNANCE_SAFE);
         names[1] = LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME;
         types[1] = "address";
         values[1] = abi.encode(LibSaltGovernance.SALT_SAFE);
@@ -53,7 +53,7 @@ library LibTestSaltBind {
         types[2] = OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE;
         values[2] = abi.encode(
             OffchainAssetReceiptVaultRbacV1({
-                owner: LibSaltGovernance.GOVERNANCE_TIMELOCK, authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
+                owner: LibSaltGovernance.GOVERNANCE_SAFE, authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
             })
         );
         names[3] = LibSaltConfig.RECEIPT_BEACON_NAME;
