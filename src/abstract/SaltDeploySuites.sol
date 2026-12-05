@@ -256,8 +256,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
                 codeHash: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH,
                 proxyCodeHash: keccak256(proxyRuntimeCode),
                 proxyRuntimeCode: proxyRuntimeCode,
-                implementation: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-                implementationRuntimeCode: SALT_RECEIPT_VAULT_RUNTIME_CODE
+                implementation: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS
             });
         }
         return entries;

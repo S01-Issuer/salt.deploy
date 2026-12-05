@@ -141,7 +141,7 @@ contract Build is BuildScript, SaltDeploySuites {
     /// The vault beacon is at one address on every network, so the token proxy has one runtime code.
     function writeTokenProxy(uint256[] memory chainIds) internal {
         bytes memory code = LibRainDeployRegistryBeaconProxy.registryBeaconProxyRuntimeCodeOnNetwork(
-            Vm(address(vm)), tokenParams(chainIds, hex"00"), chainIds[0]
+            Vm(address(vm)), tokenParams(chainIds, hex"00"), tokenDependencies(), chainIds[0]
         );
         vm.writeFile(
             SALT_TOKEN_PROXY_PATH,
