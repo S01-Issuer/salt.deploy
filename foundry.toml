@@ -66,11 +66,6 @@ ethereum = "${ETHEREUM_RPC_URL}"
 # `rainix-manual-sol-artifacts` passes `--verify` by default and exports exactly
 # these variable names. Generated with `[rpc_endpoints]`, from the same
 # declaration, so the two cannot name different networks.
-#
-# Robinhood Chain (4663) is not indexed by Etherscan V2; its entry points at its
-# Blockscout. That explorer has rejected non-browser clients, so if `--verify`
-# fails there, verify afterwards through Sourcify: `forge verify-contract
-# --verifier sourcify --chain 4663 ...`.
 # rain-deploy:generated:etherscan:begin
 [etherscan]
 ethereum = { key = "${CI_DEPLOY_ETHEREUM_ETHERSCAN_API_KEY}", chain = 1 }
