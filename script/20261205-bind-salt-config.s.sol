@@ -38,8 +38,8 @@ error SafeNotRootConfigDelegate(bytes32 name, address safe);
 error SaltConfigBindingMismatch(bytes32 name, bytes value, uint256 registeredAt);
 
 /// @title BindSaltConfig
-/// @notice Authors the Ethereum salt Safe bundle that binds every `LibSaltConfig` name under the root authority, as
-/// the root's approved delegate, skipping each name already bound to its salt value, and records
+/// @notice Authors the Ethereum governance Safe bundle that binds every `LibSaltConfig` name under the root authority,
+/// as the root's approved delegate, skipping each name already bound to its salt value, and records
 /// `LibSaltMigrations.BIND_SALT_CONFIG` as the first migration on the salt line. A name bound to any other value is
 /// refused.
 contract BindSaltConfig is SafeBundleScript {
@@ -55,7 +55,7 @@ contract BindSaltConfig is SafeBundleScript {
 
     /// @inheritdoc SafeBundleScript
     function safe() internal pure override returns (Safe) {
-        return Safe(payable(LibSaltGovernance.SALT_SAFE));
+        return Safe(payable(LibSaltGovernance.GOVERNANCE_SAFE));
     }
 
     /// @notice Every salt name and the binding it must hold, positionally paired.
