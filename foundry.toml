@@ -60,16 +60,7 @@ recursive_deps = false
 
 # rain-deploy:generated:rpc_endpoints:begin
 [rpc_endpoints]
-arbitrum = "${ARBITRUM_RPC_URL}"
-base = "${BASE_RPC_URL}"
-base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
-bsc = "${BSC_RPC_URL}"
 ethereum = "${ETHEREUM_RPC_URL}"
-flare = "${FLARE_RPC_URL}"
-hyperevm = "${HYPEREVM_RPC_URL}"
-polygon = "${POLYGON_RPC_URL}"
-robinhood = "${ROBINHOOD_RPC_URL}"
-zerog = "${ZEROG_RPC_URL}"
 # rain-deploy:generated:rpc_endpoints:end
 
 # `rainix-manual-sol-artifacts` passes `--verify` by default and exports exactly
@@ -82,14 +73,5 @@ zerog = "${ZEROG_RPC_URL}"
 # --verifier sourcify --chain 4663 ...`.
 # rain-deploy:generated:etherscan:begin
 [etherscan]
-arbitrum = { key = "${CI_DEPLOY_ARBITRUM_ETHERSCAN_API_KEY}", chain = 42161 }
-base = { key = "${CI_DEPLOY_BASE_ETHERSCAN_API_KEY}", chain = 8453 }
-base_sepolia = { key = "${CI_DEPLOY_BASE_SEPOLIA_ETHERSCAN_API_KEY}", chain = 84532 }
-bsc = { key = "${CI_DEPLOY_BSC_ETHERSCAN_API_KEY}", chain = 56 }
 ethereum = { key = "${CI_DEPLOY_ETHEREUM_ETHERSCAN_API_KEY}", chain = 1 }
-flare = { key = "${CI_DEPLOY_FLARE_ETHERSCAN_API_KEY}", chain = 14 }
-hyperevm = { key = "${CI_DEPLOY_HYPEREVM_ETHERSCAN_API_KEY}", chain = 999 }
-polygon = { key = "${CI_DEPLOY_POLYGON_ETHERSCAN_API_KEY}", chain = 137 }
-robinhood = { key = "${CI_DEPLOY_ROBINHOOD_ETHERSCAN_API_KEY}", chain = 4663, url = "https://robinhoodchain.blockscout.com/api" }
-zerog = { key = "${CI_DEPLOY_ZEROG_ETHERSCAN_API_KEY}", chain = 16661, url = "https://chainscan.0g.ai/open/api" }
 # rain-deploy:generated:etherscan:end
