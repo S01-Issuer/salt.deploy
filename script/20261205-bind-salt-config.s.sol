@@ -65,7 +65,7 @@ contract BindSaltConfig is SafeBundleScript {
         bytes32[] memory names = new bytes32[](5);
         ConfigBinding[] memory values = new ConfigBinding[](5);
         names[0] = LibSaltConfig.BEACON_INITIAL_OWNER_NAME;
-        values[0] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.GOVERNANCE_TIMELOCK), "");
+        values[0] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.GOVERNANCE_SAFE), "");
         names[1] = LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME;
         values[1] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.SALT_SAFE), "");
         names[2] = LibSaltConfig.RBAC_NAME;
@@ -74,7 +74,7 @@ contract BindSaltConfig is SafeBundleScript {
             OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
             abi.encode(
                 OffchainAssetReceiptVaultRbacV1({
-                    owner: LibSaltGovernance.GOVERNANCE_TIMELOCK,
+                    owner: LibSaltGovernance.GOVERNANCE_SAFE,
                     authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
                 })
             ),
