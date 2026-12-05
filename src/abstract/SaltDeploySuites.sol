@@ -13,28 +13,28 @@ import {ExternalDeployment} from "rain-deploy-0.1.47/src/abstract/RainDeployDecl
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.47/src/lib/LibRainDeployDeclaration.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.47/src/lib/LibRainDeployZoltuMechanism.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.47/src/lib/LibRegistryAuthority.sol";
-import {CloneDeploy, LibRainDeployClone} from "rain-factory-0.2.24/src/lib/LibRainDeployClone.sol";
-import {LibCloneCandidates} from "rain-factory-0.2.24/src/lib/LibCloneCandidates.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.24/src/lib/LibRainDeployCloneMechanism.sol";
+import {CloneDeploy, LibRainDeployClone} from "rain-factory-0.2.27/src/lib/LibRainDeployClone.sol";
+import {LibCloneCandidates} from "rain-factory-0.2.27/src/lib/LibCloneCandidates.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.27/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     RegistryBeaconOnNetwork,
     RegistryBeaconProxyDeploy,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.24/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.27/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.15/src/generated/candidate/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.17/src/generated/candidate/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE,
     BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH
 } from "rain-deploy-0.1.47/src/generated/0_1_29/ConfigRegistry.sol";
 import {
-    OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V3_TAG,
-    OffchainAssetReceiptVaultConfigV3
-} from "rain-vats-0.2.27/src/interface/IOffchainAssetReceiptVaultV1.sol";
+    OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
+    OffchainAssetReceiptVaultConfigV4
+} from "rain-vats-0.2.30/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {
     CREATION_CODE as SALT_RECEIPT_VAULT_CREATION_CODE,
     RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE
@@ -216,17 +216,18 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         return clones;
     }
 
-    /// `abi.encode(OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V3_TAG, config)` for the SALT vault.
+    /// `abi.encode(OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG, config)` for the SALT vault.
     function tokenData() internal pure returns (bytes memory) {
         return abi.encode(
-            OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V3_TAG,
-            OffchainAssetReceiptVaultConfigV3({
+            OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
+            OffchainAssetReceiptVaultConfigV4({
                 name: TOKEN_NAME,
                 symbol: TOKEN_SYMBOL,
                 authority: LibRegistryAuthority.ROOT_AUTHORITY,
                 rbacName: LibSaltConfig.RBAC_NAME,
                 receiptBeaconName: LibSaltConfig.RECEIPT_BEACON_NAME,
-                metadata: ""
+                metadata: "",
+                domainConfig: abi.encode(LibSaltConfig.SALT_DOMAIN)
             })
         );
     }
@@ -292,10 +293,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         return suites;
     }
 
-    /// What the token's `initialize` calls: the factory and registry, the receipt beacon it binds the receipt to, and
-    /// the authoriser clone the RBAC binding names.
+    /// What the token's `initialize` calls: the factory and registry, the receipt beacon it binds the receipt to, the
+    /// authoriser clone the RBAC binding names, and the vault implementation its beacon points at.
     function tokenDependencies() internal pure returns (DeployDependency[] memory) {
-        DeployDependency[] memory dependencies = new DeployDependency[](4);
+        DeployDependency[] memory dependencies = new DeployDependency[](5);
         dependencies[0] =
             DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, runtimeCode: CLONE_FACTORY_RUNTIME_CODE});
         dependencies[1] =
@@ -306,6 +307,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         });
         dependencies[3] = DeployDependency({
             deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, runtimeCode: SALT_AUTHORIZER_CLONE_RUNTIME_CODE
+        });
+        dependencies[4] = DeployDependency({
+            deployedAddress: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
+            runtimeCode: SALT_RECEIPT_VAULT_RUNTIME_CODE
         });
         return dependencies;
     }

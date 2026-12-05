@@ -12,6 +12,7 @@ library LibSaltConfig {
     bytes32 internal constant RBAC_NAME = keccak256("salt.rbac.v1");
     bytes32 internal constant BEACON_INITIAL_OWNER_NAME = keccak256("salt.beacon-initial-owner.v1");
     bytes32 internal constant AUTHORISER_INITIAL_ADMIN_NAME = keccak256("salt.authoriser-initial-admin.v1");
+    bytes32 internal constant SALT_DOMAIN = keccak256("s01.salt.0");
 
     function beaconInitialOwner() internal view returns (address) {
         // slither-disable-next-line unused-return

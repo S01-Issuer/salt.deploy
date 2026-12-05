@@ -14,9 +14,9 @@ import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
 } from "rain-deploy-0.1.47/src/generated/0_1_29/ConfigRegistry.sol";
-import {LibCloneCandidates} from "rain-factory-0.2.24/src/lib/LibCloneCandidates.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.24/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployRegistryBeaconProxy} from "rain-factory-0.2.24/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+import {LibCloneCandidates} from "rain-factory-0.2.27/src/lib/LibCloneCandidates.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.27/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployRegistryBeaconProxy} from "rain-factory-0.2.27/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 
