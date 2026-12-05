@@ -301,9 +301,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     }
 
     /// What the token's `initialize` calls: the factory and registry, the receipt beacon it binds the receipt to, the
-    /// authoriser clone the RBAC binding names, and the vault implementation its beacon points at.
+    /// authoriser clone the RBAC binding names, the vault beacon it binds, and the vault implementation that beacon
+    /// points at.
     function tokenDependencies() internal pure returns (DeployDependency[] memory) {
-        DeployDependency[] memory dependencies = new DeployDependency[](5);
+        DeployDependency[] memory dependencies = new DeployDependency[](6);
         dependencies[0] =
             DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, runtimeCode: CLONE_FACTORY_RUNTIME_CODE});
         dependencies[1] =
@@ -318,6 +319,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         dependencies[4] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
             runtimeCode: SALT_RECEIPT_VAULT_RUNTIME_CODE
+        });
+        dependencies[5] = DeployDependency({
+            deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
+            runtimeCode: SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE
         });
         return dependencies;
     }
