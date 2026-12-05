@@ -1,0 +1,30 @@
+name: run-script
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Safe bundle script to author'
+        required: true
+        type: choice
+        options:
+          # Append-only: the date-prefixed filename under `script/`, without `.s.sol`.
+          - 20261205-bind-salt-config
+      network:
+        description: 'Network to author against'
+        required: true
+        type: choice
+        default: 'ethereum'
+        options:
+          - 'ethereum'
+jobs:
+  run:
+    permissions:
+      contents: read
+    uses: rainlanguage/rainix/.github/workflows/rainix-run-script.yaml@main
+    with:
+      script: ${{ inputs.script }}
+      network: ${{ inputs.network }}
+      sig: 'run()'
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      RPC_URL_ETHEREUM_FORK: ${{ secrets.RPC_URL_ETHEREUM_FORK }}

@@ -23,6 +23,7 @@ fs_permissions = [
   { access = "read", path = "./.env.example" },
   { access = "read-write", path = "./.staged-config" },
   { access = "read-write", path = "./src" },
+  { access = "read-write", path = "./out" },
 ]
 libs = ["dependencies"]
 remappings = [
