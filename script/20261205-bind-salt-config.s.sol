@@ -74,8 +74,7 @@ contract BindSaltConfig is SafeBundleScript {
             OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
             abi.encode(
                 OffchainAssetReceiptVaultRbacV1({
-                    owner: LibSaltGovernance.GOVERNANCE_SAFE,
-                    authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
+                    owner: LibSaltGovernance.GOVERNANCE_SAFE, authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
                 })
             ),
             ""
