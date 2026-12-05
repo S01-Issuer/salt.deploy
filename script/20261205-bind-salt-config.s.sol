@@ -3,20 +3,20 @@
 pragma solidity =0.8.25;
 
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
-import {SafeBundleScript} from "rain-deploy-0.1.47/src/abstract/SafeBundleScript.sol";
-import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.47/src/interface/IMigrationRegistryV5.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.47/src/interface/IConfigRegistryV5.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.47/src/lib/LibConfigRegistry.sol";
-import {LibConfigRegistryDeploy} from "rain-deploy-0.1.47/src/lib/LibConfigRegistryDeploy.sol";
-import {ConfigBinding} from "rain-deploy-0.1.47/src/lib/LibConfigRegistryRegister.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.47/src/lib/LibRegistryAuthority.sol";
-import {LibRegistryDelegates} from "rain-deploy-0.1.47/src/lib/LibRegistryDelegates.sol";
-import {SafeTx} from "rain-deploy-0.1.47/src/lib/LibSafeTx.sol";
+import {SafeBundleScript} from "rain-deploy-0.1.50/src/abstract/SafeBundleScript.sol";
+import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.50/src/interface/IMigrationRegistryV5.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.50/src/lib/LibConfigRegistry.sol";
+import {LibConfigRegistryDeploy} from "rain-deploy-0.1.50/src/lib/LibConfigRegistryDeploy.sol";
+import {ConfigBinding} from "rain-deploy-0.1.50/src/lib/LibConfigRegistryRegister.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryDelegates} from "rain-deploy-0.1.50/src/lib/LibRegistryDelegates.sol";
+import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.30/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.30/src/interface/IAuthorizeV1.sol";
+} from "rain-vats-0.2.31/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.31/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibRootConfigBinding} from "../src/lib/LibRootConfigBinding.sol";

@@ -4,19 +4,19 @@ pragma solidity =0.8.25;
 
 import {Vm} from "forge-std-1.17.0/src/Vm.sol";
 import {RAIN_COPYRIGHT_TEXT, RAIN_SPDX_LICENSE_IDENTIFIER} from "rain-sol-codegen-0.1.39/src/lib/LibCodeGen.sol";
-import {BuildScript, GeneratedContract} from "rain-deploy-0.1.47/src/abstract/BuildScript.sol";
-import {DeployDeclaration, SnapshotFile} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.47/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeploySnapshot} from "rain-deploy-0.1.47/src/lib/LibRainDeploySnapshot.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.47/src/lib/LibRegistryAuthority.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.47/src/interface/IConfigRegistryV5.sol";
+import {BuildScript, GeneratedContract} from "rain-deploy-0.1.50/src/abstract/BuildScript.sol";
+import {DeployDeclaration, SnapshotFile} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.50/src/lib/LibRainDeployDeclaration.sol";
+import {LibRainDeploySnapshot} from "rain-deploy-0.1.50/src/lib/LibRainDeploySnapshot.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
-} from "rain-deploy-0.1.47/src/generated/0_1_29/ConfigRegistry.sol";
-import {LibCloneCandidates} from "rain-factory-0.2.27/src/lib/LibCloneCandidates.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.27/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployRegistryBeaconProxy} from "rain-factory-0.2.27/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-deploy-0.1.50/src/generated/0_1_29/ConfigRegistry.sol";
+import {LibCloneCandidates} from "rain-factory-0.2.28/src/lib/LibCloneCandidates.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.28/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployRegistryBeaconProxy} from "rain-factory-0.2.28/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 
