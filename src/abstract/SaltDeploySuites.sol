@@ -10,6 +10,7 @@ import {
     RainDeploySuitesBase
 } from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
 import {ExternalDeployment} from "rain-deploy-0.1.47/src/abstract/RainDeployDeclarationChecks.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.47/src/lib/LibRainDeployDeclaration.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.47/src/lib/LibRainDeployZoltuMechanism.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.47/src/lib/LibRegistryAuthority.sol";
@@ -81,8 +82,8 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     string constant AUTHORIZER_CLONE = "salt-authorizer-clone";
     string constant TOKEN = "salt-token";
 
-    string constant TOKEN_NAME = "SALT";
-    string constant TOKEN_SYMBOL = "SALT";
+    string constant TOKEN_NAME = "Tokenized SALT Credit Notes";
+    string constant TOKEN_SYMBOL = "tSALT";
 
     string constant RECEIPT_VAULT_PATH = "src/concrete/SaltReceiptVault.sol:SaltReceiptVault";
     string constant RECEIPT_PATH = "src/concrete/SaltReceipt.sol:SaltReceipt";
@@ -95,6 +96,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     function declaration() internal view virtual override returns (DeployDeclaration memory) {
         DeployDeclaration memory declared;
         LibRainDeployDeclaration.extend(declared);
+        LibRainDeployDeclaration.setNetworks(declared, deploymentNetworks());
         LibRainDeployZoltuMechanism.extend(declared);
         LibRainDeployCloneMechanism.extend(declared);
         LibRainDeployDeclaration.addReleased(declared, LibReleasedSuites.releasedSuites());
@@ -103,6 +105,12 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         LibCloneCandidates.addRegistryBeaconProxies(declared, tokenSuites(declared));
         declared.externalDeployments = externalDeployments();
         return declared;
+    }
+
+    function deploymentNetworks() internal pure returns (string[] memory) {
+        string[] memory networks = new string[](1);
+        networks[0] = LibRainDeploy.ETHEREUM;
+        return networks;
     }
 
     /// Dependencies no suite deploys.
