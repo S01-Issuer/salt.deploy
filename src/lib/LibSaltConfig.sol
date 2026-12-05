@@ -6,12 +6,12 @@ import {LibConfigRegistry} from "rain-deploy-0.1.47/src/lib/LibConfigRegistry.so
 import {LibRegistryAuthority} from "rain-deploy-0.1.47/src/lib/LibRegistryAuthority.sol";
 
 library LibSaltConfig {
-    bytes32 internal constant VAULT_BEACON_NAME = keccak256("salt.vault-beacon.v1");
-    bytes32 internal constant RECEIPT_BEACON_NAME = keccak256("salt.receipt-beacon.v1");
+    bytes32 internal constant VAULT_BEACON_NAME = keccak256("s01.salt.vault-beacon.v1");
+    bytes32 internal constant RECEIPT_BEACON_NAME = keccak256("s01.salt.receipt-beacon.v1");
     /// `abi.encode(address,address)` = (owner, authorizer).
-    bytes32 internal constant RBAC_NAME = keccak256("salt.rbac.v1");
-    bytes32 internal constant BEACON_INITIAL_OWNER_NAME = keccak256("salt.beacon-initial-owner.v1");
-    bytes32 internal constant AUTHORISER_INITIAL_ADMIN_NAME = keccak256("salt.authoriser-initial-admin.v1");
+    bytes32 internal constant RBAC_NAME = keccak256("s01.salt.rbac.v1");
+    bytes32 internal constant BEACON_INITIAL_OWNER_NAME = keccak256("s01.salt.beacon-initial-owner.v1");
+    bytes32 internal constant AUTHORISER_INITIAL_ADMIN_NAME = keccak256("s01.salt.authoriser-initial-admin.v1");
     bytes32 internal constant SALT_DOMAIN = keccak256("s01.salt.0");
 
     function beaconInitialOwner() internal view returns (address) {

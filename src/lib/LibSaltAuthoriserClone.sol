@@ -12,7 +12,7 @@ import {
 } from "./LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 
-bytes32 constant SALT_AUTHORISER_CLONE_SALT = keccak256("salt.authoriser.v1");
+bytes32 constant SALT_AUTHORISER_CLONE_SALT = keccak256("s01.salt.authoriser.v1");
 
 /// @notice The init data names the registry binding of the initial admin, not the admin, so the clone address is the
 /// same on every chain.
