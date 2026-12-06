@@ -11,6 +11,4 @@ jobs:
     # Explicit, not `inherit`: rainix is another org.
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
-      EXPLORER_VERIFICATION_KEY: ${{ secrets.EXPLORER_VERIFICATION_KEY }}
       RPC_URL_ETHEREUM_FORK: ${{ secrets.RPC_URL_ETHEREUM_FORK }}
