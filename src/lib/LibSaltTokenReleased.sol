@@ -16,6 +16,15 @@ import {
     MECHANISM_DATA as SaltToken_0_1_0_MECHANISM_DATA
 } from "../generated/0_1_0/SaltToken.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltToken_0_1_1_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltToken_0_1_1_BYTECODE_HASH,
+    CREATION_CODE as SaltToken_0_1_1_CREATION_CODE,
+    RUNTIME_CODE as SaltToken_0_1_1_RUNTIME_CODE,
+    DEPENDENCIES as SaltToken_0_1_1_DEPENDENCIES,
+    MECHANISM_DATA as SaltToken_0_1_1_MECHANISM_DATA
+} from "../generated/0_1_1/SaltToken.sol";
+
 /// @title LibSaltTokenReleased
 /// @notice Every frozen release of `SaltToken`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -36,7 +45,7 @@ library LibSaltTokenReleased {
     /// Every frozen release, in tag order.
     /// @return The released suites.
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](1);
+        DeploySuite[] memory suites = new DeploySuite[](2);
         suites[0] = DeploySuite({
             suite: "salt-token@0_1_0",
             creationCode: SaltToken_0_1_0_CREATION_CODE,
@@ -46,6 +55,18 @@ library LibSaltTokenReleased {
             artifactPath: "rain-factory/RegistryBeaconProxy.sol:RegistryBeaconProxy",
             dependencies: abi.decode(SaltToken_0_1_0_DEPENDENCIES, (DeployDependency[])),
             mechanismData: SaltToken_0_1_0_MECHANISM_DATA,
+            networks: new string[](0),
+            describedByMeta: ""
+        });
+        suites[1] = DeploySuite({
+            suite: "salt-token@0_1_1",
+            creationCode: SaltToken_0_1_1_CREATION_CODE,
+            storedDeployedAddress: SaltToken_0_1_1_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltToken_0_1_1_BYTECODE_HASH,
+            storedRuntimeCode: SaltToken_0_1_1_RUNTIME_CODE,
+            artifactPath: "rain-factory/RegistryBeaconProxy.sol:RegistryBeaconProxy",
+            dependencies: abi.decode(SaltToken_0_1_1_DEPENDENCIES, (DeployDependency[])),
+            mechanismData: SaltToken_0_1_1_MECHANISM_DATA,
             networks: new string[](0),
             describedByMeta: ""
         });
