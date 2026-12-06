@@ -34,6 +34,15 @@ import {
     MECHANISM_DATA as SaltAuthorizerClone_0_1_2_MECHANISM_DATA
 } from "../generated/0_1_2/SaltAuthorizerClone.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltAuthorizerClone_0_1_3_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltAuthorizerClone_0_1_3_BYTECODE_HASH,
+    CREATION_CODE as SaltAuthorizerClone_0_1_3_CREATION_CODE,
+    RUNTIME_CODE as SaltAuthorizerClone_0_1_3_RUNTIME_CODE,
+    DEPENDENCIES as SaltAuthorizerClone_0_1_3_DEPENDENCIES,
+    MECHANISM_DATA as SaltAuthorizerClone_0_1_3_MECHANISM_DATA
+} from "../generated/0_1_3/SaltAuthorizerClone.sol";
+
 /// @title LibSaltAuthorizerCloneReleased
 /// @notice Every frozen release of `SaltAuthorizerClone`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -54,7 +63,7 @@ library LibSaltAuthorizerCloneReleased {
     /// Every frozen release, in tag order.
     /// @return The released suites.
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](3);
+        DeploySuite[] memory suites = new DeploySuite[](4);
         suites[0] = DeploySuite({
             suite: "salt-authorizer-clone@0_1_0",
             creationCode: SaltAuthorizerClone_0_1_0_CREATION_CODE,
@@ -88,6 +97,18 @@ library LibSaltAuthorizerCloneReleased {
             artifactPath: "rain-factory/EIP1167Clone.sol:EIP1167Clone",
             dependencies: abi.decode(SaltAuthorizerClone_0_1_2_DEPENDENCIES, (DeployDependency[])),
             mechanismData: SaltAuthorizerClone_0_1_2_MECHANISM_DATA,
+            networks: new string[](0),
+            describedByMeta: ""
+        });
+        suites[3] = DeploySuite({
+            suite: "salt-authorizer-clone@0_1_3",
+            creationCode: SaltAuthorizerClone_0_1_3_CREATION_CODE,
+            storedDeployedAddress: SaltAuthorizerClone_0_1_3_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltAuthorizerClone_0_1_3_BYTECODE_HASH,
+            storedRuntimeCode: SaltAuthorizerClone_0_1_3_RUNTIME_CODE,
+            artifactPath: "rain-factory/EIP1167Clone.sol:EIP1167Clone",
+            dependencies: abi.decode(SaltAuthorizerClone_0_1_3_DEPENDENCIES, (DeployDependency[])),
+            mechanismData: SaltAuthorizerClone_0_1_3_MECHANISM_DATA,
             networks: new string[](0),
             describedByMeta: ""
         });
