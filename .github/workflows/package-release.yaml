@@ -1,0 +1,15 @@
+name: Package Release
+# Deploy repo: released by a manual `sol-v*` tag via rainix-tag-release.
+on:
+  push:
+    tags:
+      - sol-v*
+jobs:
+  release:
+    # A called workflow can only narrow its token, and rainix-tag-release needs `contents: write` for the release + tag.
+    permissions:
+      contents: write
+    uses: rainlanguage/rainix/.github/workflows/rainix-tag-release.yaml@main
+    with:
+      soldeer-package: salt-deploy
+    secrets: inherit

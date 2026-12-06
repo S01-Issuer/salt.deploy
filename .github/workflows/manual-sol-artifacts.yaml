@@ -1,0 +1,22 @@
+name: Manual sol artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "The suite to deploy."
+        required: true
+        type: choice
+        options:
+          - salt-receipt-vault
+          - salt-receipt
+          - salt-receipt-vault-beacon
+          - salt-receipt-beacon
+          - salt-authorizer
+          - salt-authorizer-clone
+          - salt-token
+jobs:
+  deploy:
+    uses: rainlanguage/rainix/.github/workflows/rainix-manual-sol-artifacts.yaml@main
+    with:
+      suite: ${{ inputs.suite }}
+    secrets: inherit
