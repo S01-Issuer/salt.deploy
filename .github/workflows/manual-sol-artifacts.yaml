@@ -35,6 +35,13 @@ on:
           - salt-authorizer@0_1_2
           - salt-authorizer-clone@0_1_2
           - salt-token@0_1_2
+          - salt-receipt-vault@0_1_3
+          - salt-receipt@0_1_3
+          - salt-receipt-vault-beacon@0_1_3
+          - salt-receipt-beacon@0_1_3
+          - salt-authorizer@0_1_3
+          - salt-authorizer-clone@0_1_3
+          - salt-token@0_1_3
 jobs:
   deploy:
     uses: rainlanguage/rainix/.github/workflows/rainix-manual-sol-artifacts.yaml@main
