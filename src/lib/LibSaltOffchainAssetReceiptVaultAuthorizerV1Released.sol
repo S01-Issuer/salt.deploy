@@ -23,6 +23,14 @@ import {
     DEPENDENCIES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_1_DEPENDENCIES
 } from "../generated/0_1_1/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_BYTECODE_HASH,
+    CREATION_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_CREATION_CODE,
+    RUNTIME_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_RUNTIME_CODE,
+    DEPENDENCIES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_DEPENDENCIES
+} from "../generated/0_1_2/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+
 /// @title LibSaltOffchainAssetReceiptVaultAuthorizerV1Released
 /// @notice Every frozen release of `SaltOffchainAssetReceiptVaultAuthorizerV1`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -43,7 +51,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
     /// Every frozen release, in tag order.
     /// @return The released suites.
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](2);
+        DeploySuite[] memory suites = new DeploySuite[](3);
         suites[0] = DeploySuite({
             suite: "salt-authorizer@0_1_0",
             creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_0_CREATION_CODE,
@@ -67,6 +75,20 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             artifactPath: "src/concrete/authorize/SaltOffchainAssetReceiptVaultAuthorizerV1.sol:SaltOffchainAssetReceiptVaultAuthorizerV1",
             dependencies: abi.decode(
                 SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_1_DEPENDENCIES, (DeployDependency[])
+            ),
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            networks: new string[](0),
+            describedByMeta: ""
+        });
+        suites[2] = DeploySuite({
+            suite: "salt-authorizer@0_1_2",
+            creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_CREATION_CODE,
+            storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_BYTECODE_HASH,
+            storedRuntimeCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_RUNTIME_CODE,
+            artifactPath: "src/concrete/authorize/SaltOffchainAssetReceiptVaultAuthorizerV1.sol:SaltOffchainAssetReceiptVaultAuthorizerV1",
+            dependencies: abi.decode(
+                SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_DEPENDENCIES, (DeployDependency[])
             ),
             mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
             networks: new string[](0),
