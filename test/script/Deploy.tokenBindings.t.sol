@@ -152,11 +152,7 @@ contract DeployTokenBindingsTest is Test {
     function testTokenRefusesRbacOfAnotherValueType() external {
         bindBeacons();
         LibTestDeploy.bind(
-            vm,
-            LibRegistryAuthority.ROOT_AUTHORITY,
-            LibSaltConfig.RBAC_NAME,
-            "(address,address)",
-            abi.encode(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS)
+            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME, "address", abi.encode(SAFE)
         );
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -164,7 +160,7 @@ contract DeployTokenBindingsTest is Test {
                 LibRegistryAuthority.ROOT_AUTHORITY,
                 LibSaltConfig.RBAC_NAME,
                 OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH,
-                keccak256("(address,address)")
+                keccak256("address")
             )
         );
         check();
