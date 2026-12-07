@@ -55,7 +55,7 @@ Soldeer dependency.
 - The on-chain deploy is a human-dispatched `Manual sol artifacts` run, done
   **before** tagging — never on merge, never part of the release workflow.
 - Explorer verification is `Manual sol verify`. Re-dispatching the deploy
-  verifies nothing: `--verify` submits only what that run broadcast, and a
-  Zoltu deploy onto a network that already has the code broadcasts nothing.
+  verifies nothing: `--verify` submits only what that run broadcast, and a Zoltu
+  deploy onto a network that already has the code broadcasts nothing.
 - A manual `sol-v<version>` tag is the sole release trigger; the mechanics live
   in rainix's `rainix-tag-release` reusable.
