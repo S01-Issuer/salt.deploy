@@ -116,10 +116,10 @@ contract BuildMigrations is Script {
         return sorted(names);
     }
 
-    /// @dev The one contract in `name`'s artifacts that declares itself on `chainId`.
+    /// @dev The declaration of the one contract in `name`'s artifacts that declares itself on `chainId`.
     function declaring(string memory path, string memory name, uint256 chainId)
         internal
-        returns (address, ScriptDeclaration memory)
+        returns (ScriptDeclaration memory)
     {
         string memory built = string.concat("out/", name);
         if (!vm.exists(built)) revert ScriptNotBuilt(path);
@@ -139,7 +139,7 @@ contract BuildMigrations is Script {
             } catch {}
         }
         if (found == address(0)) revert NoDeclaration(path);
-        return (found, declared);
+        return declared;
     }
 
     /// @notice Every script in `dir` with its declaration on `chainId`, in
@@ -149,21 +149,16 @@ contract BuildMigrations is Script {
     /// @param chainId The chain id.
     /// @return Each script's path.
     /// @return Each script's declaration on `chainId`.
-    /// @return Each script's declaring contract, deployed.
-    function discover(string memory dir, uint256 chainId)
-        public
-        returns (string[] memory, ScriptDeclaration[] memory, address[] memory)
-    {
+    function discover(string memory dir, uint256 chainId) public returns (string[] memory, ScriptDeclaration[] memory) {
         string[] memory names = scriptNames(dir);
         string[] memory paths = new string[](names.length);
         ScriptDeclaration[] memory declarations = new ScriptDeclaration[](names.length);
-        address[] memory instances = new address[](names.length);
         for (uint256 i = 0; i < names.length; i++) {
             paths[i] = string.concat(dir, "/", names[i]);
-            (instances[i], declarations[i]) = declaring(paths[i], names[i], chainId);
+            declarations[i] = declaring(paths[i], names[i], chainId);
         }
         LibScriptDeclarations.validate(paths, declarations);
-        return (paths, declarations, instances);
+        return (paths, declarations);
     }
 
     function chainEntry(string memory chainsKey, ScriptDeclaration memory declared, uint256 chainId)
@@ -227,7 +222,7 @@ contract BuildMigrations is Script {
         string[] memory paths;
         ScriptDeclaration[][] memory declarations = new ScriptDeclaration[][](networks.length);
         for (uint256 n = 0; n < networks.length; n++) {
-            (paths, declarations[n],) = discover(dir, networks[n].chainId);
+            (paths, declarations[n]) = discover(dir, networks[n].chainId);
         }
         string[] memory rows = new string[](paths.length);
         for (uint256 i = 0; i < paths.length; i++) {
