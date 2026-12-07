@@ -130,74 +130,87 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     }
 
     function receiptVaultCandidate() internal pure returns (DeployCandidate memory) {
-        return zoltu(
-            RECEIPT_VAULT,
-            SALT_RECEIPT_VAULT_CREATION_CODE,
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH,
-            SALT_RECEIPT_VAULT_RUNTIME_CODE,
-            RECEIPT_VAULT_PATH,
-            two(
-                CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE
+        return anchored(
+            zoltu(
+                RECEIPT_VAULT,
+                SALT_RECEIPT_VAULT_CREATION_CODE,
+                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
+                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH,
+                SALT_RECEIPT_VAULT_RUNTIME_CODE,
+                RECEIPT_VAULT_PATH,
+                two(
+                    CONFIG_REGISTRY_ADDRESS,
+                    CONFIG_REGISTRY_RUNTIME_CODE,
+                    CLONE_FACTORY_ADDRESS,
+                    CLONE_FACTORY_RUNTIME_CODE
+                )
             )
         );
     }
 
     function receiptCandidate() internal pure returns (DeployCandidate memory) {
-        return zoltu(
-            RECEIPT,
-            SALT_RECEIPT_CREATION_CODE,
-            LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
-            LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_CODEHASH,
-            SALT_RECEIPT_RUNTIME_CODE,
-            RECEIPT_PATH,
-            new DeployDependency[](0)
+        return anchored(
+            zoltu(
+                RECEIPT,
+                SALT_RECEIPT_CREATION_CODE,
+                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
+                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_CODEHASH,
+                SALT_RECEIPT_RUNTIME_CODE,
+                RECEIPT_PATH,
+                new DeployDependency[](0)
+            )
         );
     }
 
     function receiptVaultBeaconCandidate() internal pure returns (DeployCandidate memory) {
-        return zoltu(
-            RECEIPT_VAULT_BEACON,
-            SALT_RECEIPT_VAULT_BEACON_CREATION_CODE,
-            LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
-            LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH,
-            SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE,
-            RECEIPT_VAULT_BEACON_PATH,
-            two(
-                CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_RUNTIME_CODE,
-                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-                SALT_RECEIPT_VAULT_RUNTIME_CODE
+        return anchored(
+            zoltu(
+                RECEIPT_VAULT_BEACON,
+                SALT_RECEIPT_VAULT_BEACON_CREATION_CODE,
+                LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
+                LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH,
+                SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE,
+                RECEIPT_VAULT_BEACON_PATH,
+                two(
+                    CONFIG_REGISTRY_ADDRESS,
+                    CONFIG_REGISTRY_RUNTIME_CODE,
+                    LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
+                    SALT_RECEIPT_VAULT_RUNTIME_CODE
+                )
             )
         );
     }
 
     function receiptBeaconCandidate() internal pure returns (DeployCandidate memory) {
-        return zoltu(
-            RECEIPT_BEACON,
-            SALT_RECEIPT_BEACON_CREATION_CODE,
-            LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS,
-            LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_CODEHASH,
-            SALT_RECEIPT_BEACON_RUNTIME_CODE,
-            RECEIPT_BEACON_PATH,
-            two(
-                CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_RUNTIME_CODE,
-                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
-                SALT_RECEIPT_RUNTIME_CODE
+        return anchored(
+            zoltu(
+                RECEIPT_BEACON,
+                SALT_RECEIPT_BEACON_CREATION_CODE,
+                LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS,
+                LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_CODEHASH,
+                SALT_RECEIPT_BEACON_RUNTIME_CODE,
+                RECEIPT_BEACON_PATH,
+                two(
+                    CONFIG_REGISTRY_ADDRESS,
+                    CONFIG_REGISTRY_RUNTIME_CODE,
+                    LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
+                    SALT_RECEIPT_RUNTIME_CODE
+                )
             )
         );
     }
 
     function authorizerCandidate() internal pure returns (DeployCandidate memory) {
-        return zoltu(
-            AUTHORIZER,
-            SALT_AUTHORIZER_CREATION_CODE,
-            LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.SALT_AUTHORIZER_DEPLOYED_ADDRESS,
-            LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.SALT_AUTHORIZER_DEPLOYED_CODEHASH,
-            SALT_AUTHORIZER_RUNTIME_CODE,
-            AUTHORIZER_PATH,
-            one(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE)
+        return anchored(
+            zoltu(
+                AUTHORIZER,
+                SALT_AUTHORIZER_CREATION_CODE,
+                LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.SALT_AUTHORIZER_DEPLOYED_ADDRESS,
+                LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.SALT_AUTHORIZER_DEPLOYED_CODEHASH,
+                SALT_AUTHORIZER_RUNTIME_CODE,
+                AUTHORIZER_PATH,
+                one(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE)
+            )
         );
     }
 
@@ -333,22 +346,31 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         bytes memory runtimeCode,
         string memory artifactPath,
         DeployDependency[] memory dependencies
-    ) internal pure returns (DeployCandidate memory) {
-        return DeployCandidate({
-            snapshot: DeploySuite({
-                suite: suite,
-                creationCode: creationCode,
-                storedDeployedAddress: deployedAddress,
-                storedBytecodeHash: bytecodeHash,
-                storedRuntimeCode: runtimeCode,
-                artifactPath: artifactPath,
-                dependencies: dependencies,
-                mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
-                networks: new string[](0),
-                describedByMeta: ""
-            }),
-            unanchorableReason: ""
+    ) internal pure returns (DeploySuite memory) {
+        return DeploySuite({
+            suite: suite,
+            creationCode: creationCode,
+            storedDeployedAddress: deployedAddress,
+            storedBytecodeHash: bytecodeHash,
+            storedRuntimeCode: runtimeCode,
+            artifactPath: artifactPath,
+            dependencies: dependencies,
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            networks: new string[](0),
+            describedByMeta: ""
         });
+    }
+
+    function anchored(DeploySuite memory snapshot) internal pure returns (DeployCandidate memory) {
+        return DeployCandidate({snapshot: snapshot, unanchorableReason: ""});
+    }
+
+    function unanchored(DeploySuite memory snapshot, string memory reason)
+        internal
+        pure
+        returns (DeployCandidate memory)
+    {
+        return DeployCandidate({snapshot: snapshot, unanchorableReason: reason});
     }
 
     function one(address a, bytes memory aCode) internal pure returns (DeployDependency[] memory) {
