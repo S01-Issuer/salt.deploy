@@ -20,6 +20,7 @@ import {LibRainDeployRegistryBeaconProxy} from "rain-factory-0.2.28/src/lib/LibR
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltTokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
+import {LibSaltTokenParams} from "../src/lib/LibSaltTokenParams.sol";
 
 string constant SALT_TOKEN_PROXY_PATH = "src/generated/SaltTokenProxy.sol";
 
@@ -143,8 +144,8 @@ contract Build is BuildScript, SaltDeploySuites {
     function writeTokenProxy(uint256[] memory chainIds) internal {
         bytes memory code = LibRainDeployRegistryBeaconProxy.registryBeaconProxyRuntimeCodeOnNetwork(
             Vm(address(vm)),
-            tokenParams(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds, hex"00"),
-            tokenDependencies(),
+            LibSaltTokenParams.tokenParam(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds, hex"00"),
+            LibSaltTokenParams.tokenDependencies(),
             chainIds[0]
         );
         vm.writeFile(
