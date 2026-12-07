@@ -7,3 +7,7 @@ dependencies
 remappings.txt
 .pre-commit-config.yaml
 .staged-config
+
+# Foundry writes dry-run and broadcast receipts here; they are run
+# artefacts, not source.
+broadcast/
