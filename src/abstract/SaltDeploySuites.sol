@@ -105,7 +105,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         LibRainDeployDeclaration.addReleased(declared, LibReleasedSuites.releasedSuites());
         LibRainDeployDeclaration.addCandidates(declared, zoltuCandidates());
         LibCloneCandidates.addClones(declared, authoriserClones());
-        LibCloneCandidates.addRegistryBeaconProxies(declared, tokenSuites(declared));
+        addTokenSuites(declared, LibSaltTokenConfig.saltTokenConfigs());
         declared.externalDeployments = externalDeployments();
         return declared;
     }
@@ -235,8 +235,8 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     }
 
     /// `abi.encode(OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG, config)` for the SALT vault.
-    function tokenData() internal pure returns (bytes memory) {
-        TokenConfig memory tokenConfig = LibSaltTokenConfig.saltTokenConfig();
+    /// @param tokenConfig The token's name and symbol.
+    function tokenData(TokenConfig memory tokenConfig) internal pure returns (bytes memory) {
         return abi.encode(
             OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
             OffchainAssetReceiptVaultConfigV4({
@@ -273,9 +273,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         return entries;
     }
 
+    /// @param tokenConfig The token's name and symbol.
     /// @param chainIds The networks.
     /// @param proxyRuntimeCode The token proxy's runtime code.
-    function tokenParams(uint256[] memory chainIds, bytes memory proxyRuntimeCode)
+    function tokenParams(TokenConfig memory tokenConfig, uint256[] memory chainIds, bytes memory proxyRuntimeCode)
         internal
         pure
         returns (RegistryBeaconProxyParams memory)
@@ -286,28 +287,39 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             authority: LibRegistryAuthority.ROOT_AUTHORITY,
             beaconName: LibSaltConfig.VAULT_BEACON_NAME,
             beaconPerNetwork: tokenBeaconPerNetwork(chainIds, proxyRuntimeCode),
-            data: tokenData(),
+            data: tokenData(tokenConfig),
             // The clone factory's effective salt already hashes `data`.
             salt: bytes32(0)
         });
     }
 
-    function tokenSuites(DeployDeclaration memory declared) internal pure returns (RegistryBeaconProxyDeploy[] memory) {
-        RegistryBeaconProxyParams memory params =
-            tokenParams(LibCloneCandidates.chainIds(declared), SALT_TOKEN_PROXY_RUNTIME_CODE);
-        RegistryBeaconProxyDeploy[] memory suites = new RegistryBeaconProxyDeploy[](1);
-        suites[0] = RegistryBeaconProxyDeploy({
-            suite: TOKEN,
-            factory: params.factory,
-            registry: params.registry,
-            authority: params.authority,
-            beaconName: params.beaconName,
-            beaconPerNetwork: params.beaconPerNetwork,
-            data: params.data,
-            salt: params.salt,
-            dependencies: tokenDependencies(),
-            runtimeCode: SALT_TOKEN_PROXY_RUNTIME_CODE
-        });
+    function addTokenSuites(DeployDeclaration memory declared, TokenConfig[] memory configs) internal pure {
+        LibCloneCandidates.addRegistryBeaconProxies(
+            declared, tokenSuites(LibCloneCandidates.chainIds(declared), configs)
+        );
+    }
+
+    function tokenSuites(uint256[] memory chainIds, TokenConfig[] memory configs)
+        internal
+        pure
+        returns (RegistryBeaconProxyDeploy[] memory)
+    {
+        RegistryBeaconProxyDeploy[] memory suites = new RegistryBeaconProxyDeploy[](configs.length);
+        for (uint256 i = 0; i < configs.length; i++) {
+            RegistryBeaconProxyParams memory params = tokenParams(configs[i], chainIds, SALT_TOKEN_PROXY_RUNTIME_CODE);
+            suites[i] = RegistryBeaconProxyDeploy({
+                suite: TOKEN,
+                factory: params.factory,
+                registry: params.registry,
+                authority: params.authority,
+                beaconName: params.beaconName,
+                beaconPerNetwork: params.beaconPerNetwork,
+                data: params.data,
+                salt: params.salt,
+                dependencies: tokenDependencies(),
+                runtimeCode: SALT_TOKEN_PROXY_RUNTIME_CODE
+            });
+        }
         return suites;
     }
 
