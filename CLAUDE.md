@@ -26,7 +26,7 @@ Only what an agent would get wrong from this repo alone.
 ## Generated files
 
 - `src/generated/`, `src/lib/LibSalt*Deploy.sol`, `src/lib/Lib*Released.sol`,
-  `src/lib/LibReleasedSuites.sol` and `src/generated/SaltTokenProxy.sol` are
+  `src/lib/LibReleasedSuites.sol` and `src/generated/LibSaltTokenProxy.sol` are
   written by `script/Build.sol`. Do not hand-edit; rerun the build.
 - `src/generated/candidate/` is the rolling snapshot. `src/generated/<tag>/` is
   frozen and append-only: a release adds one, never edits or deletes one.
