@@ -8,10 +8,10 @@ import {
     DeployDependency,
     DeploySuite,
     RainDeploySuitesBase
-} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
-import {ExternalDeployment} from "rain-deploy-0.1.50/src/abstract/RainDeployDeclarationChecks.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.50/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.50/src/lib/LibRainDeployZoltuMechanism.sol";
+} from "rain-deploy-0.1.51/src/abstract/RainDeploySuitesBase.sol";
+import {ExternalDeployment} from "rain-deploy-0.1.51/src/abstract/RainDeployDeclarationChecks.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.51/src/lib/LibRainDeployDeclaration.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.51/src/lib/LibRainDeployZoltuMechanism.sol";
 import {CloneDeploy, LibRainDeployClone} from "rain-factory-0.2.28/src/lib/LibRainDeployClone.sol";
 import {LibCloneCandidates} from "rain-factory-0.2.28/src/lib/LibCloneCandidates.sol";
 import {LibRainDeployCloneMechanism} from "rain-factory-0.2.28/src/lib/LibRainDeployCloneMechanism.sol";
@@ -28,7 +28,7 @@ import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE,
     BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH
-} from "rain-deploy-0.1.50/src/generated/0_1_29/ConfigRegistry.sol";
+} from "rain-deploy-0.1.51/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     CREATION_CODE as SALT_RECEIPT_VAULT_CREATION_CODE,
     RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE
