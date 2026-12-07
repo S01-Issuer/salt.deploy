@@ -10,6 +10,8 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthor
 import {LibRegistryDelegates} from "rain-deploy-0.1.50/src/lib/LibRegistryDelegates.sol";
 import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
 
+import {ScriptDeclaration} from "../interface/ISaltScript.sol";
+
 /// @notice The salt line is not at the head a migration is applied onto: the migration is already recorded, or its
 /// predecessor is not.
 /// @param head The line's head.
@@ -47,41 +49,40 @@ library LibSaltMigrations {
     /// authoriser clone.
     bytes32 internal constant GRANT_SALT_SAFE_ROLES = keccak256("script/20261207-grant-salt-safe-roles.s.sol");
 
-    /// @notice The registry call that writes `migration`'s record onto `onto`, sent by a root delegate for
-    /// `NAMESPACE` or unscoped. Verifies the registry's code hash first.
-    /// @param migration The migration.
-    /// @param onto The salt line's head it is applied onto.
+    /// @notice The registry call that writes `declared`'s record, sent by a root delegate for `NAMESPACE` or
+    /// unscoped. Verifies the registry's code hash first.
+    /// @param declared The declaration.
     /// @return The CALL that writes the record.
-    function recordTx(bytes32 migration, bytes32 onto) internal view returns (SafeTx memory) {
+    function recordTx(ScriptDeclaration memory declared) internal view returns (SafeTx memory) {
         (address registry, bytes memory data) = LibMigrationRegistry.applyMigrationV4Call(
             LibRegistryAuthority.ROOT_AUTHORITY,
             NAMESPACE,
-            migration,
-            LibMigrationRegistry.onto(LibRegistryAuthority.ROOT_AUTHORITY, NAMESPACE, onto),
+            declared.id,
+            LibMigrationRegistry.onto(LibRegistryAuthority.ROOT_AUTHORITY, NAMESPACE, declared.onto),
             ""
         );
         return SafeTx({to: registry, value: 0, data: data, operation: Enum.Operation.Call});
     }
 
-    /// @notice Reverts unless the salt line is at `onto` and `delegate` may write it.
-    /// @param onto The head the next record is applied onto.
+    /// @notice Reverts unless `declared` is the salt line's next record and `delegate` may write it.
+    /// @param declared The declaration.
     /// @param delegate The account that writes the record.
-    function assertNext(bytes32 onto, address delegate) internal view {
+    function assertNext(ScriptDeclaration memory declared, address delegate) internal view {
         bytes32 lineHead = head();
-        if (lineHead != onto) revert UnexpectedMigrationLine(lineHead);
+        if (lineHead != declared.onto) revert UnexpectedMigrationLine(lineHead);
         if (!approved(delegate)) revert SaltLineWriterNotApproved(delegate);
     }
 
-    /// @notice Reverts unless `migration` was recorded in this block and heads the salt line.
-    /// @param migration The migration.
-    function assertRecorded(bytes32 migration) internal view {
-        uint256 record = applied(migration);
+    /// @notice Reverts unless `declared` was recorded in this block and heads the salt line.
+    /// @param declared The declaration.
+    function assertRecorded(ScriptDeclaration memory declared) internal view {
+        uint256 record = applied(declared.id);
         // slither-disable-start timestamp
         // forge-lint: disable-next-line(block-timestamp)
-        if (record != block.timestamp) revert RecordMismatch(migration, block.timestamp, record);
+        if (record != block.timestamp) revert RecordMismatch(declared.id, block.timestamp, record);
         // slither-disable-end timestamp
         bytes32 lineHead = head();
-        if (lineHead != migration) revert LineHeadMismatch(lineHead);
+        if (lineHead != declared.id) revert LineHeadMismatch(lineHead);
     }
 
     /// @notice Whether the registry lets `delegate` write the salt line. Verifies the registry's code hash first.

@@ -21,6 +21,7 @@ import {IAuthorizeV1} from "rain-vats-0.2.31/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibRootConfigBinding} from "../src/lib/LibRootConfigBinding.sol";
+import {ISaltScript, ScriptDeclaration} from "../src/interface/ISaltScript.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
@@ -38,12 +39,23 @@ error SafeNotRootConfigDelegate(bytes32 name, address safe);
 /// @param registeredAt When it was bound.
 error SaltConfigBindingMismatch(bytes32 name, bytes value, uint256 registeredAt);
 
+/// @notice This script's declaration on the salt line, its first record.
+/// @return The declaration.
+function bindSaltConfigDeclaration() pure returns (ScriptDeclaration memory) {
+    return ScriptDeclaration({id: LibSaltMigrations.BIND_SALT_CONFIG, onto: MIGRATION_HEAD_GENESIS});
+}
+
 /// @title BindSaltConfig
 /// @notice Authors the Ethereum governance Safe bundle that binds every `LibSaltConfig` name under the root authority,
 /// as the root's approved delegate, skipping each name already bound to its salt value, and records
 /// `LibSaltMigrations.BIND_SALT_CONFIG` as the first migration on the salt line. A name bound to any other value is
 /// refused.
-contract BindSaltConfig is SaltSafeBundleScript {
+contract BindSaltConfig is SaltSafeBundleScript, ISaltScript {
+    /// @inheritdoc ISaltScript
+    function declaration(uint256) external pure returns (ScriptDeclaration memory) {
+        return bindSaltConfigDeclaration();
+    }
+
     /// @inheritdoc SafeBundleScript
     function bundleName() internal pure override returns (string memory) {
         return "SALT: bind the salt config";
@@ -95,7 +107,7 @@ contract BindSaltConfig is SaltSafeBundleScript {
     function preflight() internal view override {
         LibConfigRegistry.checkCodeHash();
         address bundleSafe = address(safe());
-        LibSaltMigrations.assertNext(MIGRATION_HEAD_GENESIS, bundleSafe);
+        LibSaltMigrations.assertNext(bindSaltConfigDeclaration(), bundleSafe);
         IConfigRegistryV5 registry = IConfigRegistryV5(LibConfigRegistryDeploy.CONFIG_REGISTRY_DEPLOYED_ADDRESS);
         (bytes32[] memory names, ConfigBinding[] memory values) = bindings();
         for (uint256 i = 0; i < names.length; i++) {
@@ -116,7 +128,7 @@ contract BindSaltConfig is SaltSafeBundleScript {
                 txs[count++] = LibRootConfigBinding.registerTx(names[i], values[i]);
             }
         }
-        txs[count++] = LibSaltMigrations.recordTx(LibSaltMigrations.BIND_SALT_CONFIG, MIGRATION_HEAD_GENESIS);
+        txs[count++] = LibSaltMigrations.recordTx(bindSaltConfigDeclaration());
         assembly ("memory-safe") {
             mstore(txs, count)
         }
@@ -130,6 +142,6 @@ contract BindSaltConfig is SaltSafeBundleScript {
             (bool isBound, bytes memory value, uint256 registeredAt) = LibRootConfigBinding.bound(names[i], values[i]);
             if (!isBound) revert SaltConfigBindingMismatch(names[i], value, registeredAt);
         }
-        LibSaltMigrations.assertRecorded(LibSaltMigrations.BIND_SALT_CONFIG);
+        LibSaltMigrations.assertRecorded(bindSaltConfigDeclaration());
     }
 }

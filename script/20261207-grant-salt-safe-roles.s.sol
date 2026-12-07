@@ -14,6 +14,7 @@ import {
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH,
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS
 } from "../src/generated/candidate/SaltAuthorizerClone.sol";
+import {ISaltScript, ScriptDeclaration} from "../src/interface/ISaltScript.sol";
 import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 
@@ -26,11 +27,22 @@ error UnexpectedAuthorizerCloneCodeHash(bytes32 expected, bytes32 actual);
 /// @param role The role.
 error SaltSafeRoleMissing(bytes32 role);
 
+/// @notice This script's declaration on the salt line, after the salt config binding.
+/// @return The declaration.
+function grantSaltSafeRolesDeclaration() pure returns (ScriptDeclaration memory) {
+    return ScriptDeclaration({id: LibSaltMigrations.GRANT_SALT_SAFE_ROLES, onto: LibSaltMigrations.BIND_SALT_CONFIG});
+}
+
 /// @title GrantSaltSafeRoles
 /// @notice Authors the Ethereum governance Safe bundle that grants the salt Safe DEPOSIT, WITHDRAW and CERTIFY on the
 /// authoriser clone, skipping each role it already holds, and records `LibSaltMigrations.GRANT_SALT_SAFE_ROLES` onto
 /// `LibSaltMigrations.BIND_SALT_CONFIG`.
-contract GrantSaltSafeRoles is SaltSafeBundleScript {
+contract GrantSaltSafeRoles is SaltSafeBundleScript, ISaltScript {
+    /// @inheritdoc ISaltScript
+    function declaration(uint256) external pure returns (ScriptDeclaration memory) {
+        return grantSaltSafeRolesDeclaration();
+    }
+
     /// @inheritdoc SafeBundleScript
     function bundleName() internal pure override returns (string memory) {
         return "SALT: grant the salt Safe mint, burn and certify";
@@ -62,7 +74,7 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript {
         if (actual != SALT_AUTHORIZER_CLONE_CODEHASH) {
             revert UnexpectedAuthorizerCloneCodeHash(SALT_AUTHORIZER_CLONE_CODEHASH, actual);
         }
-        LibSaltMigrations.assertNext(LibSaltMigrations.BIND_SALT_CONFIG, address(safe()));
+        LibSaltMigrations.assertNext(grantSaltSafeRolesDeclaration(), address(safe()));
     }
 
     /// @inheritdoc SafeBundleScript
@@ -81,8 +93,7 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript {
                 });
             }
         }
-        txs[count++] =
-            LibSaltMigrations.recordTx(LibSaltMigrations.GRANT_SALT_SAFE_ROLES, LibSaltMigrations.BIND_SALT_CONFIG);
+        txs[count++] = LibSaltMigrations.recordTx(grantSaltSafeRolesDeclaration());
         assembly ("memory-safe") {
             mstore(txs, count)
         }
@@ -96,6 +107,6 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript {
         for (uint256 i = 0; i < r.length; i++) {
             if (!authorizer.hasRole(r[i], LibSaltGovernance.SALT_SAFE)) revert SaltSafeRoleMissing(r[i]);
         }
-        LibSaltMigrations.assertRecorded(LibSaltMigrations.GRANT_SALT_SAFE_ROLES);
+        LibSaltMigrations.assertRecorded(grantSaltSafeRolesDeclaration());
     }
 }
