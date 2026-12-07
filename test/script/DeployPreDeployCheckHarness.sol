@@ -5,6 +5,7 @@ pragma solidity =0.8.25;
 import {DeploySuite} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
 import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
 import {Deploy} from "../../script/Deploy.sol";
+import {LibSaltTokenConfig} from "../../src/lib/LibSaltTokenConfig.sol";
 
 contract DeployPreDeployCheckHarness is Deploy {
     function suite(string memory name) external view returns (DeploySuite memory) {
@@ -24,7 +25,7 @@ contract DeployPreDeployCheckHarness is Deploy {
     }
 
     function tokenSuiteName() external pure returns (string memory) {
-        return TOKEN;
+        return string.concat(TOKEN_PREFIX, lowercase(LibSaltTokenConfig.saltTokenConfigs()[0].symbol));
     }
 
     function uncheckedSuiteNames() external pure returns (string[] memory) {

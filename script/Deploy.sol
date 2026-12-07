@@ -18,6 +18,7 @@ import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
 import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltTokenConfig, TokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
 
 error BeaconInitialOwnerMismatch(address bound, address expected);
 error AuthoriserInitialAdminMismatch(address bound, address expected);
@@ -48,9 +49,19 @@ contract Deploy is SaltDeploySuites, RainDeployBroadcast {
             if (bound != LibSaltGovernance.GOVERNANCE_SAFE) {
                 revert AuthoriserInitialAdminMismatch(bound, LibSaltGovernance.GOVERNANCE_SAFE);
             }
-        } else if (name == keccak256(bytes(TOKEN))) {
+        } else if (isTokenSuite(name)) {
             checkToken();
         }
+    }
+
+    function isTokenSuite(bytes32 name) internal pure returns (bool) {
+        TokenConfig[] memory configs = LibSaltTokenConfig.saltTokenConfigs();
+        for (uint256 i = 0; i < configs.length; i++) {
+            if (name == keccak256(bytes(string.concat(TOKEN_PREFIX, lowercase(configs[i].symbol))))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     function checkToken() internal view {
