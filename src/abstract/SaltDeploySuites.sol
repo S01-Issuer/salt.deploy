@@ -84,8 +84,8 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     string constant RECEIPT = "salt-receipt";
     string constant RECEIPT_VAULT_BEACON = "salt-receipt-vault-beacon";
     string constant RECEIPT_BEACON = "salt-receipt-beacon";
-    string constant AUTHORIZER = "salt-authorizer";
-    string constant AUTHORIZER_CLONE = "salt-authorizer-clone";
+    string constant AUTHORIZER = "salt-offchain-asset-receipt-vault-authorizer";
+    string constant AUTHORISER = "salt-authoriser";
     string constant TOKEN = "salt-token";
 
     string constant RECEIPT_VAULT_PATH = "src/concrete/SaltReceiptVault.sol:SaltReceiptVault";
@@ -217,7 +217,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     function authoriserClones() internal pure returns (CloneDeploy[] memory) {
         CloneDeploy[] memory clones = new CloneDeploy[](1);
         clones[0] = CloneDeploy({
-            suite: AUTHORIZER_CLONE,
+            suite: AUTHORISER,
             factory: CLONE_FACTORY_ADDRESS,
             implementation: LibSaltAuthoriserClone.implementation(),
             data: LibSaltAuthoriserClone.cloneData(),

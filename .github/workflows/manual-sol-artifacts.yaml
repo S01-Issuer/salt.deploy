@@ -11,8 +11,8 @@ on:
           - salt-receipt
           - salt-receipt-vault-beacon
           - salt-receipt-beacon
-          - salt-authorizer
-          - salt-authorizer-clone
+          - salt-offchain-asset-receipt-vault-authorizer
+          - salt-authoriser
           - salt-token
           - salt-receipt-vault@0_1_0
           - salt-receipt@0_1_0

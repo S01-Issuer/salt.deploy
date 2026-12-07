@@ -55,7 +55,7 @@ contract Build is BuildScript, SaltDeploySuites {
             candidate: declaredCandidate(d, AUTHORIZER)
         });
         contracts[5] = GeneratedContract({
-            contractName: "SaltAuthorizerClone", constantPrefix: "", candidate: declaredCandidate(d, AUTHORIZER_CLONE)
+            contractName: "SaltAuthorizerClone", constantPrefix: "", candidate: declaredCandidate(d, AUTHORISER)
         });
         contracts[6] =
             GeneratedContract({contractName: "SaltToken", constantPrefix: "", candidate: declaredCandidate(d, TOKEN)});
