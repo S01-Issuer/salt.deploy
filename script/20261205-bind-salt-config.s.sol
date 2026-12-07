@@ -12,7 +12,10 @@ import {LibConfigRegistryDeploy} from "rain-deploy-0.1.51/src/lib/LibConfigRegis
 import {ConfigBinding} from "rain-deploy-0.1.51/src/lib/LibConfigRegistryRegister.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.51/src/lib/LibRegistryAuthority.sol";
 import {LibRegistryDelegates} from "rain-deploy-0.1.51/src/lib/LibRegistryDelegates.sol";
+import {LibRootConfigBinding} from "rain-deploy-0.1.51/src/lib/LibRootConfigBinding.sol";
 import {SafeTx} from "rain-deploy-0.1.51/src/lib/LibSafeTx.sol";
+import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.51/src/interface/IMigrationScript.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.0/src/lib/LibSafeInvariants.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1
@@ -20,10 +23,7 @@ import {
 import {IAuthorizeV1} from "rain-vats-0.2.31/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/candidate/SaltAuthorizerClone.sol";
-import {LibRootConfigBinding} from "../src/lib/LibRootConfigBinding.sol";
-import {ISaltScript, ScriptDeclaration} from "../src/interface/ISaltScript.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
-import {LibSafeInvariants} from "../src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
@@ -50,8 +50,8 @@ function bindSaltConfigDeclaration() pure returns (ScriptDeclaration memory) {
 /// as the root's approved delegate, skipping each name already bound to its salt value, and records
 /// `LibSaltMigrations.BIND_SALT_CONFIG` as the first migration on the salt line. A name bound to any other value is
 /// refused.
-contract BindSaltConfig is SaltSafeBundleScript, ISaltScript {
-    /// @inheritdoc ISaltScript
+contract BindSaltConfig is SaltSafeBundleScript, IMigrationScript {
+    /// @inheritdoc IMigrationScript
     function declaration(uint256) external pure returns (ScriptDeclaration memory) {
         return bindSaltConfigDeclaration();
     }

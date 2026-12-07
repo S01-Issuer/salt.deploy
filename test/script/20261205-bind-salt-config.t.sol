@@ -13,8 +13,8 @@ import {LibSafeFork} from "rain-deploy-0.1.51/src/lib/LibSafeFork.sol";
 import {LibSafeTxBuilderJson} from "rain-deploy-0.1.51/src/lib/LibSafeTxBuilderJson.sol";
 
 import {SafeNotRootConfigDelegate} from "../../script/20261205-bind-salt-config.s.sol";
-import {RootNameBoundToOther} from "../../src/lib/LibRootConfigBinding.sol";
-import {LibSafeInvariants} from "../../src/lib/LibSafeInvariants.sol";
+import {RootNameBoundToOther} from "rain-deploy-0.1.51/src/lib/LibRootConfigBinding.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.0/src/lib/LibSafeInvariants.sol";
 import {
     LibSaltMigrations,
     SaltLineWriterNotApproved,

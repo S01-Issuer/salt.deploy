@@ -11,7 +11,7 @@ import {LibRegistryDelegates} from "rain-deploy-0.1.51/src/lib/LibRegistryDelega
 import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.51/src/lib/LibRainDeploy.sol";
 import {SafeTx} from "rain-deploy-0.1.51/src/lib/LibSafeTx.sol";
 
-import {ScriptDeclaration} from "../interface/ISaltScript.sol";
+import {ScriptDeclaration} from "rain-deploy-0.1.51/src/interface/IMigrationScript.sol";
 
 /// @notice The salt line is not at the head a migration is applied onto: the migration is already recorded, or its
 /// predecessor is not.
