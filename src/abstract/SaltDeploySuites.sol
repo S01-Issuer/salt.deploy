@@ -73,7 +73,12 @@ import {LibSaltDeployNetworks} from "../lib/LibSaltDeployNetworks.sol";
 import {LibSaltTokenConfig, TokenConfig} from "../lib/LibSaltTokenConfig.sol";
 import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
 
-/// @notice Suite keys are the `manual-sol-artifacts.yaml` dispatch choices.
+/// @title SaltDeploySuites
+/// @notice Every deterministic deployment this repo makes, declared once for
+/// the deploy script and the verification tests. Released suites alias the
+/// frozen `src/generated/<tag>/` record; candidates alias `candidate/`.
+///
+/// Suite keys are the `manual-sol-artifacts.yaml` dispatch choices.
 abstract contract SaltDeploySuites is RainDeploySuitesBase {
     string constant RECEIPT_VAULT = "salt-receipt-vault";
     string constant RECEIPT = "salt-receipt";
