@@ -21,7 +21,9 @@ import {
     OffchainAssetReceiptVaultConfigV4
 } from "rain-vats-0.2.31/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../generated/candidate/SaltReceiptVault.sol";
-import {RUNTIME_CODE as SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE} from "../generated/candidate/SaltReceiptVaultBeacon.sol";
+import {
+    RUNTIME_CODE as SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE
+} from "../generated/candidate/SaltReceiptVaultBeacon.sol";
 import {LibSaltReceiptVaultDeploy} from "./LibSaltReceiptVaultDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "./LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltBeaconPerNetwork} from "./LibSaltBeaconPerNetwork.sol";
