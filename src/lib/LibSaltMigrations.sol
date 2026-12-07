@@ -8,6 +8,7 @@ import {LibMigrationRegistry} from "rain-deploy-0.1.50/src/lib/LibMigrationRegis
 import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.50/src/lib/LibMigrationRegistryDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
 import {LibRegistryDelegates} from "rain-deploy-0.1.50/src/lib/LibRegistryDelegates.sol";
+import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
 import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
 
 import {ScriptDeclaration} from "../interface/ISaltScript.sol";
@@ -116,5 +117,13 @@ library LibSaltMigrations {
     /// @return The head.
     function head() internal view returns (bytes32) {
         return LibMigrationRegistry.headV5(LibRegistryAuthority.ROOT_AUTHORITY, NAMESPACE);
+    }
+
+    /// @notice Every chain with a salt line: Ethereum.
+    /// @return The networks, in manifest order.
+    function lineNetworks() internal pure returns (SupportedNetwork[] memory) {
+        string[] memory networks = new string[](1);
+        networks[0] = LibRainDeploy.ETHEREUM;
+        return LibRainDeploy.declaredNetworkConfigs(networks);
     }
 }
