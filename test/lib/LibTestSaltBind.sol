@@ -91,6 +91,13 @@ library LibTestSaltBind {
         MIGRATION_DELEGATES.revokeUnscopedV5(delegate);
     }
 
+    /// @notice Revokes both approvals that let `delegate` write the salt line.
+    function revokeSaltLine(Vm vm, address delegate) internal {
+        revokeMigrationUnscoped(vm, delegate);
+        vm.prank(LibRegistryAuthority.ROOT_AUTHORITY);
+        MIGRATION_DELEGATES.revokeV5(LibSaltMigrations.NAMESPACE, delegate);
+    }
+
     function record(Vm vm, address writer, bytes32 migration, bytes32 onto) internal {
         vm.prank(writer);
         IMigrationRegistryV5(LibMigrationRegistryDeploy.MIGRATION_REGISTRY_DEPLOYED_ADDRESS)
