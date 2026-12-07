@@ -5,6 +5,7 @@ pragma solidity =0.8.25;
 import {Enum} from "safe-global-safe-smart-account-1.4.1-3/contracts/common/Enum.sol";
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
 import {SafeBundleScript} from "rain-deploy-0.1.50/src/abstract/SafeBundleScript.sol";
+import {SaltSafeBundleScript} from "../src/abstract/SaltSafeBundleScript.sol";
 import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
 import {IAccessControl} from "@openzeppelin-contracts-5.7.0/access/IAccessControl.sol";
 import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.31/src/abstract/OffchainAssetReceiptVault.sol";
@@ -29,7 +30,7 @@ error SaltSafeRoleMissing(bytes32 role);
 /// @notice Authors the Ethereum governance Safe bundle that grants the salt Safe DEPOSIT, WITHDRAW and CERTIFY on the
 /// authoriser clone, skipping each role it already holds, and records `LibSaltMigrations.GRANT_SALT_SAFE_ROLES` onto
 /// `LibSaltMigrations.BIND_SALT_CONFIG`.
-contract GrantSaltSafeRoles is SafeBundleScript {
+contract GrantSaltSafeRoles is SaltSafeBundleScript {
     /// @inheritdoc SafeBundleScript
     function bundleName() internal pure override returns (string memory) {
         return "SALT: grant the salt Safe mint, burn and certify";

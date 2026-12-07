@@ -4,6 +4,7 @@ pragma solidity =0.8.25;
 
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
 import {SafeBundleScript} from "rain-deploy-0.1.50/src/abstract/SafeBundleScript.sol";
+import {SaltSafeBundleScript} from "../src/abstract/SaltSafeBundleScript.sol";
 import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.50/src/interface/IMigrationRegistryV5.sol";
 import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
 import {LibConfigRegistry} from "rain-deploy-0.1.50/src/lib/LibConfigRegistry.sol";
@@ -42,7 +43,7 @@ error SaltConfigBindingMismatch(bytes32 name, bytes value, uint256 registeredAt)
 /// as the root's approved delegate, skipping each name already bound to its salt value, and records
 /// `LibSaltMigrations.BIND_SALT_CONFIG` as the first migration on the salt line. A name bound to any other value is
 /// refused.
-contract BindSaltConfig is SafeBundleScript {
+contract BindSaltConfig is SaltSafeBundleScript {
     /// @inheritdoc SafeBundleScript
     function bundleName() internal pure override returns (string memory) {
         return "SALT: bind the salt config";
