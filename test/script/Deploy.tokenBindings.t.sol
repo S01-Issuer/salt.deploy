@@ -35,17 +35,21 @@ contract DeployTokenBindingsTest is Test {
     address internal constant SAFE = LibSaltGovernance.GOVERNANCE_SAFE;
 
     DeployPreDeployCheckHarness internal harness;
+    /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
+    bytes internal sSuite;
+    SupportedNetwork internal sNetwork;
 
     function setUp() external {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
+        sSuite = abi.encode(harness.suite(harness.tokenSuiteName()));
+        SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
+        assertEq(networks.length, 1, "networks");
+        sNetwork = networks[0];
     }
 
     function check() internal {
-        DeploySuite memory suite = harness.suite(harness.tokenSuiteName());
-        SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
-        assertEq(networks.length, 1, "networks");
-        harness.exposedPreDeployCheck(suite, networks[0]);
+        harness.exposedPreDeployCheck(abi.decode(sSuite, (DeploySuite)), sNetwork);
     }
 
     function bindAddress(bytes32 name, address value) internal {
@@ -54,7 +58,11 @@ contract DeployTokenBindingsTest is Test {
 
     function bindRbacValue(bytes memory value) internal {
         LibTestDeploy.bind(
-            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME, OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE, value
+            vm,
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.RBAC_NAME,
+            OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
+            value
         );
     }
 
@@ -115,7 +123,11 @@ contract DeployTokenBindingsTest is Test {
 
     function testTokenRefusesBeaconBindingOfAnotherValueType() external {
         LibTestDeploy.bind(
-            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.VAULT_BEACON_NAME, "bytes32", abi.encode(VAULT_BEACON)
+            vm,
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.VAULT_BEACON_NAME,
+            "bytes32",
+            abi.encode(VAULT_BEACON)
         );
         bindAddress(LibSaltConfig.RECEIPT_BEACON_NAME, RECEIPT_BEACON);
         bindRbac(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS);
@@ -163,7 +175,9 @@ contract DeployTokenBindingsTest is Test {
         bindBeacons();
         bindRbacValue(abi.encodePacked(abi.encode(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS), extra));
         vm.expectRevert(
-            abi.encodeWithSelector(NonCanonicalRbac.selector, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME)
+            abi.encodeWithSelector(
+                NonCanonicalRbac.selector, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME
+            )
         );
         check();
     }

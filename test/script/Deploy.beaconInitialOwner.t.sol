@@ -15,42 +15,43 @@ import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
 contract DeployBeaconInitialOwnerTest is Test {
     DeployPreDeployCheckHarness internal harness;
+    /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
+    bytes[] internal sBeaconSuites;
+    SupportedNetwork internal sNetwork;
 
     function setUp() external {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
-    }
-
-    function beaconSuites() internal view returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](2);
-        suites[0] = harness.suite(harness.receiptVaultBeaconSuiteName());
-        suites[1] = harness.suite(harness.receiptBeaconSuiteName());
-        return suites;
-    }
-
-    function network() internal view returns (SupportedNetwork memory) {
+        sBeaconSuites.push(abi.encode(harness.suite(harness.receiptVaultBeaconSuiteName())));
+        sBeaconSuites.push(abi.encode(harness.suite(harness.receiptBeaconSuiteName())));
         SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
         assertEq(networks.length, 1, "networks");
-        return networks[0];
+        sNetwork = networks[0];
+    }
+
+    function check(uint256 i) internal {
+        harness.exposedPreDeployCheck(abi.decode(sBeaconSuites[i], (DeploySuite)), sNetwork);
     }
 
     function bindBeaconInitialOwner(address owner) internal {
         LibTestDeploy.bind(
-            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.BEACON_INITIAL_OWNER_NAME, "address", abi.encode(owner)
+            vm,
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.BEACON_INITIAL_OWNER_NAME,
+            "address",
+            abi.encode(owner)
         );
     }
 
     function testBeaconsAcceptTheGovernanceSafe() external {
         bindBeaconInitialOwner(LibSaltGovernance.GOVERNANCE_SAFE);
-        DeploySuite[] memory suites = beaconSuites();
-        for (uint256 i = 0; i < suites.length; i++) {
-            harness.exposedPreDeployCheck(suites[i], network());
+        for (uint256 i = 0; i < sBeaconSuites.length; i++) {
+            check(i);
         }
     }
 
     function testBeaconsRefuseUnboundInitialOwner() external {
-        DeploySuite[] memory suites = beaconSuites();
-        for (uint256 i = 0; i < suites.length; i++) {
+        for (uint256 i = 0; i < sBeaconSuites.length; i++) {
             vm.expectRevert(
                 abi.encodeWithSelector(
                     IConfigRegistryV5.NameNotRegistered.selector,
@@ -58,19 +59,18 @@ contract DeployBeaconInitialOwnerTest is Test {
                     LibSaltConfig.BEACON_INITIAL_OWNER_NAME
                 )
             );
-            harness.exposedPreDeployCheck(suites[i], network());
+            check(i);
         }
     }
 
     function testFuzzBeaconsRefuseAnyOtherBoundOwner(address bound) external {
         vm.assume(bound != LibSaltGovernance.GOVERNANCE_SAFE);
         bindBeaconInitialOwner(bound);
-        DeploySuite[] memory suites = beaconSuites();
-        for (uint256 i = 0; i < suites.length; i++) {
+        for (uint256 i = 0; i < sBeaconSuites.length; i++) {
             vm.expectRevert(
                 abi.encodeWithSelector(BeaconInitialOwnerMismatch.selector, bound, LibSaltGovernance.GOVERNANCE_SAFE)
             );
-            harness.exposedPreDeployCheck(suites[i], network());
+            check(i);
         }
     }
 
@@ -83,9 +83,8 @@ contract DeployBeaconInitialOwnerTest is Test {
             "address",
             abi.encode(address(1))
         );
-        DeploySuite[] memory suites = beaconSuites();
-        for (uint256 i = 0; i < suites.length; i++) {
-            harness.exposedPreDeployCheck(suites[i], network());
+        for (uint256 i = 0; i < sBeaconSuites.length; i++) {
+            check(i);
         }
     }
 }

@@ -9,7 +9,9 @@ import {
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
 } from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 
-import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../../src/generated/candidate/SaltAuthorizerClone.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS
+} from "../../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_ADDRESS
 } from "../../../src/generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";

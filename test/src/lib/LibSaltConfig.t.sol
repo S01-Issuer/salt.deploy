@@ -50,7 +50,11 @@ contract LibSaltConfigTest is Test {
 
     function testFuzzBeaconInitialOwnerFollowsBinding(address first, address second) external {
         LibTestDeploy.bind(
-            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.BEACON_INITIAL_OWNER_NAME, "address", abi.encode(first)
+            vm,
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.BEACON_INITIAL_OWNER_NAME,
+            "address",
+            abi.encode(first)
         );
         assertEq(harness.beaconInitialOwner(), first);
         LibTestDeploy.bind(
@@ -87,7 +91,11 @@ contract LibSaltConfigTest is Test {
     function testFuzzBeaconInitialOwnerRefusesNonAddressValueType(string memory valueType, address owner) external {
         vm.assume(bytes(valueType).length > 0 && keccak256(bytes(valueType)) != keccak256("address"));
         LibTestDeploy.bind(
-            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.BEACON_INITIAL_OWNER_NAME, valueType, abi.encode(owner)
+            vm,
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.BEACON_INITIAL_OWNER_NAME,
+            valueType,
+            abi.encode(owner)
         );
         vm.expectRevert(
             abi.encodeWithSelector(

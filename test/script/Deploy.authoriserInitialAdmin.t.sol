@@ -7,7 +7,9 @@ import {DeploySuite} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.
 import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
 import {SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
-import {NonCanonicalInitialAdmin} from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+import {
+    NonCanonicalInitialAdmin
+} from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {AuthoriserInitialAdminMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
@@ -16,17 +18,21 @@ import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
 contract DeployAuthoriserInitialAdminTest is Test {
     DeployPreDeployCheckHarness internal harness;
+    /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
+    bytes internal sSuite;
+    SupportedNetwork internal sNetwork;
 
     function setUp() external {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
+        sSuite = abi.encode(harness.suite(harness.authoriserCloneSuiteName()));
+        SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
+        assertEq(networks.length, 1, "networks");
+        sNetwork = networks[0];
     }
 
     function check() internal {
-        DeploySuite memory suite = harness.suite(harness.authoriserCloneSuiteName());
-        SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
-        assertEq(networks.length, 1, "networks");
-        harness.exposedPreDeployCheck(suite, networks[0]);
+        harness.exposedPreDeployCheck(abi.decode(sSuite, (DeploySuite)), sNetwork);
     }
 
     function bindAuthoriserInitialAdminValue(bytes memory value) internal {
