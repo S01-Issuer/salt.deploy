@@ -75,7 +75,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     string constant RECEIPT_VAULT_BEACON = "salt-receipt-vault-beacon";
     string constant RECEIPT_BEACON = "salt-receipt-beacon";
     string constant AUTHORIZER = "salt-offchain-asset-receipt-vault-authorizer";
-    string constant AUTHORISER = "salt-authoriser";
+    string constant AUTHORIZER_CLONE = "salt-authoriser";
     string constant TOKEN_PREFIX = "salt-token-";
 
     string constant RECEIPT_VAULT_PATH = "src/concrete/SaltReceiptVault.sol:SaltReceiptVault";
@@ -207,7 +207,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     function authoriserClones() internal pure returns (CloneDeploy[] memory) {
         CloneDeploy[] memory clones = new CloneDeploy[](1);
         clones[0] = CloneDeploy({
-            suite: AUTHORISER,
+            suite: AUTHORIZER_CLONE,
             factory: CLONE_FACTORY_ADDRESS,
             implementation: LibSaltAuthoriserClone.implementation(),
             data: LibSaltAuthoriserClone.cloneData(),
@@ -291,14 +291,6 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
 
     function anchored(DeploySuite memory snapshot) internal pure returns (DeployCandidate memory) {
         return DeployCandidate({snapshot: snapshot, unanchorableReason: ""});
-    }
-
-    function unanchored(DeploySuite memory snapshot, string memory reason)
-        internal
-        pure
-        returns (DeployCandidate memory)
-    {
-        return DeployCandidate({snapshot: snapshot, unanchorableReason: reason});
     }
 
     function one(address a, bytes memory aCode) internal pure returns (DeployDependency[] memory) {
