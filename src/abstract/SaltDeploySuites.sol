@@ -76,7 +76,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     string constant RECEIPT_BEACON = "salt-receipt-beacon";
     string constant AUTHORIZER = "salt-offchain-asset-receipt-vault-authorizer";
     string constant AUTHORISER = "salt-authoriser";
-    string constant TOKEN = "salt-token";
+    string constant TOKEN_PREFIX = "salt-token-";
 
     string constant RECEIPT_VAULT_PATH = "src/concrete/SaltReceiptVault.sol:SaltReceiptVault";
     string constant RECEIPT_PATH = "src/concrete/SaltReceipt.sol:SaltReceipt";
@@ -224,6 +224,17 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         return clones;
     }
 
+    /// Suite keys allow only lowercase letters and hyphens; token symbols carry uppercase.
+    function lowercase(string memory s) internal pure returns (string memory) {
+        bytes memory b = bytes(s);
+        bytes memory out = new bytes(b.length);
+        for (uint256 i = 0; i < b.length; i++) {
+            bytes1 c = b[i];
+            out[i] = c >= "A" && c <= "Z" ? bytes1(uint8(c) + 32) : c;
+        }
+        return string(out);
+    }
+
     function addTokenSuites(DeployDeclaration memory declared, TokenConfig[] memory configs) internal pure {
         LibCloneCandidates.addRegistryBeaconProxies(
             declared, tokenSuites(LibCloneCandidates.chainIds(declared), configs)
@@ -240,7 +251,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             RegistryBeaconProxyParams memory params =
                 LibSaltTokenParams.tokenParam(configs[i], chainIds, LibSaltTokenProxy.RUNTIME_CODE);
             suites[i] = RegistryBeaconProxyDeploy({
-                suite: TOKEN,
+                suite: string.concat(TOKEN_PREFIX, lowercase(configs[i].symbol)),
                 factory: params.factory,
                 registry: params.registry,
                 authority: params.authority,

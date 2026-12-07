@@ -13,7 +13,7 @@ on:
           - salt-receipt-beacon
           - salt-offchain-asset-receipt-vault-authorizer
           - salt-authoriser
-          - salt-token
+          - salt-token-tsalt
           - salt-receipt-vault@0_1_0
           - salt-receipt@0_1_0
           - salt-receipt-vault-beacon@0_1_0
