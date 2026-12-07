@@ -3,8 +3,8 @@
 The **deployment** half of the salt offchain-asset receipt vault: the concrete
 `SaltReceiptVault`, `SaltReceipt`, their beacons and the
 `SaltOffchainAssetReceiptVaultAuthorizerV1`, the authorizer clone and the
-`salt-token-tsalt` proxy, the rolling `src/generated/candidate/` snapshot of their
-deterministic deploy records, the pin libs over those records, the frozen
+`salt-token-tsalt` proxy, the rolling `src/generated/candidate/` snapshot of
+their deterministic deploy records, the pin libs over those records, the frozen
 per-release snapshots under `src/generated/<tag>/`, the deploy script and the
 Safe bundle scripts under `script/`.
 
