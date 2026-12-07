@@ -158,11 +158,11 @@ contract GrantSaltSafeRolesTest is Test {
     function testRolesAlreadyHeldAreSkippedAndStillRecorded() external {
         GrantSaltSafeRolesHarness script = fork("skip");
         bytes32[] memory r = roles();
-        for (uint256 held = 0; held < (1 << r.length); held++) {
+        for (uint256 held = 0; held < 2 ** r.length; held++) {
             uint256 before = vm.snapshotState();
             uint256 missing = 0;
             for (uint256 i = 0; i < r.length; i++) {
-                if (held & (1 << i) != 0) grantDirect(r[i]);
+                if ((held >> i) & 1 == 1) grantDirect(r[i]);
                 else missing++;
             }
             vm.warp(block.timestamp + 1);
@@ -172,7 +172,7 @@ contract GrantSaltSafeRolesTest is Test {
             assertEq(txs.length, missing + 1, "missing grants and the record");
             uint256 j = 0;
             for (uint256 i = 0; i < r.length; i++) {
-                if (held & (1 << i) == 0) {
+                if ((held >> i) & 1 == 0) {
                     assertEq(txs[j++].data, abi.encodeCall(IAccessControl.grantRole, (r[i], SALT_SAFE)), "grant data");
                 }
             }
