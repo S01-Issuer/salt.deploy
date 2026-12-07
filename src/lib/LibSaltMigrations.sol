@@ -43,6 +43,10 @@ library LibSaltMigrations {
     /// @notice `script/20261205-bind-salt-config.s.sol`: every salt ConfigRegistry binding under the root.
     bytes32 internal constant BIND_SALT_CONFIG = keccak256("script/20261205-bind-salt-config.s.sol");
 
+    /// @notice `script/20261207-grant-salt-safe-roles.s.sol`: the salt Safe's DEPOSIT, WITHDRAW and CERTIFY on the
+    /// authoriser clone.
+    bytes32 internal constant GRANT_SALT_SAFE_ROLES = keccak256("script/20261207-grant-salt-safe-roles.s.sol");
+
     /// @notice The registry call that writes `migration`'s record onto `onto`, sent by a root delegate for
     /// `NAMESPACE` or unscoped. Verifies the registry's code hash first.
     /// @param migration The migration.

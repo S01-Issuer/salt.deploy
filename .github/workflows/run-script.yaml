@@ -9,6 +9,7 @@ on:
         options:
           # Append-only: the date-prefixed filename under `script/`, without `.s.sol`.
           - 20261205-bind-salt-config
+          - 20261207-grant-salt-safe-roles
       network:
         description: 'Network to author against'
         required: true
