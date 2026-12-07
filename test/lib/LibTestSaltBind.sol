@@ -48,7 +48,7 @@ library LibTestSaltBind {
         values[0] = abi.encode(LibSaltGovernance.GOVERNANCE_SAFE);
         names[1] = LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME;
         types[1] = "address";
-        values[1] = abi.encode(LibSaltGovernance.SALT_SAFE);
+        values[1] = abi.encode(LibSaltGovernance.GOVERNANCE_SAFE);
         names[2] = LibSaltConfig.RBAC_NAME;
         types[2] = OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE;
         values[2] = abi.encode(

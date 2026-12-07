@@ -67,7 +67,7 @@ contract BindSaltConfig is SafeBundleScript {
         names[0] = LibSaltConfig.BEACON_INITIAL_OWNER_NAME;
         values[0] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.GOVERNANCE_SAFE), "");
         names[1] = LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME;
-        values[1] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.SALT_SAFE), "");
+        values[1] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.GOVERNANCE_SAFE), "");
         names[2] = LibSaltConfig.RBAC_NAME;
         values[2] = ConfigBinding(
             "",
