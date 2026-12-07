@@ -70,6 +70,7 @@ import {
 } from "../lib/LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../lib/LibSaltConfig.sol";
+import {LibSaltTokenConfig, TokenConfig} from "../lib/LibSaltTokenConfig.sol";
 import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
 
 /// @notice Suite keys are the `manual-sol-artifacts.yaml` dispatch choices.
@@ -81,9 +82,6 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     string constant AUTHORIZER = "salt-authorizer";
     string constant AUTHORIZER_CLONE = "salt-authorizer-clone";
     string constant TOKEN = "salt-token";
-
-    string constant TOKEN_NAME = "Tokenized SALT Credit Notes";
-    string constant TOKEN_SYMBOL = "tSALT";
 
     string constant RECEIPT_VAULT_PATH = "src/concrete/SaltReceiptVault.sol:SaltReceiptVault";
     string constant RECEIPT_PATH = "src/concrete/SaltReceipt.sol:SaltReceipt";
@@ -226,11 +224,12 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
 
     /// `abi.encode(OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG, config)` for the SALT vault.
     function tokenData() internal pure returns (bytes memory) {
+        TokenConfig memory tokenConfig = LibSaltTokenConfig.saltTokenConfig();
         return abi.encode(
             OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
             OffchainAssetReceiptVaultConfigV4({
-                name: TOKEN_NAME,
-                symbol: TOKEN_SYMBOL,
+                name: tokenConfig.name,
+                symbol: tokenConfig.symbol,
                 authority: LibRegistryAuthority.ROOT_AUTHORITY,
                 rbacName: LibSaltConfig.RBAC_NAME,
                 receiptBeaconName: LibSaltConfig.RECEIPT_BEACON_NAME,
