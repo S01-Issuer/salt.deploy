@@ -6,7 +6,10 @@ import {UpgradeableBeacon} from "@openzeppelin-contracts-5.7.0/proxy/beacon/Upgr
 import {LibSaltReceiptVaultDeploy} from "../lib/LibSaltReceiptVaultDeploy.sol";
 import {LibSaltConfig} from "../lib/LibSaltConfig.sol";
 
-/// @notice The owner must never call `renounceOwnership`.
+/// @title SaltReceiptVaultBeacon
+/// @notice An UpgradeableBeacon with a hardcoded implementation and its owner
+/// read from `ConfigRegistry`, enabling deterministic deployment via the Zoltu
+/// factory. The owner must never call `renounceOwnership`.
 contract SaltReceiptVaultBeacon is
     UpgradeableBeacon(LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS, LibSaltConfig.beaconInitialOwner())
 {}
