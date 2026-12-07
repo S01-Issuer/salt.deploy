@@ -18,37 +18,37 @@ on:
           - salt-receipt@0_1_0
           - salt-receipt-vault-beacon@0_1_0
           - salt-receipt-beacon@0_1_0
-          - salt-authorizer@0_1_0
-          - salt-authorizer-clone@0_1_0
-          - salt-token@0_1_0
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_0
+          - salt-authoriser@0_1_0
+          - salt-token-tsalt@0_1_0
           - salt-receipt-vault@0_1_1
           - salt-receipt@0_1_1
           - salt-receipt-vault-beacon@0_1_1
           - salt-receipt-beacon@0_1_1
-          - salt-authorizer@0_1_1
-          - salt-authorizer-clone@0_1_1
-          - salt-token@0_1_1
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_1
+          - salt-authoriser@0_1_1
+          - salt-token-tsalt@0_1_1
           - salt-receipt-vault@0_1_2
           - salt-receipt@0_1_2
           - salt-receipt-vault-beacon@0_1_2
           - salt-receipt-beacon@0_1_2
-          - salt-authorizer@0_1_2
-          - salt-authorizer-clone@0_1_2
-          - salt-token@0_1_2
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_2
+          - salt-authoriser@0_1_2
+          - salt-token-tsalt@0_1_2
           - salt-receipt-vault@0_1_3
           - salt-receipt@0_1_3
           - salt-receipt-vault-beacon@0_1_3
           - salt-receipt-beacon@0_1_3
-          - salt-authorizer@0_1_3
-          - salt-authorizer-clone@0_1_3
-          - salt-token@0_1_3
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_3
+          - salt-authoriser@0_1_3
+          - salt-token-tsalt@0_1_3
           - salt-receipt-vault@0_1_4
           - salt-receipt@0_1_4
           - salt-receipt-vault-beacon@0_1_4
           - salt-receipt-beacon@0_1_4
-          - salt-authorizer@0_1_4
-          - salt-authorizer-clone@0_1_4
-          - salt-token@0_1_4
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_4
+          - salt-authoriser@0_1_4
+          - salt-token-tsalt@0_1_4
 jobs:
   deploy:
     uses: rainlanguage/rainix/.github/workflows/rainix-manual-sol-artifacts.yaml@main
