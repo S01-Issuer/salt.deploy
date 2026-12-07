@@ -66,7 +66,9 @@ contract Deploy is SaltDeploySuites, RainDeployBroadcast {
         }
         // slither-disable-next-line unused-return
         (bytes memory value,) = LibConfigRegistry.resolve(
-            LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME, OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.RBAC_NAME,
+            OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH
         );
         OffchainAssetReceiptVaultRbacV1 memory rbac = LibOffchainAssetReceiptVaultRbac.decodeCanonical(
             LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME, value
