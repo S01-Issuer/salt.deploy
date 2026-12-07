@@ -69,7 +69,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
         DeploySuite[] memory suites = new DeploySuite[](5);
         suites[0] = DeploySuite({
-            suite: "salt-authorizer@0_1_0",
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_0",
             creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_0_CREATION_CODE,
             storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_0_DEPLOYED_ADDRESS,
             storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_0_BYTECODE_HASH,
@@ -83,7 +83,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             describedByMeta: ""
         });
         suites[1] = DeploySuite({
-            suite: "salt-authorizer@0_1_1",
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_1",
             creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_1_CREATION_CODE,
             storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_1_DEPLOYED_ADDRESS,
             storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_1_BYTECODE_HASH,
@@ -97,7 +97,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             describedByMeta: ""
         });
         suites[2] = DeploySuite({
-            suite: "salt-authorizer@0_1_2",
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_2",
             creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_CREATION_CODE,
             storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_DEPLOYED_ADDRESS,
             storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_2_BYTECODE_HASH,
@@ -111,7 +111,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             describedByMeta: ""
         });
         suites[3] = DeploySuite({
-            suite: "salt-authorizer@0_1_3",
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_3",
             creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_3_CREATION_CODE,
             storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_3_DEPLOYED_ADDRESS,
             storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_3_BYTECODE_HASH,
@@ -125,7 +125,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             describedByMeta: ""
         });
         suites[4] = DeploySuite({
-            suite: "salt-authorizer@0_1_4",
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_4",
             creationCode: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_CREATION_CODE,
             storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_DEPLOYED_ADDRESS,
             storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_BYTECODE_HASH,
