@@ -235,6 +235,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         return string(out);
     }
 
+    function tokenSuite(TokenConfig memory config) internal pure returns (string memory) {
+        return string.concat(TOKEN_PREFIX, lowercase(config.symbol));
+    }
+
     function addTokenSuites(DeployDeclaration memory declared, TokenConfig[] memory configs) internal pure {
         LibCloneCandidates.addRegistryBeaconProxies(
             declared, tokenSuites(LibCloneCandidates.chainIds(declared), configs)
@@ -251,7 +255,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             RegistryBeaconProxyParams memory params =
                 LibSaltTokenParams.tokenParam(configs[i], chainIds, LibSaltTokenProxy.RUNTIME_CODE);
             suites[i] = RegistryBeaconProxyDeploy({
-                suite: string.concat(TOKEN_PREFIX, lowercase(configs[i].symbol)),
+                suite: tokenSuite(configs[i]),
                 factory: params.factory,
                 registry: params.registry,
                 authority: params.authority,

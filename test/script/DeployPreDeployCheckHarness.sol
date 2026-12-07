@@ -25,7 +25,7 @@ contract DeployPreDeployCheckHarness is Deploy {
     }
 
     function tokenSuiteName() external pure returns (string memory) {
-        return string.concat(TOKEN_PREFIX, lowercase(LibSaltTokenConfig.saltTokenConfigs()[0].symbol));
+        return tokenSuite(LibSaltTokenConfig.saltTokenConfigs()[0]);
     }
 
     function uncheckedSuiteNames() external pure returns (string[] memory) {

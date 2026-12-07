@@ -57,7 +57,7 @@ contract Deploy is SaltDeploySuites, RainDeployBroadcast {
     function isTokenSuite(bytes32 name) internal pure returns (bool) {
         TokenConfig[] memory configs = LibSaltTokenConfig.saltTokenConfigs();
         for (uint256 i = 0; i < configs.length; i++) {
-            if (name == keccak256(bytes(string.concat(TOKEN_PREFIX, lowercase(configs[i].symbol))))) {
+            if (name == keccak256(bytes(tokenSuite(configs[i])))) {
                 return true;
             }
         }
