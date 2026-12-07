@@ -17,12 +17,13 @@ import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../src/lib/
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
 import {GrantSaltSafeRolesHarness} from "./GrantSaltSafeRolesHarness.sol";
 import {LibTestSaltBind} from "../lib/LibTestSaltBind.sol";
-import {IRecordScriptHooks, RootLineRecordScriptTest} from "../lib/RootLineRecordScriptTest.sol";
+import {IRecordScriptHooks} from "../lib/RootLineRecordScriptTest.sol";
+import {RootLineRecordOntoRecordScriptTest} from "../lib/RootLineRecordOntoRecordScriptTest.sol";
 
 /// @title GrantSaltSafeRolesRootLineTest
 /// @notice The grant on Ethereum at the pinned block with every salt name bound under the root and the authoriser
 /// clone deployed, onto the salt config bind record.
-contract GrantSaltSafeRolesRootLineTest is RootLineRecordScriptTest {
+contract GrantSaltSafeRolesRootLineTest is RootLineRecordOntoRecordScriptTest {
     function newScript() internal override returns (IRecordScriptHooks) {
         return IRecordScriptHooks(address(new GrantSaltSafeRolesHarness("root-line")));
     }

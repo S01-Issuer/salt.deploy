@@ -107,20 +107,6 @@ abstract contract RootLineRecordScriptTest is Test {
         assertEq(declaration.onto, declaredOnto(), "onto");
     }
 
-    function beforeOntoPreflightRefusal(bytes32 lineHead) internal view virtual returns (bytes memory) {
-        return abi.encodeWithSelector(UnexpectedMigrationLine.selector, lineHead);
-    }
-
-    /// The genesis has no line before it.
-    function testPreflightRefusesTheLineBeforeItsOnto() external {
-        vm.skip(declaredOnto() == MIGRATION_HEAD_GENESIS);
-        assertTrue(vm.revertToState(sBeforeOnto), "snapshot before the onto");
-        bytes32 lineHead = LibSaltMigrations.head();
-        assertTrue(lineHead != declaredOnto(), "line before the onto");
-        vm.expectRevert(beforeOntoPreflightRefusal(lineHead));
-        sScript.callPreflight();
-    }
-
     function assertPreflightRefusesTheLineMovedTo(bytes32 next, bytes memory refusal) internal {
         sScript.callPreflight();
         LibTestSaltBind.record(vm, safeAddress(), next, declaredOnto());
