@@ -86,10 +86,8 @@ library LibSaltMigrations {
     /// @param declared The declaration.
     function assertRecorded(ScriptDeclaration memory declared) internal view {
         uint256 record = applied(declared.id);
-        // slither-disable-start timestamp
         // forge-lint: disable-next-line(block-timestamp)
         if (record != block.timestamp) revert RecordMismatch(declared.id, block.timestamp, record);
-        // slither-disable-end timestamp
         bytes32 lineHead = head();
         if (lineHead != declared.id) revert LineHeadMismatch(lineHead);
     }
