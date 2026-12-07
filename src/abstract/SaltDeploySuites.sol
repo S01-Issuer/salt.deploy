@@ -49,7 +49,7 @@ import {
     CREATION_CODE as SALT_AUTHORIZER_CREATION_CODE,
     RUNTIME_CODE as SALT_AUTHORIZER_RUNTIME_CODE
 } from "../generated/candidate/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
-import {RUNTIME_CODE as SALT_TOKEN_PROXY_RUNTIME_CODE} from "../generated/SaltTokenProxy.sol";
+import {LibSaltTokenProxy} from "../generated/LibSaltTokenProxy.sol";
 import {LibSaltReceiptVaultDeploy} from "../lib/LibSaltReceiptVaultDeploy.sol";
 import {LibSaltReceiptDeploy} from "../lib/LibSaltReceiptDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../lib/LibSaltReceiptVaultBeaconDeploy.sol";
@@ -238,7 +238,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         RegistryBeaconProxyDeploy[] memory suites = new RegistryBeaconProxyDeploy[](configs.length);
         for (uint256 i = 0; i < configs.length; i++) {
             RegistryBeaconProxyParams memory params =
-                LibSaltTokenParams.tokenParam(configs[i], chainIds, SALT_TOKEN_PROXY_RUNTIME_CODE);
+                LibSaltTokenParams.tokenParam(configs[i], chainIds, LibSaltTokenProxy.RUNTIME_CODE);
             suites[i] = RegistryBeaconProxyDeploy({
                 suite: TOKEN,
                 factory: params.factory,
@@ -249,7 +249,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
                 data: params.data,
                 salt: params.salt,
                 dependencies: LibSaltTokenParams.tokenDependencies(),
-                runtimeCode: SALT_TOKEN_PROXY_RUNTIME_CODE
+                runtimeCode: LibSaltTokenProxy.RUNTIME_CODE
             });
         }
         return suites;
