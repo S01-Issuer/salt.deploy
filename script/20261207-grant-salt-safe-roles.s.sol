@@ -75,7 +75,9 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript, ISaltScript {
         if (actual != SALT_AUTHORIZER_CLONE_CODEHASH) {
             revert UnexpectedAuthorizerCloneCodeHash(SALT_AUTHORIZER_CLONE_CODEHASH, actual);
         }
-        LibSaltMigrations.assertNext(grantSaltSafeRolesDeclaration(), address(safe()));
+        LibSaltMigrations.assertNext(
+            grantSaltSafeRolesDeclaration(), LibSafeInvariants.assertActiveChainGovernanceSafe(block.chainid)
+        );
     }
 
     /// @inheritdoc SafeBundleScript
@@ -113,5 +115,6 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript, ISaltScript {
             if (!authorizer.hasRole(r[i], LibSaltGovernance.SALT_SAFE)) revert SaltSafeRoleMissing(r[i]);
         }
         LibSaltMigrations.assertRecorded(grantSaltSafeRolesDeclaration());
+        LibSafeInvariants.assertGovernanceSafePolicy(safe());
     }
 }

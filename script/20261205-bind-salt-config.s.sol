@@ -107,7 +107,7 @@ contract BindSaltConfig is SaltSafeBundleScript, ISaltScript {
     /// @inheritdoc SafeBundleScript
     function preflight() internal view override {
         LibConfigRegistry.checkCodeHash();
-        address bundleSafe = address(safe());
+        address bundleSafe = LibSafeInvariants.assertActiveChainGovernanceSafe(block.chainid);
         LibSaltMigrations.assertNext(bindSaltConfigDeclaration(), bundleSafe);
         IConfigRegistryV5 registry = IConfigRegistryV5(LibConfigRegistryDeploy.CONFIG_REGISTRY_DEPLOYED_ADDRESS);
         (bytes32[] memory names, ConfigBinding[] memory values) = bindings();
@@ -146,5 +146,6 @@ contract BindSaltConfig is SaltSafeBundleScript, ISaltScript {
             if (!isBound) revert SaltConfigBindingMismatch(names[i], value, registeredAt);
         }
         LibSaltMigrations.assertRecorded(bindSaltConfigDeclaration());
+        LibSafeInvariants.assertGovernanceSafePolicy(safe());
     }
 }
