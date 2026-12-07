@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: LicenseRef-DCL-1.0
+// SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
+pragma solidity =0.8.25;
+
+import {Test} from "forge-std-1.17.0/src/Test.sol";
+import {DeploySuite} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {NonCanonicalInitialAdmin} from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+import {AuthoriserInitialAdminMismatch} from "../../script/Deploy.sol";
+import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
+import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
+import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
+import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
+
+contract DeployAuthoriserInitialAdminTest is Test {
+    DeployPreDeployCheckHarness internal harness;
+
+    function setUp() external {
+        harness = new DeployPreDeployCheckHarness();
+        LibTestDeploy.etchConfigRegistry(vm);
+    }
+
+    function check() internal {
+        DeploySuite memory suite = harness.suite(harness.authoriserCloneSuiteName());
+        SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
+        assertEq(networks.length, 1, "networks");
+        harness.exposedPreDeployCheck(suite, networks[0]);
+    }
+
+    function bindAuthoriserInitialAdminValue(bytes memory value) internal {
+        LibTestDeploy.bind(
+            vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME, "address", value
+        );
+    }
+
+    function testAuthoriserCloneAcceptsTheGovernanceSafe() external {
+        bindAuthoriserInitialAdminValue(abi.encode(LibSaltGovernance.GOVERNANCE_SAFE));
+        check();
+    }
+
+    function testAuthoriserCloneRefusesUnboundInitialAdmin() external {
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IConfigRegistryV5.NameNotRegistered.selector,
+                LibRegistryAuthority.ROOT_AUTHORITY,
+                LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME
+            )
+        );
+        check();
+    }
+
+    function testFuzzAuthoriserCloneRefusesAnyOtherBoundAdmin(address bound) external {
+        vm.assume(bound != LibSaltGovernance.GOVERNANCE_SAFE);
+        bindAuthoriserInitialAdminValue(abi.encode(bound));
+        vm.expectRevert(
+            abi.encodeWithSelector(AuthoriserInitialAdminMismatch.selector, bound, LibSaltGovernance.GOVERNANCE_SAFE)
+        );
+        check();
+    }
+
+    function testFuzzAuthoriserCloneRefusesNonCanonicalGovernanceSafe(uint96 dirty) external {
+        vm.assume(dirty != 0);
+        bindAuthoriserInitialAdminValue(
+            abi.encode(uint256(uint160(LibSaltGovernance.GOVERNANCE_SAFE)) | (uint256(dirty) << 160))
+        );
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                NonCanonicalInitialAdmin.selector,
+                LibRegistryAuthority.ROOT_AUTHORITY,
+                LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME
+            )
+        );
+        check();
+    }
+
+    function testAuthoriserCloneIgnoresTheBeaconInitialOwner() external {
+        bindAuthoriserInitialAdminValue(abi.encode(LibSaltGovernance.GOVERNANCE_SAFE));
+        LibTestDeploy.bind(
+            vm,
+            LibRegistryAuthority.ROOT_AUTHORITY,
+            LibSaltConfig.BEACON_INITIAL_OWNER_NAME,
+            "address",
+            abi.encode(address(1))
+        );
+        check();
+    }
+}
