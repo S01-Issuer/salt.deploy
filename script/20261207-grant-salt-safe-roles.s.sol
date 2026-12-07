@@ -16,6 +16,7 @@ import {
 } from "../src/generated/candidate/SaltAuthorizerClone.sol";
 import {ISaltScript, ScriptDeclaration} from "../src/interface/ISaltScript.sol";
 import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
+import {LibSafeInvariants} from "../src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 
 /// @notice The authoriser clone address does not hold the pinned clone code.
@@ -54,8 +55,8 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript, ISaltScript {
     }
 
     /// @inheritdoc SafeBundleScript
-    function safe() internal pure override returns (Safe) {
-        return Safe(payable(LibSaltGovernance.GOVERNANCE_SAFE));
+    function safe() internal view override returns (Safe) {
+        return Safe(payable(LibSafeInvariants.safeForChainId(block.chainid)));
     }
 
     /// @notice The roles the salt Safe holds on the authoriser clone: mint, burn, certify.

@@ -23,7 +23,7 @@ import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generate
 import {LibRootConfigBinding} from "../src/lib/LibRootConfigBinding.sol";
 import {ISaltScript, ScriptDeclaration} from "../src/interface/ISaltScript.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
-import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
+import {LibSafeInvariants} from "../src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
@@ -67,27 +67,28 @@ contract BindSaltConfig is SaltSafeBundleScript, ISaltScript {
     }
 
     /// @inheritdoc SafeBundleScript
-    function safe() internal pure override returns (Safe) {
-        return Safe(payable(LibSaltGovernance.GOVERNANCE_SAFE));
+    function safe() internal view override returns (Safe) {
+        return Safe(payable(LibSafeInvariants.safeForChainId(block.chainid)));
     }
 
     /// @notice Every salt name and the binding it must hold, positionally paired.
     /// @return The names.
     /// @return The bindings.
-    function bindings() internal pure returns (bytes32[] memory, ConfigBinding[] memory) {
+    function bindings() internal view returns (bytes32[] memory, ConfigBinding[] memory) {
         bytes32[] memory names = new bytes32[](5);
         ConfigBinding[] memory values = new ConfigBinding[](5);
         names[0] = LibSaltConfig.BEACON_INITIAL_OWNER_NAME;
-        values[0] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.GOVERNANCE_SAFE), "");
+        values[0] = ConfigBinding("", "address", abi.encode(LibSafeInvariants.safeForChainId(block.chainid)), "");
         names[1] = LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME;
-        values[1] = ConfigBinding("", "address", abi.encode(LibSaltGovernance.GOVERNANCE_SAFE), "");
+        values[1] = ConfigBinding("", "address", abi.encode(LibSafeInvariants.safeForChainId(block.chainid)), "");
         names[2] = LibSaltConfig.RBAC_NAME;
         values[2] = ConfigBinding(
             "",
             OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
             abi.encode(
                 OffchainAssetReceiptVaultRbacV1({
-                    owner: LibSaltGovernance.GOVERNANCE_SAFE, authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
+                    owner: LibSafeInvariants.safeForChainId(block.chainid),
+                    authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
                 })
             ),
             ""

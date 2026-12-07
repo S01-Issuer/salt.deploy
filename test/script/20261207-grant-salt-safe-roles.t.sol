@@ -38,13 +38,14 @@ import {
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
+import {LibSafeInvariants} from "../../src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations, UnexpectedMigrationLine} from "../../src/lib/LibSaltMigrations.sol";
 import {BindSaltConfigHarness} from "./BindSaltConfigHarness.sol";
 import {GrantSaltSafeRolesHarness} from "./GrantSaltSafeRolesHarness.sol";
 import {LibTestSaltBind} from "../lib/LibTestSaltBind.sol";
 
 contract GrantSaltSafeRolesTest is Test {
-    address internal constant SAFE = LibSaltGovernance.GOVERNANCE_SAFE;
+    address internal constant SAFE = LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM;
     address internal constant SALT_SAFE = LibSaltGovernance.SALT_SAFE;
     IAccessControl internal constant AUTHORIZER = IAccessControl(SALT_AUTHORIZER_CLONE_ADDRESS);
 
