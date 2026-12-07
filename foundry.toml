@@ -1,6 +1,6 @@
 [external.package]
 name = "salt-deploy"
-version = "0.1.3"
+version = "0.1.4"
 
 [profile.default]
 src = 'src'
