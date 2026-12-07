@@ -3,24 +3,24 @@
 pragma solidity =0.8.25;
 
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
-import {SafeBundleScript} from "rain-deploy-0.1.51/src/abstract/SafeBundleScript.sol";
-import {SaltSafeBundleScript} from "../src/abstract/SaltSafeBundleScript.sol";
-import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.51/src/interface/IMigrationRegistryV5.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.51/src/interface/IConfigRegistryV5.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.51/src/lib/LibConfigRegistry.sol";
-import {LibConfigRegistryDeploy} from "rain-deploy-0.1.51/src/lib/LibConfigRegistryDeploy.sol";
-import {ConfigBinding} from "rain-deploy-0.1.51/src/lib/LibConfigRegistryRegister.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.51/src/lib/LibRegistryAuthority.sol";
-import {LibRegistryDelegates} from "rain-deploy-0.1.51/src/lib/LibRegistryDelegates.sol";
-import {LibRootConfigBinding} from "rain-deploy-0.1.51/src/lib/LibRootConfigBinding.sol";
-import {SafeTx} from "rain-deploy-0.1.51/src/lib/LibSafeTx.sol";
-import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.51/src/interface/IMigrationScript.sol";
+import {SafeBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeBundleScript.sol";
+import {SafeQueueBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeQueueBundleScript.sol";
+import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.53/src/interface/IMigrationRegistryV5.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.53/src/interface/IConfigRegistryV5.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.53/src/lib/LibConfigRegistry.sol";
+import {LibConfigRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibConfigRegistryDeploy.sol";
+import {ConfigBinding} from "rain-deploy-0.1.53/src/lib/LibConfigRegistryRegister.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryDelegates} from "rain-deploy-0.1.53/src/lib/LibRegistryDelegates.sol";
+import {LibRootConfigBinding} from "rain-deploy-0.1.53/src/lib/LibRootConfigBinding.sol";
+import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
+import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.53/src/interface/IMigrationScript.sol";
 import {LibSafeInvariants} from "s01-governance-0.1.0/src/lib/LibSafeInvariants.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.31/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.31/src/interface/IAuthorizeV1.sol";
+} from "rain-vats-0.2.32/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.32/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
@@ -50,7 +50,7 @@ function bindSaltConfigDeclaration() pure returns (ScriptDeclaration memory) {
 /// as the root's approved delegate, skipping each name already bound to its salt value, and records
 /// `LibSaltMigrations.BIND_SALT_CONFIG` as the first migration on the salt line. A name bound to any other value is
 /// refused.
-contract BindSaltConfig is SaltSafeBundleScript, IMigrationScript {
+contract BindSaltConfig is SafeQueueBundleScript, IMigrationScript {
     /// @inheritdoc IMigrationScript
     function declaration(uint256) external pure returns (ScriptDeclaration memory) {
         return bindSaltConfigDeclaration();
