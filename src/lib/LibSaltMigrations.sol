@@ -64,6 +64,15 @@ library LibSaltMigrations {
         return SafeTx({to: registry, value: 0, data: data, operation: Enum.Operation.Call});
     }
 
+    /// @notice The bundle of `declared`'s record alone.
+    /// @param declared The declaration.
+    /// @return The one transaction.
+    function recordOnlyBundle(ScriptDeclaration memory declared) internal view returns (SafeTx[] memory) {
+        SafeTx[] memory txs = new SafeTx[](1);
+        txs[0] = recordTx(declared);
+        return txs;
+    }
+
     /// @notice Reverts unless `declared` is the salt line's next record and `delegate` may write it.
     /// @param declared The declaration.
     /// @param delegate The account that writes the record.

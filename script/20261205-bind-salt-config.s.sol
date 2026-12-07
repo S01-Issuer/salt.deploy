@@ -121,17 +121,19 @@ contract BindSaltConfig is SaltSafeBundleScript, ISaltScript {
     /// @inheritdoc SafeBundleScript
     function authorBundle() internal view override returns (SafeTx[] memory) {
         (bytes32[] memory names, ConfigBinding[] memory values) = bindings();
-        SafeTx[] memory txs = new SafeTx[](names.length + 1);
+        bool[] memory needed = new bool[](names.length);
         uint256 count = 0;
         for (uint256 i = 0; i < names.length; i++) {
-            if (LibRootConfigBinding.needsBinding(names[i], values[i])) {
-                txs[count++] = LibRootConfigBinding.registerTx(names[i], values[i]);
-            }
+            needed[i] = LibRootConfigBinding.needsBinding(names[i], values[i]);
+            if (needed[i]) count++;
         }
-        txs[count++] = LibSaltMigrations.recordTx(bindSaltConfigDeclaration());
-        assembly ("memory-safe") {
-            mstore(txs, count)
+        if (count == 0) return LibSaltMigrations.recordOnlyBundle(bindSaltConfigDeclaration());
+        SafeTx[] memory txs = new SafeTx[](count + 1);
+        uint256 j = 0;
+        for (uint256 i = 0; i < names.length; i++) {
+            if (needed[i]) txs[j++] = LibRootConfigBinding.registerTx(names[i], values[i]);
         }
+        txs[j] = LibSaltMigrations.recordTx(bindSaltConfigDeclaration());
         return txs;
     }
 

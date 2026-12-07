@@ -81,11 +81,18 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript, ISaltScript {
     function authorBundle() internal view override returns (SafeTx[] memory) {
         bytes32[] memory r = roles();
         IAccessControl authorizer = IAccessControl(SALT_AUTHORIZER_CLONE_ADDRESS);
-        SafeTx[] memory txs = new SafeTx[](r.length + 1);
+        bool[] memory needed = new bool[](r.length);
         uint256 count = 0;
         for (uint256 i = 0; i < r.length; i++) {
-            if (!authorizer.hasRole(r[i], LibSaltGovernance.SALT_SAFE)) {
-                txs[count++] = SafeTx({
+            needed[i] = !authorizer.hasRole(r[i], LibSaltGovernance.SALT_SAFE);
+            if (needed[i]) count++;
+        }
+        if (count == 0) return LibSaltMigrations.recordOnlyBundle(grantSaltSafeRolesDeclaration());
+        SafeTx[] memory txs = new SafeTx[](count + 1);
+        uint256 j = 0;
+        for (uint256 i = 0; i < r.length; i++) {
+            if (needed[i]) {
+                txs[j++] = SafeTx({
                     to: SALT_AUTHORIZER_CLONE_ADDRESS,
                     value: 0,
                     data: abi.encodeCall(IAccessControl.grantRole, (r[i], LibSaltGovernance.SALT_SAFE)),
@@ -93,10 +100,7 @@ contract GrantSaltSafeRoles is SaltSafeBundleScript, ISaltScript {
                 });
             }
         }
-        txs[count++] = LibSaltMigrations.recordTx(grantSaltSafeRolesDeclaration());
-        assembly ("memory-safe") {
-            mstore(txs, count)
-        }
+        txs[j] = LibSaltMigrations.recordTx(grantSaltSafeRolesDeclaration());
         return txs;
     }
 
