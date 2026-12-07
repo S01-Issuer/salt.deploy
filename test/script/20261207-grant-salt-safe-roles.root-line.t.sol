@@ -5,7 +5,9 @@ pragma solidity =0.8.25;
 import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.51/src/interface/IMigrationRegistryV5.sol";
 import {LibRainDeploy} from "rain-deploy-0.1.51/src/lib/LibRainDeploy.sol";
 import {IRecordScriptHooks} from "rain-deploy-0.1.51/src/abstract/RootLineRecordScriptTest.sol";
-import {RootLineRecordOntoRecordScriptTest} from "rain-deploy-0.1.51/src/abstract/RootLineRecordOntoRecordScriptTest.sol";
+import {
+    RootLineRecordOntoRecordScriptTest
+} from "rain-deploy-0.1.51/src/abstract/RootLineRecordOntoRecordScriptTest.sol";
 import {ICloneableFactoryV6} from "rain-factory-0.2.28/src/interface/deprecated/ICloneableFactoryV6.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
