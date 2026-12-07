@@ -4,7 +4,7 @@ pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {Vm, VmSafe} from "forge-std-1.17.0/src/Vm.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.51/src/lib/LibRainDeploy.sol";
 
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
 

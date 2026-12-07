@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {DeployDependency} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {DeployDependency} from "rain-deploy-0.1.51/src/abstract/RainDeploySuitesBase.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.51/src/lib/LibRegistryAuthority.sol";
 import {
     RegistryBeaconOnNetwork,
     RegistryBeaconProxyParams
@@ -15,7 +15,7 @@ import {
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
-} from "rain-deploy-0.1.50/src/generated/0_1_29/ConfigRegistry.sol";
+} from "rain-deploy-0.1.51/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4

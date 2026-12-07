@@ -6,8 +6,8 @@ import {Vm} from "forge-std-1.17.0/src/Vm.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
-} from "rain-deploy-0.1.50/src/generated/0_1_29/ConfigRegistry.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
+} from "rain-deploy-0.1.51/src/generated/0_1_29/ConfigRegistry.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.51/src/interface/IConfigRegistryV5.sol";
 
 library LibTestDeploy {
     function etchConfigRegistry(Vm vm) internal {
