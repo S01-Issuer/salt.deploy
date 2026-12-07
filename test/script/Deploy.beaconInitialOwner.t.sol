@@ -29,7 +29,7 @@ contract DeployBeaconInitialOwnerTest is Test {
         sNetwork = networks[0];
     }
 
-    function check(uint256 i) internal {
+    function check(uint256 i) internal view {
         harness.exposedPreDeployCheck(abi.decode(sBeaconSuites[i], (DeploySuite)), sNetwork);
     }
 

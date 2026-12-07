@@ -48,7 +48,7 @@ contract DeployTokenBindingsTest is Test {
         sNetwork = networks[0];
     }
 
-    function check() internal {
+    function check() internal view {
         harness.exposedPreDeployCheck(abi.decode(sSuite, (DeploySuite)), sNetwork);
     }
 
