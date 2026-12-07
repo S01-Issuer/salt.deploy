@@ -4,10 +4,10 @@ pragma solidity =0.8.25;
 
 import {Enum} from "safe-global-safe-smart-account-1.4.1-3/contracts/common/Enum.sol";
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
-import {SafeBundleScript} from "rain-deploy-0.1.51/src/abstract/SafeBundleScript.sol";
-import {SafeTx} from "rain-deploy-0.1.51/src/lib/LibSafeTx.sol";
+import {SafeBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeBundleScript.sol";
+import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
 import {IAccessControl} from "@openzeppelin-contracts-5.7.0/access/IAccessControl.sol";
-import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.31/src/abstract/OffchainAssetReceiptVault.sol";
+import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.32/src/abstract/OffchainAssetReceiptVault.sol";
 
 import {
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH,
