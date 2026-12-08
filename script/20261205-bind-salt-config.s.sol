@@ -25,8 +25,8 @@ import {IAuthorizeV1} from "rain-vats-0.2.34/src/interface/IAuthorizeV1.sol";
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
-import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_BEACON_ADDRESS} from "../src/generated/0_1_5/SaltReceiptBeacon.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_BEACON_ADDRESS} from "../src/generated/0_1_5/SaltReceiptVaultBeacon.sol";
 
 /// @notice The root authority has not approved the Safe to bind `name`.
 /// @param name The config name.
@@ -94,13 +94,9 @@ contract BindSaltConfig is SafeQueueBundleScript, IMigrationScript {
             ""
         );
         names[3] = LibSaltConfig.RECEIPT_BEACON_NAME;
-        values[3] = ConfigBinding(
-            "", "address", abi.encode(LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS), ""
-        );
+        values[3] = ConfigBinding("", "address", abi.encode(SALT_RECEIPT_BEACON_ADDRESS), "");
         names[4] = LibSaltConfig.VAULT_BEACON_NAME;
-        values[4] = ConfigBinding(
-            "", "address", abi.encode(LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS), ""
-        );
+        values[4] = ConfigBinding("", "address", abi.encode(SALT_RECEIPT_VAULT_BEACON_ADDRESS), "");
         return (names, values);
     }
 
