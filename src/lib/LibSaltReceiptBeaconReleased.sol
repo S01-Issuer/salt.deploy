@@ -47,6 +47,14 @@ import {
     DEPENDENCIES as SaltReceiptBeacon_0_1_4_DEPENDENCIES
 } from "../generated/0_1_4/SaltReceiptBeacon.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltReceiptBeacon_0_1_5_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltReceiptBeacon_0_1_5_BYTECODE_HASH,
+    CREATION_CODE as SaltReceiptBeacon_0_1_5_CREATION_CODE,
+    RUNTIME_CODE as SaltReceiptBeacon_0_1_5_RUNTIME_CODE,
+    DEPENDENCIES as SaltReceiptBeacon_0_1_5_DEPENDENCIES
+} from "../generated/0_1_5/SaltReceiptBeacon.sol";
+
 /// @title LibSaltReceiptBeaconReleased
 /// @notice Every frozen release of `SaltReceiptBeacon`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -67,7 +75,7 @@ library LibSaltReceiptBeaconReleased {
     /// Every frozen release, in tag order.
     /// @return The released suites.
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](5);
+        DeploySuite[] memory suites = new DeploySuite[](6);
         suites[0] = DeploySuite({
             suite: "salt-receipt-beacon@0_1_0",
             creationCode: SaltReceiptBeacon_0_1_0_CREATION_CODE,
@@ -124,6 +132,18 @@ library LibSaltReceiptBeaconReleased {
             storedRuntimeCode: SaltReceiptBeacon_0_1_4_RUNTIME_CODE,
             artifactPath: "src/concrete/SaltReceiptBeacon.sol:SaltReceiptBeacon",
             dependencies: abi.decode(SaltReceiptBeacon_0_1_4_DEPENDENCIES, (DeployDependency[])),
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            networks: new string[](0),
+            describedByMeta: ""
+        });
+        suites[5] = DeploySuite({
+            suite: "salt-receipt-beacon@0_1_5",
+            creationCode: SaltReceiptBeacon_0_1_5_CREATION_CODE,
+            storedDeployedAddress: SaltReceiptBeacon_0_1_5_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltReceiptBeacon_0_1_5_BYTECODE_HASH,
+            storedRuntimeCode: SaltReceiptBeacon_0_1_5_RUNTIME_CODE,
+            artifactPath: "src/concrete/SaltReceiptBeacon.sol:SaltReceiptBeacon",
+            dependencies: abi.decode(SaltReceiptBeacon_0_1_5_DEPENDENCIES, (DeployDependency[])),
             mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
             networks: new string[](0),
             describedByMeta: ""

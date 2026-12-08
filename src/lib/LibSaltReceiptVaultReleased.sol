@@ -47,6 +47,14 @@ import {
     DEPENDENCIES as SaltReceiptVault_0_1_4_DEPENDENCIES
 } from "../generated/0_1_4/SaltReceiptVault.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltReceiptVault_0_1_5_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltReceiptVault_0_1_5_BYTECODE_HASH,
+    CREATION_CODE as SaltReceiptVault_0_1_5_CREATION_CODE,
+    RUNTIME_CODE as SaltReceiptVault_0_1_5_RUNTIME_CODE,
+    DEPENDENCIES as SaltReceiptVault_0_1_5_DEPENDENCIES
+} from "../generated/0_1_5/SaltReceiptVault.sol";
+
 /// @title LibSaltReceiptVaultReleased
 /// @notice Every frozen release of `SaltReceiptVault`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -67,7 +75,7 @@ library LibSaltReceiptVaultReleased {
     /// Every frozen release, in tag order.
     /// @return The released suites.
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](5);
+        DeploySuite[] memory suites = new DeploySuite[](6);
         suites[0] = DeploySuite({
             suite: "salt-receipt-vault@0_1_0",
             creationCode: SaltReceiptVault_0_1_0_CREATION_CODE,
@@ -124,6 +132,18 @@ library LibSaltReceiptVaultReleased {
             storedRuntimeCode: SaltReceiptVault_0_1_4_RUNTIME_CODE,
             artifactPath: "src/concrete/SaltReceiptVault.sol:SaltReceiptVault",
             dependencies: abi.decode(SaltReceiptVault_0_1_4_DEPENDENCIES, (DeployDependency[])),
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            networks: new string[](0),
+            describedByMeta: ""
+        });
+        suites[5] = DeploySuite({
+            suite: "salt-receipt-vault@0_1_5",
+            creationCode: SaltReceiptVault_0_1_5_CREATION_CODE,
+            storedDeployedAddress: SaltReceiptVault_0_1_5_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltReceiptVault_0_1_5_BYTECODE_HASH,
+            storedRuntimeCode: SaltReceiptVault_0_1_5_RUNTIME_CODE,
+            artifactPath: "src/concrete/SaltReceiptVault.sol:SaltReceiptVault",
+            dependencies: abi.decode(SaltReceiptVault_0_1_5_DEPENDENCIES, (DeployDependency[])),
             mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
             networks: new string[](0),
             describedByMeta: ""
