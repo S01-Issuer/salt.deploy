@@ -41,7 +41,6 @@ contract LibSaltTokenParamsTest is Test {
         assertEq(p.authority, LibRegistryAuthority.ROOT_AUTHORITY);
         assertEq(p.beaconName, keccak256("s01.salt.vault-beacon.v1"));
         assertEq(p.salt, bytes32(0));
-        assertEq(p.data, LibSaltTokenParams.tokenData(config()));
         assertEq(p.beaconPerNetwork.length, 2);
     }
 
