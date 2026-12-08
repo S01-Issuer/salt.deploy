@@ -7,7 +7,7 @@ pragma solidity ^0.8.25;
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_ADDR,
     BYTECODE_HASH as SALT_AUTHORIZER_HASH
-} from "../generated/candidate/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "../generated/0_1_5/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 
 /// @title LibSaltOffchainAssetReceiptVaultAuthorizerV1Deploy
 /// @notice The deterministic Zoltu deploy address and code hash of
