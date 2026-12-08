@@ -4,13 +4,7 @@ pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
-import {BuildMigrations} from "../../script/BuildMigrations.sol";
-
-contract BuildMigrationsWriterHarness is BuildMigrations {
-    function writerAddress() external pure returns (address) {
-        return writer();
-    }
-}
+import {BuildMigrationsWriterHarness} from "./BuildMigrationsWriterHarness.sol";
 
 contract BuildMigrationsWriterTest is Test {
     /// The salt line's migrations are written by the root authority.
