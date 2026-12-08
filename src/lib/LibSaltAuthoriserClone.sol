@@ -5,7 +5,7 @@ pragma solidity ^0.8.25;
 import {LibICloneableFactoryV5} from "rain-factory-0.2.30/src/lib/LibICloneableFactoryV5.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.19/src/generated/candidate/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.19/src/generated/0_2_5/CloneFactory.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
