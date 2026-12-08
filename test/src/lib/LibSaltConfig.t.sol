@@ -10,7 +10,7 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthor
 import {
     INITIAL_ADMIN_VALUE_TYPE_HASH,
     NonCanonicalInitialAdmin
-} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
+} from "rain-vats-0.2.36/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 
 import {LibSaltConfig} from "../../../src/lib/LibSaltConfig.sol";
 import {LibTestDeploy} from "../../lib/LibTestDeploy.sol";

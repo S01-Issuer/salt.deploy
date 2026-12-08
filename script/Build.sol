@@ -24,20 +24,20 @@ import {
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
-} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
 import {
     CLONE_UNANCHORABLE_REASON,
     CloneDeploy,
     LibRainDeployClone
-} from "rain-factory-0.2.32/src/lib/LibRainDeployClone.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.32/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.32/src/lib/LibRainDeployCloneMechanism.sol";
+} from "rain-factory-0.2.33/src/lib/LibRainDeployClone.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.33/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.33/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     LibRainDeployRegistryBeaconProxy,
     REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON,
     RegistryBeaconProxyDeploy,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.32/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.33/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceiptVault.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceipt.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";

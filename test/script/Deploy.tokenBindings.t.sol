@@ -8,13 +8,13 @@ import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistr
 import {LibConfigRegistry} from "rain-deploy-0.1.56/src/lib/LibConfigRegistry.sol";
 import {SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.35/src/interface/IAuthorizeV1.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.36/src/interface/IAuthorizeV1.sol";
 import {
     NonCanonicalRbac,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+} from "rain-vats-0.2.36/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
 import {
     RbacAuthorizerMismatch,
     RbacOwnerMismatch,

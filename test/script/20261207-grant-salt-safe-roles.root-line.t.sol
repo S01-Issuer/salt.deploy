@@ -8,10 +8,10 @@ import {IRecordScriptHooks} from "rain-deploy-0.1.56/src/abstract/RootLineRecord
 import {
     RootLineRecordOntoRecordScriptTest
 } from "rain-deploy-0.1.56/src/abstract/RootLineRecordOntoRecordScriptTest.sol";
-import {ICloneableFactoryV6} from "rain-factory-0.2.32/src/interface/deprecated/ICloneableFactoryV6.sol";
+import {ICloneableFactoryV6} from "rain-factory-0.2.33/src/interface/deprecated/ICloneableFactoryV6.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {
