@@ -23,8 +23,8 @@ abstract contract SaltRootLineRecordScriptTest is RootLineRecordScriptTest {
         return LibSaltMigrations.head();
     }
 
-    function applied(bytes32 record) internal view override returns (uint256) {
-        return LibSaltMigrations.applied(record);
+    function applied(bytes32 id) internal view override returns (uint256) {
+        return LibSaltMigrations.applied(id);
     }
 
     function recordTx(ScriptDeclaration memory declaration) internal view override returns (SafeTx memory) {
