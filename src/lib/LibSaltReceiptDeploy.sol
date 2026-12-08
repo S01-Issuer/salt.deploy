@@ -7,7 +7,7 @@ pragma solidity ^0.8.25;
 import {
     DEPLOYED_ADDRESS as SALT_RECEIPT_ADDR,
     BYTECODE_HASH as SALT_RECEIPT_HASH
-} from "../generated/candidate/SaltReceipt.sol";
+} from "../generated/0_1_5/SaltReceipt.sol";
 
 /// @title LibSaltReceiptDeploy
 /// @notice The deterministic Zoltu deploy address and code hash of

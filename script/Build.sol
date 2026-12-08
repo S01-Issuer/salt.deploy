@@ -57,7 +57,12 @@ error NoFactorySuite(string suite);
 
 contract Build is BuildScript, SaltDeploySuites {
     /// @inheritdoc BuildScript
-    function generatedContracts(DeployDeclaration memory d) internal view override returns (GeneratedContract[] memory) {
+    function generatedContracts(DeployDeclaration memory d)
+        internal
+        view
+        override
+        returns (GeneratedContract[] memory)
+    {
         DeploySuite[] memory factory = factorySuites(d);
         GeneratedContract[] memory contracts = new GeneratedContract[](7);
         contracts[0] = zoltuContract(
@@ -65,10 +70,11 @@ contract Build is BuildScript, SaltDeploySuites {
             "SALT_RECEIPT_VAULT",
             RECEIPT_VAULT,
             RECEIPT_VAULT_PATH,
-            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE)
+            two(
+                CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE
+            )
         );
-        contracts[1] =
-            zoltuContract("SaltReceipt", "SALT_RECEIPT", RECEIPT, RECEIPT_PATH, new DeployDependency[](0));
+        contracts[1] = zoltuContract("SaltReceipt", "SALT_RECEIPT", RECEIPT, RECEIPT_PATH, new DeployDependency[](0));
         contracts[2] = zoltuContract(
             "SaltReceiptVaultBeacon",
             "SALT_RECEIPT_VAULT_BEACON",
@@ -113,6 +119,8 @@ contract Build is BuildScript, SaltDeploySuites {
         suites[1] = LibRainDeployCloneMechanism.registryBeaconProxySuite(
             tokenProxy(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds)
         );
+        suites[0].networks = d.networks;
+        suites[1].networks = d.networks;
         return suites;
     }
 

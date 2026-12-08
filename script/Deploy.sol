@@ -6,6 +6,7 @@ import {RainDeployBroadcast} from "rain-deploy-0.1.56/src/abstract/RainDeployBro
 import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
 import {SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
 import {LibConfigRegistry} from "rain-deploy-0.1.56/src/lib/LibConfigRegistry.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.56/src/lib/LibRainDeployDeclaration.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
 import {
     LibOffchainAssetReceiptVaultRbac,
@@ -35,7 +36,7 @@ contract Deploy is SaltDeploySuites, RainDeployBroadcast {
         override
     {
         address governanceSafe = LibSafeInvariants.safeForChainId(network.chainId);
-        bytes32 name = keccak256(bytes(suite.suite));
+        bytes32 name = keccak256(bytes(LibRainDeployDeclaration.suiteKeyName(suite.suite)));
         if (name == keccak256(bytes(RECEIPT_VAULT_BEACON)) || name == keccak256(bytes(RECEIPT_BEACON))) {
             address bound = LibSaltConfig.beaconInitialOwner();
             if (bound != governanceSafe) {
