@@ -18,7 +18,7 @@ import {IAuthorizeV1} from "rain-vats-0.2.32/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
 import {LibSaltReceiptBeaconDeploy} from "../../src/lib/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
@@ -45,15 +45,16 @@ library LibTestSaltBind {
         bytes[] memory values = new bytes[](5);
         names[0] = LibSaltConfig.BEACON_INITIAL_OWNER_NAME;
         types[0] = "address";
-        values[0] = abi.encode(LibSaltGovernance.GOVERNANCE_SAFE);
+        values[0] = abi.encode(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         names[1] = LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME;
         types[1] = "address";
-        values[1] = abi.encode(LibSaltGovernance.GOVERNANCE_SAFE);
+        values[1] = abi.encode(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         names[2] = LibSaltConfig.RBAC_NAME;
         types[2] = OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE;
         values[2] = abi.encode(
             OffchainAssetReceiptVaultRbacV1({
-                owner: LibSaltGovernance.GOVERNANCE_SAFE, authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
+                owner: LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM,
+                authorizer: IAuthorizeV1(SALT_AUTHORIZER_CLONE_ADDRESS)
             })
         );
         names[3] = LibSaltConfig.RECEIPT_BEACON_NAME;
@@ -88,6 +89,13 @@ library LibTestSaltBind {
     function revokeMigrationUnscoped(Vm vm, address delegate) internal {
         vm.prank(LibRegistryAuthority.ROOT_AUTHORITY);
         MIGRATION_DELEGATES.revokeUnscopedV5(delegate);
+    }
+
+    /// @notice Revokes both approvals that let `delegate` write the salt line.
+    function revokeSaltLine(Vm vm, address delegate) internal {
+        revokeMigrationUnscoped(vm, delegate);
+        vm.prank(LibRegistryAuthority.ROOT_AUTHORITY);
+        MIGRATION_DELEGATES.revokeV5(LibSaltMigrations.NAMESPACE, delegate);
     }
 
     function record(Vm vm, address writer, bytes32 migration, bytes32 onto) internal {

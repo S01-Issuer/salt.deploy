@@ -13,8 +13,8 @@ import {LibSafeFork} from "rain-deploy-0.1.53/src/lib/LibSafeFork.sol";
 import {LibSafeTxBuilderJson} from "rain-deploy-0.1.53/src/lib/LibSafeTxBuilderJson.sol";
 
 import {SafeNotRootConfigDelegate} from "../../script/20261205-bind-salt-config.s.sol";
-import {RootNameBoundToOther} from "../../src/lib/LibRootConfigBinding.sol";
-import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
+import {RootNameBoundToOther} from "rain-deploy-0.1.53/src/lib/LibRootConfigBinding.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {
     LibSaltMigrations,
     SaltLineWriterNotApproved,
@@ -24,7 +24,7 @@ import {BindSaltConfigHarness} from "./BindSaltConfigHarness.sol";
 import {LibTestSaltBind} from "../lib/LibTestSaltBind.sol";
 
 contract BindSaltConfigTest is Test {
-    address internal constant SAFE = LibSaltGovernance.GOVERNANCE_SAFE;
+    address internal constant SAFE = LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM;
 
     function fork(string memory tag) internal returns (BindSaltConfigHarness) {
         LibTestSaltBind.select(vm);

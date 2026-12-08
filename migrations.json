@@ -1,0 +1,32 @@
+{
+  "genesis": "0xd85a7f14bb19a07649810ac09029cc9c29667e4059cb83e258bc52e213365d3f",
+  "migrations": [
+    {
+      "chains": {
+        "1": {
+          "onto": "0xd85a7f14bb19a07649810ac09029cc9c29667e4059cb83e258bc52e213365d3f"
+        }
+      },
+      "id": "0x116889d929443bd1f4e6adceb0027f81268b2a71008589e59bac3ff707cee1a8",
+      "script": "script/20261205-bind-salt-config.s.sol"
+    },
+    {
+      "chains": {
+        "1": {
+          "onto": "0x116889d929443bd1f4e6adceb0027f81268b2a71008589e59bac3ff707cee1a8"
+        }
+      },
+      "id": "0x9c48475eedee9a4ccf92e4d7f6c4fe527b6567b4b555be2c78f53a0cd4cc074e",
+      "script": "script/20261207-grant-salt-safe-roles.s.sol"
+    }
+  ],
+  "namespace": "0x086705ace75daedb62a5de53a1f5f35432aaa224a092df875bacaa684856a19e",
+  "networks": {
+    "1": {
+      "network": "ethereum",
+      "registry": "0xd708186f68D527B64c001398550627508205EE31"
+    }
+  },
+  "version": 2,
+  "writer": "0x0b300013CD54a8F1aC40981f80FaaA18b8Cc1E4c"
+}
