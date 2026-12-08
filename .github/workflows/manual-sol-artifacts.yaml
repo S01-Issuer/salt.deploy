@@ -1,9 +1,11 @@
 name: Manual sol artifacts
+permissions:
+  contents: read
 on:
   workflow_dispatch:
     inputs:
       suite:
-        description: "The suite to deploy."
+        description: "The `SaltDeploySuites` suite to deploy to every network it is declared on"
         required: true
         type: choice
         options:
@@ -49,11 +51,26 @@ on:
           - salt-offchain-asset-receipt-vault-authorizer@0_1_4
           - salt-authoriser@0_1_4
           - salt-token-tsalt@0_1_4
+      legacy:
+        description: "Send type-0 transactions on every network this run broadcasts to."
+        required: false
+        type: boolean
+        default: false
+      verify:
+        description: "Verify on the block explorer after broadcasting. A released suite's code is not current source, so leave it off for those; `Manual sol verify` repairs verification later."
+        required: false
+        type: boolean
+        default: false
 jobs:
   deploy:
+    concurrency:
+      group: manual-sol-artifacts
+      cancel-in-progress: false
     uses: rainlanguage/rainix/.github/workflows/rainix-manual-sol-artifacts.yaml@main
     with:
       suite: ${{ inputs.suite }}
+      legacy: ${{ inputs.legacy }}
+      verify: ${{ inputs.verify }}
     # Explicit, not `inherit`: rainix is another org.
     secrets:
       PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}

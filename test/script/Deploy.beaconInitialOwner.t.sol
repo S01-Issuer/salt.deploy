@@ -3,13 +3,13 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {DeploySuite} from "rain-deploy-0.1.53/src/abstract/RainDeploySuitesBase.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.53/src/interface/IConfigRegistryV5.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
 import {BeaconInitialOwnerMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
@@ -44,7 +44,7 @@ contract DeployBeaconInitialOwnerTest is Test {
     }
 
     function testBeaconsAcceptTheGovernanceSafe() external {
-        bindBeaconInitialOwner(LibSaltGovernance.GOVERNANCE_SAFE);
+        bindBeaconInitialOwner(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         for (uint256 i = 0; i < sBeaconSuites.length; i++) {
             check(i);
         }
@@ -64,18 +64,20 @@ contract DeployBeaconInitialOwnerTest is Test {
     }
 
     function testFuzzBeaconsRefuseAnyOtherBoundOwner(address bound) external {
-        vm.assume(bound != LibSaltGovernance.GOVERNANCE_SAFE);
+        vm.assume(bound != LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         bindBeaconInitialOwner(bound);
         for (uint256 i = 0; i < sBeaconSuites.length; i++) {
             vm.expectRevert(
-                abi.encodeWithSelector(BeaconInitialOwnerMismatch.selector, bound, LibSaltGovernance.GOVERNANCE_SAFE)
+                abi.encodeWithSelector(
+                    BeaconInitialOwnerMismatch.selector, bound, LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM
+                )
             );
             check(i);
         }
     }
 
     function testBeaconsIgnoreTheAuthoriserInitialAdmin() external {
-        bindBeaconInitialOwner(LibSaltGovernance.GOVERNANCE_SAFE);
+        bindBeaconInitialOwner(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         LibTestDeploy.bind(
             vm,
             LibRegistryAuthority.ROOT_AUTHORITY,

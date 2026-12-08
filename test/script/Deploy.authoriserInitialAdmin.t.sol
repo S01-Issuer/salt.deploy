@@ -3,16 +3,16 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.50/src/interface/IConfigRegistryV5.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {DeploySuite} from "rain-deploy-0.1.53/src/abstract/RainDeploySuitesBase.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.53/src/interface/IConfigRegistryV5.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
 import {
     NonCanonicalInitialAdmin
-} from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {AuthoriserInitialAdminMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
@@ -42,7 +42,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
     }
 
     function testAuthoriserCloneAcceptsTheGovernanceSafe() external {
-        bindAuthoriserInitialAdminValue(abi.encode(LibSaltGovernance.GOVERNANCE_SAFE));
+        bindAuthoriserInitialAdminValue(abi.encode(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM));
         check();
     }
 
@@ -58,10 +58,12 @@ contract DeployAuthoriserInitialAdminTest is Test {
     }
 
     function testFuzzAuthoriserCloneRefusesAnyOtherBoundAdmin(address bound) external {
-        vm.assume(bound != LibSaltGovernance.GOVERNANCE_SAFE);
+        vm.assume(bound != LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         bindAuthoriserInitialAdminValue(abi.encode(bound));
         vm.expectRevert(
-            abi.encodeWithSelector(AuthoriserInitialAdminMismatch.selector, bound, LibSaltGovernance.GOVERNANCE_SAFE)
+            abi.encodeWithSelector(
+                AuthoriserInitialAdminMismatch.selector, bound, LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM
+            )
         );
         check();
     }
@@ -69,7 +71,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
     function testFuzzAuthoriserCloneRefusesNonCanonicalGovernanceSafe(uint96 dirty) external {
         vm.assume(dirty != 0);
         bindAuthoriserInitialAdminValue(
-            abi.encode(uint256(uint160(LibSaltGovernance.GOVERNANCE_SAFE)) | (uint256(dirty) << 160))
+            abi.encode(uint256(uint160(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM)) | (uint256(dirty) << 160))
         );
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -82,7 +84,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
     }
 
     function testAuthoriserCloneIgnoresTheBeaconInitialOwner() external {
-        bindAuthoriserInitialAdminValue(abi.encode(LibSaltGovernance.GOVERNANCE_SAFE));
+        bindAuthoriserInitialAdminValue(abi.encode(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM));
         LibTestDeploy.bind(
             vm,
             LibRegistryAuthority.ROOT_AUTHORITY,

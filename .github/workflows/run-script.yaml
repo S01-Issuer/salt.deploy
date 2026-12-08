@@ -17,6 +17,14 @@ on:
         default: 'ethereum'
         options:
           - 'ethereum'
+      sig:
+        description: 'Entrypoint to dispatch (default: run())'
+        required: true
+        type: choice
+        default: 'run()'
+        options:
+          # Append-only registry of entrypoint signatures.
+          - 'run()'
 jobs:
   run:
     permissions:
@@ -25,7 +33,7 @@ jobs:
     with:
       script: ${{ inputs.script }}
       network: ${{ inputs.network }}
-      sig: 'run()'
+      sig: ${{ inputs.sig }}
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
       RPC_URL_ETHEREUM_FORK: ${{ secrets.RPC_URL_ETHEREUM_FORK }}

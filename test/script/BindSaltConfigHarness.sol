@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
+import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
 
 import {BindSaltConfig} from "../../script/20261205-bind-salt-config.s.sol";
 

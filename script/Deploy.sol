@@ -2,20 +2,20 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {RainDeployBroadcast} from "rain-deploy-0.1.50/src/abstract/RainDeployBroadcast.sol";
-import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.50/src/abstract/RainDeploySuitesBase.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.50/src/lib/LibConfigRegistry.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
+import {RainDeployBroadcast} from "rain-deploy-0.1.53/src/abstract/RainDeployBroadcast.sol";
+import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.53/src/abstract/RainDeploySuitesBase.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.53/src/lib/LibConfigRegistry.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
 import {
     LibOffchainAssetReceiptVaultRbac,
     OffchainAssetReceiptVaultRbacV1,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH
-} from "rain-vats-0.2.31/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+} from "rain-vats-0.2.32/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
-import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
 import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltTokenConfig, TokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
@@ -33,24 +33,25 @@ error RbacAuthorizerMismatch(address bound, address expected);
 /// initialisation resolves is bound to this repo's pin (an unbound name reverts
 /// in the registry).
 contract Deploy is SaltDeploySuites, RainDeployBroadcast {
-    function preDeployCheck(DeployDeclaration memory, DeploySuite memory suite, SupportedNetwork memory)
+    function preDeployCheck(DeployDeclaration memory, DeploySuite memory suite, SupportedNetwork memory network)
         internal
         view
         override
     {
+        address governanceSafe = LibSafeInvariants.safeForChainId(network.chainId);
         bytes32 name = keccak256(bytes(suite.suite));
         if (name == keccak256(bytes(RECEIPT_VAULT_BEACON)) || name == keccak256(bytes(RECEIPT_BEACON))) {
             address bound = LibSaltConfig.beaconInitialOwner();
-            if (bound != LibSaltGovernance.GOVERNANCE_SAFE) {
-                revert BeaconInitialOwnerMismatch(bound, LibSaltGovernance.GOVERNANCE_SAFE);
+            if (bound != governanceSafe) {
+                revert BeaconInitialOwnerMismatch(bound, governanceSafe);
             }
         } else if (name == keccak256(bytes(AUTHORIZER_CLONE))) {
             address bound = LibSaltConfig.authoriserInitialAdmin();
-            if (bound != LibSaltGovernance.GOVERNANCE_SAFE) {
-                revert AuthoriserInitialAdminMismatch(bound, LibSaltGovernance.GOVERNANCE_SAFE);
+            if (bound != governanceSafe) {
+                revert AuthoriserInitialAdminMismatch(bound, governanceSafe);
             }
         } else if (isTokenSuite(name)) {
-            checkToken();
+            checkToken(governanceSafe);
         }
     }
 
@@ -64,7 +65,7 @@ contract Deploy is SaltDeploySuites, RainDeployBroadcast {
         return false;
     }
 
-    function checkToken() internal view {
+    function checkToken(address governanceSafe) internal view {
         address vaultBeacon = boundAddress(LibSaltConfig.VAULT_BEACON_NAME);
         if (vaultBeacon != LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS) {
             revert VaultBeaconMismatch(
@@ -84,8 +85,8 @@ contract Deploy is SaltDeploySuites, RainDeployBroadcast {
         OffchainAssetReceiptVaultRbacV1 memory rbac = LibOffchainAssetReceiptVaultRbac.decodeCanonical(
             LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME, value
         );
-        if (rbac.owner != LibSaltGovernance.GOVERNANCE_SAFE) {
-            revert RbacOwnerMismatch(rbac.owner, LibSaltGovernance.GOVERNANCE_SAFE);
+        if (rbac.owner != governanceSafe) {
+            revert RbacOwnerMismatch(rbac.owner, governanceSafe);
         }
         address expectedAuthorizer = LibSaltAuthoriserClone.cloneDeployedAddress();
         if (address(rbac.authorizer) != expectedAuthorizer) {

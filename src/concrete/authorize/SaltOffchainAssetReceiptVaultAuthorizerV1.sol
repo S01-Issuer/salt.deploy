@@ -4,6 +4,6 @@ pragma solidity =0.8.25;
 
 import {
     OffchainAssetReceiptVaultAuthorizerV1
-} from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 
 contract SaltOffchainAssetReceiptVaultAuthorizerV1 is OffchainAssetReceiptVaultAuthorizerV1 {}

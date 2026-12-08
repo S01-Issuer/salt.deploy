@@ -3,12 +3,15 @@
 pragma solidity ^0.8.25;
 
 import {Enum} from "safe-global-safe-smart-account-1.4.1-3/contracts/common/Enum.sol";
-import {IRegistryDelegatesV3} from "rain-deploy-0.1.50/src/interface/IRegistryDelegatesV3.sol";
-import {LibMigrationRegistry} from "rain-deploy-0.1.50/src/lib/LibMigrationRegistry.sol";
-import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.50/src/lib/LibMigrationRegistryDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
-import {LibRegistryDelegates} from "rain-deploy-0.1.50/src/lib/LibRegistryDelegates.sol";
-import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
+import {IRegistryDelegatesV3} from "rain-deploy-0.1.53/src/interface/IRegistryDelegatesV3.sol";
+import {LibMigrationRegistry} from "rain-deploy-0.1.53/src/lib/LibMigrationRegistry.sol";
+import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibMigrationRegistryDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryDelegates} from "rain-deploy-0.1.53/src/lib/LibRegistryDelegates.sol";
+import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
+
+import {ScriptDeclaration} from "rain-deploy-0.1.53/src/interface/IMigrationScript.sol";
 
 /// @notice The salt line is not at the head a migration is applied onto: the migration is already recorded, or its
 /// predecessor is not.
@@ -47,41 +50,47 @@ library LibSaltMigrations {
     /// authoriser clone.
     bytes32 internal constant GRANT_SALT_SAFE_ROLES = keccak256("script/20261207-grant-salt-safe-roles.s.sol");
 
-    /// @notice The registry call that writes `migration`'s record onto `onto`, sent by a root delegate for
-    /// `NAMESPACE` or unscoped. Verifies the registry's code hash first.
-    /// @param migration The migration.
-    /// @param onto The salt line's head it is applied onto.
+    /// @notice The registry call that writes `declared`'s record, sent by a root delegate for `NAMESPACE` or
+    /// unscoped. Verifies the registry's code hash first.
+    /// @param declared The declaration.
     /// @return The CALL that writes the record.
-    function recordTx(bytes32 migration, bytes32 onto) internal view returns (SafeTx memory) {
+    function recordTx(ScriptDeclaration memory declared) internal view returns (SafeTx memory) {
         (address registry, bytes memory data) = LibMigrationRegistry.applyMigrationV4Call(
             LibRegistryAuthority.ROOT_AUTHORITY,
             NAMESPACE,
-            migration,
-            LibMigrationRegistry.onto(LibRegistryAuthority.ROOT_AUTHORITY, NAMESPACE, onto),
+            declared.id,
+            LibMigrationRegistry.onto(LibRegistryAuthority.ROOT_AUTHORITY, NAMESPACE, declared.onto),
             ""
         );
         return SafeTx({to: registry, value: 0, data: data, operation: Enum.Operation.Call});
     }
 
-    /// @notice Reverts unless the salt line is at `onto` and `delegate` may write it.
-    /// @param onto The head the next record is applied onto.
+    /// @notice The bundle of `declared`'s record alone.
+    /// @param declared The declaration.
+    /// @return The one transaction.
+    function recordOnlyBundle(ScriptDeclaration memory declared) internal view returns (SafeTx[] memory) {
+        SafeTx[] memory txs = new SafeTx[](1);
+        txs[0] = recordTx(declared);
+        return txs;
+    }
+
+    /// @notice Reverts unless `declared` is the salt line's next record and `delegate` may write it.
+    /// @param declared The declaration.
     /// @param delegate The account that writes the record.
-    function assertNext(bytes32 onto, address delegate) internal view {
+    function assertNext(ScriptDeclaration memory declared, address delegate) internal view {
         bytes32 lineHead = head();
-        if (lineHead != onto) revert UnexpectedMigrationLine(lineHead);
+        if (lineHead != declared.onto) revert UnexpectedMigrationLine(lineHead);
         if (!approved(delegate)) revert SaltLineWriterNotApproved(delegate);
     }
 
-    /// @notice Reverts unless `migration` was recorded in this block and heads the salt line.
-    /// @param migration The migration.
-    function assertRecorded(bytes32 migration) internal view {
-        uint256 record = applied(migration);
-        // slither-disable-start timestamp
+    /// @notice Reverts unless `declared` was recorded in this block and heads the salt line.
+    /// @param declared The declaration.
+    function assertRecorded(ScriptDeclaration memory declared) internal view {
+        uint256 record = applied(declared.id);
         // forge-lint: disable-next-line(block-timestamp)
-        if (record != block.timestamp) revert RecordMismatch(migration, block.timestamp, record);
-        // slither-disable-end timestamp
+        if (record != block.timestamp) revert RecordMismatch(declared.id, block.timestamp, record);
         bytes32 lineHead = head();
-        if (lineHead != migration) revert LineHeadMismatch(lineHead);
+        if (lineHead != declared.id) revert LineHeadMismatch(lineHead);
     }
 
     /// @notice Whether the registry lets `delegate` write the salt line. Verifies the registry's code hash first.
@@ -108,5 +117,13 @@ library LibSaltMigrations {
     /// @return The head.
     function head() internal view returns (bytes32) {
         return LibMigrationRegistry.headV5(LibRegistryAuthority.ROOT_AUTHORITY, NAMESPACE);
+    }
+
+    /// @notice Every chain with a salt line: Ethereum.
+    /// @return The networks, in manifest order.
+    function lineNetworks() internal pure returns (SupportedNetwork[] memory) {
+        string[] memory networks = new string[](1);
+        networks[0] = LibRainDeploy.ETHEREUM;
+        return LibRainDeploy.declaredNetworkConfigs(networks);
     }
 }
