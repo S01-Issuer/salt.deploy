@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {LibRainDeploy} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
 
 /// @title LibSaltDeployNetworks
 /// @notice The SALT deploy network set: the one list of networks SALT deploys

@@ -3,14 +3,14 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.53/src/interface/IConfigRegistryV5.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.53/src/lib/LibConfigRegistry.sol";
-import {LibConfigRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibConfigRegistryDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.56/src/lib/LibConfigRegistry.sol";
+import {LibConfigRegistryDeploy} from "rain-deploy-0.1.56/src/lib/LibConfigRegistryDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
 import {
     INITIAL_ADMIN_VALUE_TYPE_HASH,
     NonCanonicalInitialAdmin
-} from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
+} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 
 import {LibSaltConfig} from "../../../src/lib/LibSaltConfig.sol";
 import {LibTestDeploy} from "../../lib/LibTestDeploy.sol";

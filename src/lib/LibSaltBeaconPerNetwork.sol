@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {RegistryBeaconOnNetwork} from "rain-factory-0.2.30/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+import {RegistryBeaconOnNetwork} from "rain-factory-0.2.32/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 
 /// @title LibSaltBeaconPerNetwork
 /// @notice Builds a registry beacon proxy suite's `beaconPerNetwork`: the same beacon on every deployment network.

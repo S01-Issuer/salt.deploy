@@ -4,67 +4,224 @@ pragma solidity =0.8.25;
 
 import {Vm} from "forge-std-1.17.0/src/Vm.sol";
 import {RAIN_COPYRIGHT_TEXT, RAIN_SPDX_LICENSE_IDENTIFIER} from "rain-sol-codegen-0.1.39/src/lib/LibCodeGen.sol";
-import {BuildScript, GeneratedContract} from "rain-deploy-0.1.53/src/abstract/BuildScript.sol";
-import {DeployDeclaration, SnapshotFile} from "rain-deploy-0.1.53/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.53/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeploySnapshot} from "rain-deploy-0.1.53/src/lib/LibRainDeploySnapshot.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.53/src/interface/IConfigRegistryV5.sol";
+import {BuildScript, GeneratedContract} from "rain-deploy-0.1.56/src/abstract/BuildScript.sol";
+import {
+    DeployDeclaration,
+    DeployDependency,
+    DeploySuite,
+    SnapshotFile
+} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.56/src/lib/LibRainDeployDeclaration.sol";
+import {LibRainDeploySnapshot} from "rain-deploy-0.1.56/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.56/src/lib/LibRainDeployZoltuMechanism.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
-} from "rain-deploy-0.1.53/src/generated/0_1_29/ConfigRegistry.sol";
-import {LibCloneCandidates} from "rain-factory-0.2.30/src/lib/LibCloneCandidates.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.30/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployRegistryBeaconProxy} from "rain-factory-0.2.30/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-deploy-0.1.56/src/generated/0_1_29/ConfigRegistry.sol";
+import {
+    DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
+    RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
+} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
+import {
+    CLONE_UNANCHORABLE_REASON,
+    CloneDeploy,
+    LibRainDeployClone
+} from "rain-factory-0.2.32/src/lib/LibRainDeployClone.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.32/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.32/src/lib/LibRainDeployCloneMechanism.sol";
+import {
+    LibRainDeployRegistryBeaconProxy,
+    REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON,
+    RegistryBeaconProxyDeploy,
+    RegistryBeaconProxyParams
+} from "rain-factory-0.2.32/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceiptVault.sol";
+import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceipt.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
+import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
-import {LibSaltTokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
+import {LibSaltReceiptVaultDeploy} from "../src/lib/LibSaltReceiptVaultDeploy.sol";
+import {LibSaltReceiptDeploy} from "../src/lib/LibSaltReceiptDeploy.sol";
+import {LibSaltTokenConfig, TokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
 import {LibSaltTokenParams} from "../src/lib/LibSaltTokenParams.sol";
+import {LibSaltTokenProxy} from "../src/generated/LibSaltTokenProxy.sol";
 
 string constant SALT_TOKEN_PROXY_PATH = "src/generated/LibSaltTokenProxy.sol";
+
+/// Thrown when an unanchorable generated contract has no factory suite.
+/// @param suite Its suite key.
+error NoFactorySuite(string suite);
 
 contract Build is BuildScript, SaltDeploySuites {
     /// @inheritdoc BuildScript
     function generatedContracts(DeployDeclaration memory d)
         internal
-        pure
+        view
         override
         returns (GeneratedContract[] memory)
     {
+        DeploySuite[] memory factory = factorySuites(d);
         GeneratedContract[] memory contracts = new GeneratedContract[](7);
-        contracts[0] = GeneratedContract({
-            contractName: "SaltReceiptVault",
-            constantPrefix: "SALT_RECEIPT_VAULT",
-            candidate: declaredCandidate(d, RECEIPT_VAULT)
-        });
-        contracts[1] = GeneratedContract({
-            contractName: "SaltReceipt", constantPrefix: "SALT_RECEIPT", candidate: declaredCandidate(d, RECEIPT)
-        });
-        contracts[2] = GeneratedContract({
-            contractName: "SaltReceiptVaultBeacon",
-            constantPrefix: "SALT_RECEIPT_VAULT_BEACON",
-            candidate: declaredCandidate(d, RECEIPT_VAULT_BEACON)
-        });
-        contracts[3] = GeneratedContract({
-            contractName: "SaltReceiptBeacon",
-            constantPrefix: "SALT_RECEIPT_BEACON",
-            candidate: declaredCandidate(d, RECEIPT_BEACON)
-        });
-        contracts[4] = GeneratedContract({
-            contractName: "SaltOffchainAssetReceiptVaultAuthorizerV1",
-            constantPrefix: "SALT_AUTHORIZER",
-            candidate: declaredCandidate(d, AUTHORIZER)
-        });
-        contracts[5] = GeneratedContract({
-            contractName: "SaltAuthorizerClone", constantPrefix: "", candidate: declaredCandidate(d, AUTHORIZER_CLONE)
-        });
-        contracts[6] = GeneratedContract({
-            contractName: "SaltToken",
-            constantPrefix: "",
-            candidate: declaredCandidate(d, tokenSuite(LibSaltTokenConfig.saltTokenConfigs()[0]))
-        });
+        contracts[0] = zoltuContract(
+            "SaltReceiptVault",
+            "SALT_RECEIPT_VAULT",
+            RECEIPT_VAULT,
+            RECEIPT_VAULT_PATH,
+            two(
+                CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE
+            )
+        );
+        contracts[1] = zoltuContract("SaltReceipt", "SALT_RECEIPT", RECEIPT, RECEIPT_PATH, new DeployDependency[](0));
+        contracts[2] = zoltuContract(
+            "SaltReceiptVaultBeacon",
+            "SALT_RECEIPT_VAULT_BEACON",
+            RECEIPT_VAULT_BEACON,
+            RECEIPT_VAULT_BEACON_PATH,
+            two(
+                CONFIG_REGISTRY_ADDRESS,
+                CONFIG_REGISTRY_RUNTIME_CODE,
+                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
+                SALT_RECEIPT_VAULT_RUNTIME_CODE
+            )
+        );
+        contracts[3] = zoltuContract(
+            "SaltReceiptBeacon",
+            "SALT_RECEIPT_BEACON",
+            RECEIPT_BEACON,
+            RECEIPT_BEACON_PATH,
+            two(
+                CONFIG_REGISTRY_ADDRESS,
+                CONFIG_REGISTRY_RUNTIME_CODE,
+                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
+                SALT_RECEIPT_RUNTIME_CODE
+            )
+        );
+        contracts[4] = zoltuContract(
+            "SaltOffchainAssetReceiptVaultAuthorizerV1",
+            "SALT_AUTHORIZER",
+            AUTHORIZER,
+            AUTHORIZER_PATH,
+            one(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE)
+        );
+        contracts[5] = factoryContract("SaltAuthorizerClone", factory[0], CLONE_UNANCHORABLE_REASON);
+        contracts[6] = factoryContract("SaltToken", factory[1], REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON);
         return contracts;
+    }
+
+    /// The suites the factory deploys, built for the declared networks: the authoriser clone, then the first token.
+    function factorySuites(DeployDeclaration memory d) internal view returns (DeploySuite[] memory) {
+        uint256[] memory chainIds = LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks));
+        DeploySuite[] memory suites = new DeploySuite[](2);
+        suites[0] = LibRainDeployCloneMechanism.cloneSuite(authoriserClone(), chainIds);
+        suites[1] = LibRainDeployCloneMechanism.registryBeaconProxySuite(
+            tokenProxy(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds)
+        );
+        suites[0].networks = d.networks;
+        suites[1].networks = d.networks;
+        return suites;
+    }
+
+    function factorySuite(DeployDeclaration memory d, string memory suite) internal view returns (DeploySuite memory) {
+        DeploySuite[] memory suites = factorySuites(d);
+        for (uint256 i = 0; i < suites.length; i++) {
+            if (keccak256(bytes(suites[i].suite)) == keccak256(bytes(suite))) {
+                return suites[i];
+            }
+        }
+        revert NoFactorySuite(suite);
+    }
+
+    function zoltuContract(
+        string memory contractName,
+        string memory constantPrefix,
+        string memory suite,
+        string memory artifactPath,
+        DeployDependency[] memory dependencies
+    ) internal pure returns (GeneratedContract memory) {
+        return GeneratedContract({
+            contractName: contractName,
+            constantPrefix: constantPrefix,
+            suite: suite,
+            artifactPath: artifactPath,
+            dependencies: dependencies,
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            unanchorableReason: ""
+        });
+    }
+
+    function factoryContract(string memory contractName, DeploySuite memory suite, string memory unanchorableReason)
+        internal
+        pure
+        returns (GeneratedContract memory)
+    {
+        return GeneratedContract({
+            contractName: contractName,
+            constantPrefix: "",
+            suite: suite.suite,
+            artifactPath: suite.artifactPath,
+            dependencies: suite.dependencies,
+            mechanismData: suite.mechanismData,
+            unanchorableReason: unanchorableReason
+        });
+    }
+
+    function authoriserClone() internal pure returns (CloneDeploy memory) {
+        return CloneDeploy({
+            suite: AUTHORIZER_CLONE,
+            factory: CLONE_FACTORY_ADDRESS,
+            implementation: LibSaltAuthoriserClone.implementation(),
+            data: LibSaltAuthoriserClone.cloneData(),
+            initDataPerNetwork: false,
+            initData: LibRainDeployClone.noInitDataPerNetwork,
+            salt: SALT_AUTHORISER_CLONE_SALT,
+            dependencies: two(
+                CLONE_FACTORY_ADDRESS,
+                CLONE_FACTORY_RUNTIME_CODE,
+                LibSaltAuthoriserClone.implementation(),
+                LibSaltAuthoriserClone.implementationRuntimeCode()
+            )
+        });
+    }
+
+    function tokenProxy(TokenConfig memory config, uint256[] memory chainIds)
+        internal
+        pure
+        returns (RegistryBeaconProxyDeploy memory)
+    {
+        RegistryBeaconProxyParams memory params =
+            LibSaltTokenParams.tokenParam(config, chainIds, LibSaltTokenProxy.RUNTIME_CODE);
+        return RegistryBeaconProxyDeploy({
+            suite: tokenSuite(config),
+            factory: params.factory,
+            registry: params.registry,
+            authority: params.authority,
+            beaconName: params.beaconName,
+            beaconPerNetwork: params.beaconPerNetwork,
+            data: params.data,
+            salt: params.salt,
+            dependencies: LibSaltTokenParams.tokenDependencies(),
+            runtimeCode: LibSaltTokenProxy.RUNTIME_CODE
+        });
+    }
+
+    function one(address a, bytes memory aCode) internal pure returns (DeployDependency[] memory) {
+        DeployDependency[] memory dependencies = new DeployDependency[](1);
+        dependencies[0] = DeployDependency({deployedAddress: a, runtimeCode: aCode});
+        return dependencies;
+    }
+
+    function two(address a, bytes memory aCode, address b, bytes memory bCode)
+        internal
+        pure
+        returns (DeployDependency[] memory)
+    {
+        DeployDependency[] memory dependencies = new DeployDependency[](2);
+        dependencies[0] = DeployDependency({deployedAddress: a, runtimeCode: aCode});
+        dependencies[1] = DeployDependency({deployedAddress: b, runtimeCode: bCode});
+        return dependencies;
     }
 
     /// @inheritdoc BuildScript
@@ -104,7 +261,7 @@ contract Build is BuildScript, SaltDeploySuites {
         DeployDeclaration memory d = declaration();
         GeneratedContract[] memory contracts = checkedGeneratedContracts(d);
         for (uint256 i = 0; i < contracts.length; i++) {
-            if (bytes(contracts[i].candidate.unanchorableReason).length == 0) {
+            if (bytes(contracts[i].unanchorableReason).length == 0) {
                 LibRainDeploySnapshot.writeSnapshot(
                     vm,
                     recordRoot(),
@@ -112,16 +269,16 @@ contract Build is BuildScript, SaltDeploySuites {
                     contracts[i].contractName,
                     RAIN_SPDX_LICENSE_IDENTIFIER,
                     RAIN_COPYRIGHT_TEXT,
-                    vm.getCode(contracts[i].candidate.snapshot.artifactPath),
-                    contracts[i].candidate.snapshot.dependencies
+                    vm.getCode(contracts[i].artifactPath),
+                    contracts[i].dependencies
                 );
             }
         }
 
-        writeTokenProxy(LibCloneCandidates.chainIds(d));
+        writeTokenProxy(LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
 
         for (uint256 i = 0; i < contracts.length; i++) {
-            if (bytes(contracts[i].candidate.unanchorableReason).length > 0) {
+            if (bytes(contracts[i].unanchorableReason).length > 0) {
                 writeSuiteSnapshot(
                     d,
                     LibRainDeployDeclaration.emptyIndex(),
@@ -133,7 +290,7 @@ contract Build is BuildScript, SaltDeploySuites {
                         spdxLicenseIdentifier: RAIN_SPDX_LICENSE_IDENTIFIER,
                         copyrightText: RAIN_COPYRIGHT_TEXT
                     }),
-                    contracts[i].candidate.snapshot
+                    factorySuite(d, contracts[i].suite)
                 );
             }
         }

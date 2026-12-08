@@ -2,16 +2,16 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.53/src/interface/IMigrationRegistryV5.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
-import {IRecordScriptHooks} from "rain-deploy-0.1.53/src/abstract/RootLineRecordScriptTest.sol";
+import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.56/src/interface/IMigrationRegistryV5.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
+import {IRecordScriptHooks} from "rain-deploy-0.1.56/src/abstract/RootLineRecordScriptTest.sol";
 import {
     RootLineRecordOntoRecordScriptTest
-} from "rain-deploy-0.1.53/src/abstract/RootLineRecordOntoRecordScriptTest.sol";
-import {ICloneableFactoryV6} from "rain-factory-0.2.30/src/interface/deprecated/ICloneableFactoryV6.sol";
+} from "rain-deploy-0.1.56/src/abstract/RootLineRecordOntoRecordScriptTest.sol";
+import {ICloneableFactoryV6} from "rain-factory-0.2.32/src/interface/deprecated/ICloneableFactoryV6.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.19/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {

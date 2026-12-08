@@ -9,13 +9,6 @@ on:
         required: true
         type: choice
         options:
-          - salt-receipt-vault
-          - salt-receipt
-          - salt-receipt-vault-beacon
-          - salt-receipt-beacon
-          - salt-offchain-asset-receipt-vault-authorizer
-          - salt-authoriser
-          - salt-token-tsalt
           - salt-receipt-vault@0_1_0
           - salt-receipt@0_1_0
           - salt-receipt-vault-beacon@0_1_0

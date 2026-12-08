@@ -2,16 +2,13 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {DeploySuite} from "rain-deploy-0.1.53/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.56/src/lib/LibRainDeployDeclaration.sol";
 import {Deploy} from "../../script/Deploy.sol";
 import {LibSaltTokenConfig} from "../../src/lib/LibSaltTokenConfig.sol";
 
 contract DeployPreDeployCheckHarness is Deploy {
-    function suite(string memory name) external view returns (DeploySuite memory) {
-        return suiteByName(declaration(), name);
-    }
-
     function receiptVaultBeaconSuiteName() external pure returns (string memory) {
         return RECEIPT_VAULT_BEACON;
     }
@@ -34,6 +31,25 @@ contract DeployPreDeployCheckHarness is Deploy {
         names[1] = RECEIPT;
         names[2] = AUTHORIZER;
         return names;
+    }
+
+    function taggedSuites(string memory name) external view returns (DeploySuite[] memory) {
+        DeploySuite[] memory released = declaration().released;
+        bytes32 hashed = keccak256(bytes(name));
+        uint256 count = 0;
+        for (uint256 i = 0; i < released.length; i++) {
+            if (keccak256(bytes(LibRainDeployDeclaration.suiteKeyName(released[i].suite))) == hashed) {
+                count++;
+            }
+        }
+        DeploySuite[] memory tagged = new DeploySuite[](count);
+        count = 0;
+        for (uint256 i = 0; i < released.length; i++) {
+            if (keccak256(bytes(LibRainDeployDeclaration.suiteKeyName(released[i].suite))) == hashed) {
+                tagged[count++] = released[i];
+            }
+        }
+        return tagged;
     }
 
     function deployNetworkConfigs() external view returns (SupportedNetwork[] memory) {

@@ -2,10 +2,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {RootLineRecordScriptTest} from "rain-deploy-0.1.53/src/abstract/RootLineRecordScriptTest.sol";
-import {ScriptDeclaration} from "rain-deploy-0.1.53/src/interface/IMigrationScript.sol";
-import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
+import {RootLineRecordScriptTest} from "rain-deploy-0.1.56/src/abstract/RootLineRecordScriptTest.sol";
+import {ScriptDeclaration} from "rain-deploy-0.1.56/src/interface/IMigrationScript.sol";
+import {SafeTx} from "rain-deploy-0.1.56/src/lib/LibSafeTx.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
 
 import {
     LibSaltMigrations,

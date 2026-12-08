@@ -3,7 +3,7 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
 import {SaltReceiptBeacon} from "../../../src/concrete/SaltReceiptBeacon.sol";
 import {LibSaltReceiptDeploy} from "../../../src/lib/LibSaltReceiptDeploy.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../../../src/generated/candidate/SaltReceipt.sol";

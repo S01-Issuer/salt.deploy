@@ -3,30 +3,30 @@
 pragma solidity =0.8.25;
 
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
-import {SafeBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeBundleScript.sol";
-import {SafeQueueBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeQueueBundleScript.sol";
-import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.53/src/interface/IMigrationRegistryV5.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.53/src/interface/IConfigRegistryV5.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.53/src/lib/LibConfigRegistry.sol";
-import {LibConfigRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibConfigRegistryDeploy.sol";
-import {ConfigBinding} from "rain-deploy-0.1.53/src/lib/LibConfigRegistryRegister.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
-import {LibRegistryDelegates} from "rain-deploy-0.1.53/src/lib/LibRegistryDelegates.sol";
-import {LibRootConfigBinding} from "rain-deploy-0.1.53/src/lib/LibRootConfigBinding.sol";
-import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
-import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.53/src/interface/IMigrationScript.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
+import {SafeBundleScript} from "rain-deploy-0.1.56/src/abstract/SafeBundleScript.sol";
+import {SafeQueueBundleScript} from "rain-deploy-0.1.56/src/abstract/SafeQueueBundleScript.sol";
+import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.56/src/interface/IMigrationRegistryV5.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.56/src/lib/LibConfigRegistry.sol";
+import {LibConfigRegistryDeploy} from "rain-deploy-0.1.56/src/lib/LibConfigRegistryDeploy.sol";
+import {ConfigBinding} from "rain-deploy-0.1.56/src/lib/LibConfigRegistryRegister.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryDelegates} from "rain-deploy-0.1.56/src/lib/LibRegistryDelegates.sol";
+import {LibRootConfigBinding} from "rain-deploy-0.1.56/src/lib/LibRootConfigBinding.sol";
+import {SafeTx} from "rain-deploy-0.1.56/src/lib/LibSafeTx.sol";
+import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.56/src/interface/IMigrationScript.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.33/src/interface/IAuthorizeV1.sol";
+} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.35/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
-import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_BEACON_ADDRESS} from "../src/generated/0_1_5/SaltReceiptBeacon.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_BEACON_ADDRESS} from "../src/generated/0_1_5/SaltReceiptVaultBeacon.sol";
 
 /// @notice The root authority has not approved the Safe to bind `name`.
 /// @param name The config name.
@@ -94,13 +94,9 @@ contract BindSaltConfig is SafeQueueBundleScript, IMigrationScript {
             ""
         );
         names[3] = LibSaltConfig.RECEIPT_BEACON_NAME;
-        values[3] = ConfigBinding(
-            "", "address", abi.encode(LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS), ""
-        );
+        values[3] = ConfigBinding("", "address", abi.encode(SALT_RECEIPT_BEACON_ADDRESS), "");
         names[4] = LibSaltConfig.VAULT_BEACON_NAME;
-        values[4] = ConfigBinding(
-            "", "address", abi.encode(LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS), ""
-        );
+        values[4] = ConfigBinding("", "address", abi.encode(SALT_RECEIPT_VAULT_BEACON_ADDRESS), "");
         return (names, values);
     }
 
