@@ -210,9 +210,7 @@ contract DeployTokenBindingsTest is Test {
         vm.assume(authorizer != SALT_AUTHORIZER_CLONE_ADDRESS);
         bindBeacons();
         bindRbac(SAFE, authorizer);
-        expect(
-            abi.encodeWithSelector(RbacAuthorizerMismatch.selector, authorizer, SALT_AUTHORIZER_CLONE_ADDRESS)
-        );
+        expect(abi.encodeWithSelector(RbacAuthorizerMismatch.selector, authorizer, SALT_AUTHORIZER_CLONE_ADDRESS));
         check();
     }
 
