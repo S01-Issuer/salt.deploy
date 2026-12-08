@@ -8,7 +8,7 @@ import {SafeBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeBundleScript
 import {SafeQueueBundleScript} from "rain-deploy-0.1.53/src/abstract/SafeQueueBundleScript.sol";
 import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
 import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.53/src/interface/IMigrationScript.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.0/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {IAccessControl} from "@openzeppelin-contracts-5.7.0/access/IAccessControl.sol";
 import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.32/src/abstract/OffchainAssetReceiptVault.sol";
 

@@ -15,7 +15,7 @@ import {LibRegistryDelegates} from "rain-deploy-0.1.53/src/lib/LibRegistryDelega
 import {LibRootConfigBinding} from "rain-deploy-0.1.53/src/lib/LibRootConfigBinding.sol";
 import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
 import {IMigrationScript, ScriptDeclaration} from "rain-deploy-0.1.53/src/interface/IMigrationScript.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.0/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1

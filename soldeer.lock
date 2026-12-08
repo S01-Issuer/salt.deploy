@@ -112,10 +112,10 @@ integrity = "f2bcbeb84854cb1f628e2f3cd79cce0444ee21010b4dc368c0410acd17261074"
 
 [[dependencies]]
 name = "s01-governance"
-version = "0.1.0"
-url = "https://soldeer-revisions.s3.amazonaws.com/s01-governance/0_1_0_07-12-2026_16:48:06_s01.zip"
-checksum = "ac95a7d324894c4ac369586563633c657eab316e40532e51b6231ecf54e41cfe"
-integrity = "1d2de14af4bcbeda4bc66c70e6b6b08f5381ed449d77c415eecef7783207d8d6"
+version = "0.1.1"
+url = "https://soldeer-revisions.s3.amazonaws.com/s01-governance/0_1_1_08-12-2026_09:14:04_s01.zip"
+checksum = "8bb5b0c85e6fd246329e2e75aa3498dcd90d9f57a810b0eeb584d8efe7d9517b"
+integrity = "a5b2cf7c26292af4f5d6894a9f249085ca8d6ea1c9690d8652445a1b9812684c"
 
 [[dependencies]]
 name = "safe-global-safe-smart-account"

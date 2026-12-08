@@ -38,7 +38,7 @@ import {
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.0/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations, UnexpectedMigrationLine} from "../../src/lib/LibSaltMigrations.sol";
 import {BindSaltConfigHarness} from "./BindSaltConfigHarness.sol";
 import {GrantSaltSafeRolesHarness} from "./GrantSaltSafeRolesHarness.sol";
