@@ -21,6 +21,8 @@ cbor_metadata = false
 fs_permissions = [
   { access = "read", path = "./foundry.toml" },
   { access = "read", path = "./.env.example" },
+  { access = "read", path = "./.github/workflows/manual-sol-artifacts.yaml" },
+  { access = "read", path = "./.github/workflows/run-script.yaml" },
   { access = "read-write", path = "./.staged-config" },
   { access = "read-write", path = "./src" },
   { access = "read-write", path = "./out" },
