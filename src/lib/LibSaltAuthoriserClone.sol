@@ -2,15 +2,15 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {LibICloneableFactoryV5} from "rain-factory-0.2.31/src/lib/LibICloneableFactoryV5.sol";
+import {LibICloneableFactoryV5} from "rain-factory-0.2.32/src/lib/LibICloneableFactoryV5.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.20/src/generated/0_2_5/CloneFactory.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
+} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
-} from "rain-vats-0.2.34/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.35/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS,
     RUNTIME_CODE as SALT_AUTHORIZER_0_1_4_RUNTIME_CODE

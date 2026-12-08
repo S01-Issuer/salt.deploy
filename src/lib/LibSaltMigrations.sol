@@ -3,15 +3,15 @@
 pragma solidity ^0.8.25;
 
 import {Enum} from "safe-global-safe-smart-account-1.4.1-3/contracts/common/Enum.sol";
-import {IRegistryDelegatesV3} from "rain-deploy-0.1.54/src/interface/IRegistryDelegatesV3.sol";
-import {LibMigrationRegistry} from "rain-deploy-0.1.54/src/lib/LibMigrationRegistry.sol";
-import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.54/src/lib/LibMigrationRegistryDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
-import {LibRegistryDelegates} from "rain-deploy-0.1.54/src/lib/LibRegistryDelegates.sol";
-import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.54/src/lib/LibRainDeploy.sol";
-import {SafeTx} from "rain-deploy-0.1.54/src/lib/LibSafeTx.sol";
+import {IRegistryDelegatesV3} from "rain-deploy-0.1.56/src/interface/IRegistryDelegatesV3.sol";
+import {LibMigrationRegistry} from "rain-deploy-0.1.56/src/lib/LibMigrationRegistry.sol";
+import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.56/src/lib/LibMigrationRegistryDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryDelegates} from "rain-deploy-0.1.56/src/lib/LibRegistryDelegates.sol";
+import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
+import {SafeTx} from "rain-deploy-0.1.56/src/lib/LibSafeTx.sol";
 
-import {ScriptDeclaration} from "rain-deploy-0.1.54/src/interface/IMigrationScript.sol";
+import {ScriptDeclaration} from "rain-deploy-0.1.56/src/interface/IMigrationScript.sol";
 
 /// @notice The salt line is not at the head a migration is applied onto: the migration is already recorded, or its
 /// predecessor is not.
