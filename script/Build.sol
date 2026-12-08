@@ -62,9 +62,7 @@ contract Build is BuildScript, SaltDeploySuites {
         contracts[6] = GeneratedContract({
             contractName: "SaltToken",
             constantPrefix: "",
-            candidate: declaredCandidate(
-                d, string.concat(TOKEN_PREFIX, lowercase(LibSaltTokenConfig.saltTokenConfigs()[0].symbol))
-            )
+            candidate: declaredCandidate(d, tokenSuite(LibSaltTokenConfig.saltTokenConfigs()[0]))
         });
         return contracts;
     }

@@ -98,10 +98,10 @@ integrity = "2143e5e700610b6e8d9eb944589b9b56e4e7ce744304dba3e63b44aa39ea922a"
 
 [[dependencies]]
 name = "rain-vats"
-version = "0.2.32"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-vats/0_2_32_07-12-2026_18:36:14_rain.zip"
-checksum = "dc4cd759b636bb40431fbc2a0d53abbbc4b1b938cb655337738105eb77e983ce"
-integrity = "ba5ea4d87636b480b147951e192e2792c4bea5b8567a34f6e79681a84b8808dd"
+version = "0.2.33"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-vats/0_2_33_08-12-2026_13:05:39_rain.zip"
+checksum = "0aceee1a22557ee87c8b68ed42bdbf5aed26e8f796b888c6fd509a1cdbb36e79"
+integrity = "d9e84b28ad1d8bbae69b6478a5bab3a9cf97ce1af27d6bd3141defd01f4dccc5"
 
 [[dependencies]]
 name = "rain-verify-interface"

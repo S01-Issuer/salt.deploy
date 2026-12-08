@@ -14,15 +14,15 @@ import {LibSafeTxBuilderJson} from "rain-deploy-0.1.53/src/lib/LibSafeTxBuilderJ
 import {ICloneableFactoryV6} from "rain-factory-0.2.30/src/interface/deprecated/ICloneableFactoryV6.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.19/src/generated/candidate/CloneFactory.sol";
-import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.32/src/abstract/OffchainAssetReceiptVault.sol";
+} from "rain-factory-deploy-0.2.19/src/generated/0_2_5/CloneFactory.sol";
+import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.33/src/abstract/OffchainAssetReceiptVault.sol";
 import {
     CERTIFY_ADMIN,
     CONFISCATE_RECEIPT_ADMIN,
     CONFISCATE_SHARES_ADMIN,
     DEPOSIT_ADMIN,
     WITHDRAW_ADMIN
-} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.33/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 
 import {
     SaltSafeRoleMissing,
@@ -31,10 +31,10 @@ import {
 import {
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH,
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS
-} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
+} from "../../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {
     CREATION_CODE as SALT_AUTHORIZER_CREATION_CODE
-} from "../../src/generated/candidate/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "../../src/generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";
