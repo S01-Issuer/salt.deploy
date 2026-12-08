@@ -16,24 +16,15 @@ import {
 } from "../generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 
-/// @dev Open, so the address covers the implementation and the init data and
-/// not the caller.
 bytes32 constant SALT_AUTHORISER_CLONE_SALT = keccak256("s01.salt.authoriser.v1");
 
-/// @title LibSaltAuthoriserClone
-/// @notice The authoriser clone's derivations. Its init data names the registry
-/// binding the initial admin is resolved from, not the admin, so the address is
-/// the same on every chain.
+/// @notice The init data names the registry binding of the initial admin, not the admin, so the clone address is the
+/// same on every chain.
 library LibSaltAuthoriserClone {
-    /// @notice The implementation the clone delegates into.
-    /// @return The 0.1.4 authoriser.
     function implementation() internal pure returns (address) {
         return SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS;
     }
 
-    /// @notice The init data: `LibSaltConfig.AUTHORISER_INITIAL_ADMIN_NAME`
-    /// under the root authority, tagged V2.
-    /// @return The `abi.encode`d tag and config.
     function cloneData() internal pure returns (bytes memory) {
         return abi.encode(
             OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
@@ -44,8 +35,6 @@ library LibSaltAuthoriserClone {
         );
     }
 
-    /// @notice The clone factory's address for the clone.
-    /// @return The address.
     function cloneDeployedAddress() internal pure returns (address) {
         return LibICloneableFactoryV5.predictCloneAddress(
             CLONE_FACTORY_ADDRESS,

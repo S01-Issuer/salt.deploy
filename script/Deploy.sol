@@ -27,11 +27,7 @@ error ReceiptBeaconMismatch(address bound, address expected);
 error RbacOwnerMismatch(address bound, address expected);
 error RbacAuthorizerMismatch(address bound, address expected);
 
-/// @title Deploy
-/// @notice `RainDeployBroadcast` over `SaltDeploySuites`. Before each network it
-/// refuses unless every registry binding the suite's construction or
-/// initialisation resolves is bound to this repo's pin (an unbound name reverts
-/// in the registry).
+/// @notice Refuses a suite unless every registry binding it resolves is bound to its pin.
 contract Deploy is SaltDeploySuites, RainDeployBroadcast {
     function preDeployCheck(DeployDeclaration memory, DeploySuite memory suite, SupportedNetwork memory network)
         internal
