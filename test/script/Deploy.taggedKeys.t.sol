@@ -13,7 +13,7 @@ import {LibSafeInvariants} from "s01-governance-0.1.2/src/lib/LibSafeInvariants.
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
-/// Every released `suite@<tag>` key is refused on a mismatched binding.
+/// Every released tagged suite key is refused on a mismatched binding.
 contract DeployTaggedKeysTest is Test {
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
