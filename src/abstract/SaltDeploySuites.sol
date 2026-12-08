@@ -23,7 +23,7 @@ import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.19/src/generated/candidate/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.19/src/generated/0_2_5/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE,
@@ -218,7 +218,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
                 CLONE_FACTORY_ADDRESS,
                 CLONE_FACTORY_RUNTIME_CODE,
                 LibSaltAuthoriserClone.implementation(),
-                SALT_AUTHORIZER_RUNTIME_CODE
+                LibSaltAuthoriserClone.implementationRuntimeCode()
             )
         });
         return clones;
@@ -233,6 +233,10 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             out[i] = c >= "A" && c <= "Z" ? bytes1(uint8(c) + 32) : c;
         }
         return string(out);
+    }
+
+    function tokenSuite(TokenConfig memory config) internal pure returns (string memory) {
+        return string.concat(TOKEN_PREFIX, lowercase(config.symbol));
     }
 
     function addTokenSuites(DeployDeclaration memory declared, TokenConfig[] memory configs) internal pure {
@@ -251,7 +255,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
             RegistryBeaconProxyParams memory params =
                 LibSaltTokenParams.tokenParam(configs[i], chainIds, LibSaltTokenProxy.RUNTIME_CODE);
             suites[i] = RegistryBeaconProxyDeploy({
-                suite: string.concat(TOKEN_PREFIX, lowercase(configs[i].symbol)),
+                suite: tokenSuite(configs[i]),
                 factory: params.factory,
                 registry: params.registry,
                 authority: params.authority,

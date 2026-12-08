@@ -10,12 +10,12 @@ import {
 } from "rain-factory-0.2.30/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.19/src/generated/candidate/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.19/src/generated/0_2_5/CloneFactory.sol";
 import {DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS} from "rain-deploy-0.1.53/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
-} from "rain-vats-0.2.32/src/interface/IOffchainAssetReceiptVaultV2.sol";
+} from "rain-vats-0.2.33/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {LibSaltTokenParams} from "../../../src/lib/LibSaltTokenParams.sol";
 import {TokenConfig} from "../../../src/lib/LibSaltTokenConfig.sol";
 import {LibSaltReceiptVaultDeploy} from "../../../src/lib/LibSaltReceiptVaultDeploy.sol";

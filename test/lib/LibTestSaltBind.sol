@@ -13,8 +13,8 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthor
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.32/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.32/src/interface/IAuthorizeV1.sol";
+} from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.33/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
