@@ -31,10 +31,10 @@ import {
 import {
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH,
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS
-} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
+} from "../../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {
     CREATION_CODE as SALT_AUTHORIZER_CREATION_CODE
-} from "../../src/generated/candidate/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "../../src/generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSaltGovernance} from "../../src/lib/LibSaltGovernance.sol";

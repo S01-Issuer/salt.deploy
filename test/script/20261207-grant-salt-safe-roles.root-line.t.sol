@@ -13,10 +13,10 @@ import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
 } from "rain-factory-deploy-0.2.19/src/generated/0_2_5/CloneFactory.sol";
 
-import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
+import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {
     CREATION_CODE as SALT_AUTHORIZER_CREATION_CODE
-} from "../../src/generated/candidate/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "../../src/generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
 import {GrantSaltSafeRolesHarness} from "./GrantSaltSafeRolesHarness.sol";

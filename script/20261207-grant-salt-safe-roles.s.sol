@@ -15,7 +15,7 @@ import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.33/src/abstract/Offchain
 import {
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH,
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS
-} from "../src/generated/candidate/SaltAuthorizerClone.sol";
+} from "../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {LibSaltGovernance} from "../src/lib/LibSaltGovernance.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 

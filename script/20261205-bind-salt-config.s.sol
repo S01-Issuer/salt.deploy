@@ -22,7 +22,7 @@ import {
 } from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
 import {IAuthorizeV1} from "rain-vats-0.2.33/src/interface/IAuthorizeV1.sol";
 
-import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/candidate/SaltAuthorizerClone.sol";
+import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
