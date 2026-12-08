@@ -36,20 +36,37 @@ contract DeployTokenBindingsTest is Test {
 
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
-    bytes internal sSuite;
+    bytes[] internal sSuites;
+    bytes internal sRevertData;
     SupportedNetwork internal sNetwork;
 
     function setUp() external {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
-        sSuite = abi.encode(harness.suite(harness.tokenSuiteName()));
+        string memory name = harness.tokenSuiteName();
+        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        assertGt(tagged.length, 0, "tagged");
+        for (uint256 i = 0; i < tagged.length; i++) {
+            assertNotEq(tagged[i].suite, name, "untagged");
+            sSuites.push(abi.encode(tagged[i]));
+        }
         SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
         assertEq(networks.length, 1, "networks");
         sNetwork = networks[0];
     }
 
-    function check() internal view {
-        harness.exposedPreDeployCheck(abi.decode(sSuite, (DeploySuite)), sNetwork);
+    function expect(bytes memory revertData) internal {
+        sRevertData = revertData;
+    }
+
+    /// Checks every released key, expecting `sRevertData` from each when set.
+    function check() internal {
+        for (uint256 i = 0; i < sSuites.length; i++) {
+            if (sRevertData.length > 0) {
+                vm.expectRevert(sRevertData);
+            }
+            harness.exposedPreDeployCheck(abi.decode(sSuites[i], (DeploySuite)), sNetwork);
+        }
     }
 
     function bindAddress(bytes32 name, address value) internal {
@@ -76,7 +93,7 @@ contract DeployTokenBindingsTest is Test {
     }
 
     function expectNotRegistered(bytes32 name) internal {
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 IConfigRegistryV5.NameNotRegistered.selector, LibRegistryAuthority.ROOT_AUTHORITY, name
             )
@@ -101,7 +118,7 @@ contract DeployTokenBindingsTest is Test {
         bindAddress(LibSaltConfig.VAULT_BEACON_NAME, bound);
         bindAddress(LibSaltConfig.RECEIPT_BEACON_NAME, RECEIPT_BEACON);
         bindRbac(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS);
-        vm.expectRevert(abi.encodeWithSelector(VaultBeaconMismatch.selector, bound, VAULT_BEACON));
+        expect(abi.encodeWithSelector(VaultBeaconMismatch.selector, bound, VAULT_BEACON));
         check();
     }
 
@@ -117,7 +134,7 @@ contract DeployTokenBindingsTest is Test {
         bindAddress(LibSaltConfig.VAULT_BEACON_NAME, VAULT_BEACON);
         bindAddress(LibSaltConfig.RECEIPT_BEACON_NAME, bound);
         bindRbac(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS);
-        vm.expectRevert(abi.encodeWithSelector(ReceiptBeaconMismatch.selector, bound, RECEIPT_BEACON));
+        expect(abi.encodeWithSelector(ReceiptBeaconMismatch.selector, bound, RECEIPT_BEACON));
         check();
     }
 
@@ -131,7 +148,7 @@ contract DeployTokenBindingsTest is Test {
         );
         bindAddress(LibSaltConfig.RECEIPT_BEACON_NAME, RECEIPT_BEACON);
         bindRbac(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS);
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 LibConfigRegistry.ValueTypeMismatch.selector,
                 LibRegistryAuthority.ROOT_AUTHORITY,
@@ -154,7 +171,7 @@ contract DeployTokenBindingsTest is Test {
         LibTestDeploy.bind(
             vm, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME, "address", abi.encode(SAFE)
         );
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 LibConfigRegistry.ValueTypeMismatch.selector,
                 LibRegistryAuthority.ROOT_AUTHORITY,
@@ -170,7 +187,7 @@ contract DeployTokenBindingsTest is Test {
         vm.assume(extra.length > 0);
         bindBeacons();
         bindRbacValue(abi.encodePacked(abi.encode(SAFE, SALT_AUTHORIZER_CLONE_ADDRESS), extra));
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 NonCanonicalRbac.selector, LibRegistryAuthority.ROOT_AUTHORITY, LibSaltConfig.RBAC_NAME
             )
@@ -182,7 +199,7 @@ contract DeployTokenBindingsTest is Test {
         vm.assume(owner != SAFE);
         bindBeacons();
         bindRbac(owner, SALT_AUTHORIZER_CLONE_ADDRESS);
-        vm.expectRevert(abi.encodeWithSelector(RbacOwnerMismatch.selector, owner, SAFE));
+        expect(abi.encodeWithSelector(RbacOwnerMismatch.selector, owner, SAFE));
         check();
     }
 
@@ -190,9 +207,7 @@ contract DeployTokenBindingsTest is Test {
         vm.assume(authorizer != SALT_AUTHORIZER_CLONE_ADDRESS);
         bindBeacons();
         bindRbac(SAFE, authorizer);
-        vm.expectRevert(
-            abi.encodeWithSelector(RbacAuthorizerMismatch.selector, authorizer, SALT_AUTHORIZER_CLONE_ADDRESS)
-        );
+        expect(abi.encodeWithSelector(RbacAuthorizerMismatch.selector, authorizer, SALT_AUTHORIZER_CLONE_ADDRESS));
         check();
     }
 

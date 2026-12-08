@@ -22,11 +22,20 @@ contract DeployBeaconInitialOwnerTest is Test {
     function setUp() external {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
-        sBeaconSuites.push(abi.encode(harness.suite(harness.receiptVaultBeaconSuiteName())));
-        sBeaconSuites.push(abi.encode(harness.suite(harness.receiptBeaconSuiteName())));
+        load(harness.receiptVaultBeaconSuiteName());
+        load(harness.receiptBeaconSuiteName());
         SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
         assertEq(networks.length, 1, "networks");
         sNetwork = networks[0];
+    }
+
+    function load(string memory name) internal {
+        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        assertGt(tagged.length, 0, "tagged");
+        for (uint256 i = 0; i < tagged.length; i++) {
+            assertNotEq(tagged[i].suite, name, "untagged");
+            sBeaconSuites.push(abi.encode(tagged[i]));
+        }
     }
 
     function check(uint256 i) internal view {

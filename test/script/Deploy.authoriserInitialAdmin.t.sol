@@ -17,20 +17,37 @@ import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 contract DeployAuthoriserInitialAdminTest is Test {
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
-    bytes internal sSuite;
+    bytes[] internal sSuites;
+    bytes internal sRevertData;
     SupportedNetwork internal sNetwork;
 
     function setUp() external {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
-        sSuite = abi.encode(harness.suite(harness.authoriserCloneSuiteName()));
+        string memory name = harness.authoriserCloneSuiteName();
+        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        assertGt(tagged.length, 0, "tagged");
+        for (uint256 i = 0; i < tagged.length; i++) {
+            assertNotEq(tagged[i].suite, name, "untagged");
+            sSuites.push(abi.encode(tagged[i]));
+        }
         SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
         assertEq(networks.length, 1, "networks");
         sNetwork = networks[0];
     }
 
-    function check() internal view {
-        harness.exposedPreDeployCheck(abi.decode(sSuite, (DeploySuite)), sNetwork);
+    function expect(bytes memory revertData) internal {
+        sRevertData = revertData;
+    }
+
+    /// Checks every released key, expecting `sRevertData` from each when set.
+    function check() internal {
+        for (uint256 i = 0; i < sSuites.length; i++) {
+            if (sRevertData.length > 0) {
+                vm.expectRevert(sRevertData);
+            }
+            harness.exposedPreDeployCheck(abi.decode(sSuites[i], (DeploySuite)), sNetwork);
+        }
     }
 
     function bindAuthoriserInitialAdminValue(bytes memory value) internal {
@@ -45,7 +62,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
     }
 
     function testAuthoriserCloneRefusesUnboundInitialAdmin() external {
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 IConfigRegistryV5.NameNotRegistered.selector,
                 LibRegistryAuthority.ROOT_AUTHORITY,
@@ -58,7 +75,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
     function testFuzzAuthoriserCloneRefusesAnyOtherBoundAdmin(address bound) external {
         vm.assume(bound != LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM);
         bindAuthoriserInitialAdminValue(abi.encode(bound));
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 AuthoriserInitialAdminMismatch.selector, bound, LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM
             )
@@ -71,7 +88,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
         bindAuthoriserInitialAdminValue(
             abi.encode(uint256(uint160(LibSafeInvariants.GOVERNANCE_SAFE_ETHEREUM)) | (uint256(dirty) << 160))
         );
-        vm.expectRevert(
+        expect(
             abi.encodeWithSelector(
                 NonCanonicalInitialAdmin.selector,
                 LibRegistryAuthority.ROOT_AUTHORITY,
