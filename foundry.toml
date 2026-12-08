@@ -21,6 +21,8 @@ cbor_metadata = false
 fs_permissions = [
   { access = "read", path = "./foundry.toml" },
   { access = "read", path = "./.env.example" },
+  { access = "read", path = "./.github/workflows/manual-sol-artifacts.yaml" },
+  { access = "read", path = "./.github/workflows/run-script.yaml" },
   { access = "read-write", path = "./.staged-config" },
   { access = "read-write", path = "./src" },
   { access = "read-write", path = "./out" },
@@ -37,10 +39,10 @@ no_match_contract = "SaltDeploySnapshotTest"
 
 [dependencies]
 forge-std = "1.17.0"
-"rain-deploy" = "0.1.50"
-"rain-factory" = "0.2.28"
-"rain-factory-deploy" = "0.2.18"
-"rain-vats" = "0.2.31"
+"rain-deploy" = "0.1.53"
+"rain-factory" = "0.2.30"
+"rain-factory-deploy" = "0.2.19"
+"rain-vats" = "0.2.32"
 "rain-metadata" = "0.1.46"
 "rain-sol-codegen" = "0.1.39"
 "rain-string" = "0.3.11"

@@ -4,13 +4,13 @@ pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
-import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.50/src/interface/IMigrationRegistryV5.sol";
-import {LibConfigRegistryDeploy} from "rain-deploy-0.1.50/src/lib/LibConfigRegistryDeploy.sol";
-import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.50/src/lib/LibMigrationRegistryDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.50/src/lib/LibRegistryAuthority.sol";
-import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
-import {LibSafeFork} from "rain-deploy-0.1.50/src/lib/LibSafeFork.sol";
-import {LibSafeTxBuilderJson} from "rain-deploy-0.1.50/src/lib/LibSafeTxBuilderJson.sol";
+import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.53/src/interface/IMigrationRegistryV5.sol";
+import {LibConfigRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibConfigRegistryDeploy.sol";
+import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibMigrationRegistryDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
+import {LibSafeFork} from "rain-deploy-0.1.53/src/lib/LibSafeFork.sol";
+import {LibSafeTxBuilderJson} from "rain-deploy-0.1.53/src/lib/LibSafeTxBuilderJson.sol";
 
 import {SafeNotRootConfigDelegate} from "../../script/20261205-bind-salt-config.s.sol";
 import {RootNameBoundToOther} from "../../src/lib/LibRootConfigBinding.sol";

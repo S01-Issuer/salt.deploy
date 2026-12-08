@@ -5,24 +5,24 @@ pragma solidity =0.8.25;
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {Safe} from "safe-global-safe-smart-account-1.4.1-3/contracts/Safe.sol";
 import {IAccessControl} from "@openzeppelin-contracts-5.7.0/access/IAccessControl.sol";
-import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.50/src/interface/IMigrationRegistryV5.sol";
-import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.50/src/lib/LibMigrationRegistryDeploy.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.50/src/lib/LibRainDeploy.sol";
-import {SafeTx} from "rain-deploy-0.1.50/src/lib/LibSafeTx.sol";
-import {LibSafeFork} from "rain-deploy-0.1.50/src/lib/LibSafeFork.sol";
-import {LibSafeTxBuilderJson} from "rain-deploy-0.1.50/src/lib/LibSafeTxBuilderJson.sol";
-import {ICloneableFactoryV6} from "rain-factory-0.2.28/src/interface/deprecated/ICloneableFactoryV6.sol";
+import {MIGRATION_HEAD_GENESIS} from "rain-deploy-0.1.53/src/interface/IMigrationRegistryV5.sol";
+import {LibMigrationRegistryDeploy} from "rain-deploy-0.1.53/src/lib/LibMigrationRegistryDeploy.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
+import {SafeTx} from "rain-deploy-0.1.53/src/lib/LibSafeTx.sol";
+import {LibSafeFork} from "rain-deploy-0.1.53/src/lib/LibSafeFork.sol";
+import {LibSafeTxBuilderJson} from "rain-deploy-0.1.53/src/lib/LibSafeTxBuilderJson.sol";
+import {ICloneableFactoryV6} from "rain-factory-0.2.30/src/interface/deprecated/ICloneableFactoryV6.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.18/src/generated/candidate/CloneFactory.sol";
-import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.31/src/abstract/OffchainAssetReceiptVault.sol";
+} from "rain-factory-deploy-0.2.19/src/generated/candidate/CloneFactory.sol";
+import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.32/src/abstract/OffchainAssetReceiptVault.sol";
 import {
     CERTIFY_ADMIN,
     CONFISCATE_RECEIPT_ADMIN,
     CONFISCATE_SHARES_ADMIN,
     DEPOSIT_ADMIN,
     WITHDRAW_ADMIN
-} from "rain-vats-0.2.31/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 
 import {
     SaltSafeRoleMissing,
