@@ -8,7 +8,7 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthor
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
-} from "rain-vats-0.2.35/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.36/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltConfig} from "../../../src/lib/LibSaltConfig.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../../../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltTokenConfig, TokenConfig} from "../../../src/lib/LibSaltTokenConfig.sol";

@@ -7,11 +7,11 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthor
 import {
     RegistryBeaconOnNetwork,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.32/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.33/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
-} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
@@ -19,7 +19,7 @@ import {
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
-} from "rain-vats-0.2.35/src/interface/IOffchainAssetReceiptVaultV2.sol";
+} from "rain-vats-0.2.36/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../generated/candidate/SaltReceiptVault.sol";
 import {
     RUNTIME_CODE as SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE

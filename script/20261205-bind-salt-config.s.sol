@@ -19,8 +19,8 @@ import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.35/src/interface/IAuthorizeV1.sol";
+} from "rain-vats-0.2.36/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.36/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../src/generated/0_1_4/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";

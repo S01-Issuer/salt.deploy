@@ -11,18 +11,18 @@ import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
 import {SafeTx} from "rain-deploy-0.1.56/src/lib/LibSafeTx.sol";
 import {LibSafeFork} from "rain-deploy-0.1.56/src/lib/LibSafeFork.sol";
 import {LibSafeTxBuilderJson} from "rain-deploy-0.1.56/src/lib/LibSafeTxBuilderJson.sol";
-import {ICloneableFactoryV6} from "rain-factory-0.2.32/src/interface/deprecated/ICloneableFactoryV6.sol";
+import {ICloneableFactoryV6} from "rain-factory-0.2.33/src/interface/deprecated/ICloneableFactoryV6.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
-import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.35/src/abstract/OffchainAssetReceiptVault.sol";
+} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
+import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.36/src/abstract/OffchainAssetReceiptVault.sol";
 import {
     CERTIFY_ADMIN,
     CONFISCATE_RECEIPT_ADMIN,
     CONFISCATE_SHARES_ADMIN,
     DEPOSIT_ADMIN,
     WITHDRAW_ADMIN
-} from "rain-vats-0.2.35/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.36/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 
 import {
     SaltSafeRoleMissing,

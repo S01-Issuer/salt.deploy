@@ -7,7 +7,7 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthor
 import {
     INITIAL_ADMIN_VALUE_TYPE_HASH,
     LibOffchainAssetReceiptVaultInitialAdmin
-} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
+} from "rain-vats-0.2.36/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 
 library LibSaltConfig {
     bytes32 internal constant VAULT_BEACON_NAME = keccak256("s01.salt.vault-beacon.v1");
