@@ -3,18 +3,18 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.54/src/abstract/RainDeploySuitesBase.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.54/src/interface/IConfigRegistryV5.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.54/src/lib/LibConfigRegistry.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.54/src/lib/LibRainDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.34/src/interface/IAuthorizeV1.sol";
+import {DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.56/src/lib/LibConfigRegistry.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.35/src/interface/IAuthorizeV1.sol";
 import {
     NonCanonicalRbac,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.34/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+} from "rain-vats-0.2.35/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
 import {
     RbacAuthorizerMismatch,
     RbacOwnerMismatch,
@@ -23,7 +23,7 @@ import {
 } from "../../script/Deploy.sol";
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.2/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
 import {LibSaltReceiptBeaconDeploy} from "../../src/lib/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";

@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {RainDeployVerifySnapshot} from "rain-deploy-0.1.54/src/abstract/RainDeployVerifySnapshot.sol";
-import {DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS} from "rain-deploy-0.1.54/src/generated/0_1_29/ConfigRegistry.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
+import {RainDeployVerifySnapshot} from "rain-deploy-0.1.56/src/abstract/RainDeployVerifySnapshot.sol";
+import {DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS} from "rain-deploy-0.1.56/src/generated/0_1_29/ConfigRegistry.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
 import {SaltDeploySuites} from "src/abstract/SaltDeploySuites.sol";
 import {LibSaltConfig} from "src/lib/LibSaltConfig.sol";
 import {LibSaltReceiptBeaconDeploy} from "src/lib/LibSaltReceiptBeaconDeploy.sol";

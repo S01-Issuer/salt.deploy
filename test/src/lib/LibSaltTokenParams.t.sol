@@ -3,19 +3,19 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
 import {
     RegistryBeaconOnNetwork,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.31/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.32/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.20/src/generated/0_2_5/CloneFactory.sol";
-import {DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS} from "rain-deploy-0.1.54/src/generated/0_1_29/ConfigRegistry.sol";
+} from "rain-factory-deploy-0.2.21/src/generated/0_2_5/CloneFactory.sol";
+import {DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS} from "rain-deploy-0.1.56/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
-} from "rain-vats-0.2.34/src/interface/IOffchainAssetReceiptVaultV2.sol";
+} from "rain-vats-0.2.35/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {LibSaltTokenParams} from "../../../src/lib/LibSaltTokenParams.sol";
 import {TokenConfig} from "../../../src/lib/LibSaltTokenConfig.sol";
 import {LibSaltReceiptVaultDeploy} from "../../../src/lib/LibSaltReceiptVaultDeploy.sol";

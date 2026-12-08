@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {OffchainAssetReceiptVault} from "rain-vats-0.2.34/src/abstract/OffchainAssetReceiptVault.sol";
+import {OffchainAssetReceiptVault} from "rain-vats-0.2.35/src/abstract/OffchainAssetReceiptVault.sol";
 
 contract SaltReceiptVault is OffchainAssetReceiptVault {
     function initializeDomain(bytes memory) internal override {}

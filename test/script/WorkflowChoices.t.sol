@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {WorkflowChoicesTest} from "rain-deploy-0.1.54/src/abstract/WorkflowChoicesTest.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.54/src/lib/LibRainDeploy.sol";
+import {WorkflowChoicesTest} from "rain-deploy-0.1.56/src/abstract/WorkflowChoicesTest.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
 
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
 
