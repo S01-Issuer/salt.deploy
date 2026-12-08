@@ -12,7 +12,8 @@ import {
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
 } from "rain-vats-0.2.33/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {
-    DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS
+    DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS,
+    RUNTIME_CODE as SALT_AUTHORIZER_0_1_4_RUNTIME_CODE
 } from "../generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 
@@ -23,6 +24,10 @@ bytes32 constant SALT_AUTHORISER_CLONE_SALT = keccak256("s01.salt.authoriser.v1"
 library LibSaltAuthoriserClone {
     function implementation() internal pure returns (address) {
         return SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS;
+    }
+
+    function implementationRuntimeCode() internal pure returns (bytes memory) {
+        return SALT_AUTHORIZER_0_1_4_RUNTIME_CODE;
     }
 
     function cloneData() internal pure returns (bytes memory) {

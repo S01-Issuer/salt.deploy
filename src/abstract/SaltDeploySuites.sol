@@ -218,7 +218,7 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
                 CLONE_FACTORY_ADDRESS,
                 CLONE_FACTORY_RUNTIME_CODE,
                 LibSaltAuthoriserClone.implementation(),
-                SALT_AUTHORIZER_RUNTIME_CODE
+                LibSaltAuthoriserClone.implementationRuntimeCode()
             )
         });
         return clones;
