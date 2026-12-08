@@ -15,14 +15,14 @@ import {ICloneableFactoryV6} from "rain-factory-0.2.30/src/interface/deprecated/
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
 } from "rain-factory-deploy-0.2.19/src/generated/candidate/CloneFactory.sol";
-import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.32/src/abstract/OffchainAssetReceiptVault.sol";
+import {CERTIFY, DEPOSIT, WITHDRAW} from "rain-vats-0.2.33/src/abstract/OffchainAssetReceiptVault.sol";
 import {
     CERTIFY_ADMIN,
     CONFISCATE_RECEIPT_ADMIN,
     CONFISCATE_SHARES_ADMIN,
     DEPOSIT_ADMIN,
     WITHDRAW_ADMIN
-} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.33/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 
 import {
     SaltSafeRoleMissing,

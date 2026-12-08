@@ -9,7 +9,7 @@ import {SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
 import {
     NonCanonicalInitialAdmin
-} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 import {AuthoriserInitialAdminMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";

@@ -10,7 +10,7 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthor
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
-} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.33/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS
 } from "../generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";

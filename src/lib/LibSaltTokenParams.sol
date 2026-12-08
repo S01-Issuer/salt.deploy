@@ -19,7 +19,7 @@ import {
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
-} from "rain-vats-0.2.32/src/interface/IOffchainAssetReceiptVaultV2.sol";
+} from "rain-vats-0.2.33/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../generated/candidate/SaltReceiptVault.sol";
 import {
     RUNTIME_CODE as SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE

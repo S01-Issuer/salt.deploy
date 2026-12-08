@@ -6,8 +6,8 @@ import {LibConfigRegistry} from "rain-deploy-0.1.53/src/lib/LibConfigRegistry.so
 import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
 import {
     INITIAL_ADMIN_VALUE_TYPE_HASH,
-    NonCanonicalInitialAdmin
-} from "rain-vats-0.2.32/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+    LibOffchainAssetReceiptVaultInitialAdmin
+} from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 
 library LibSaltConfig {
     bytes32 internal constant VAULT_BEACON_NAME = keccak256("s01.salt.vault-beacon.v1");
@@ -31,15 +31,13 @@ library LibSaltConfig {
         return abi.decode(value, (address));
     }
 
-    /// Decoded as the clone's `initialize` decodes it.
     function authoriserInitialAdmin() internal view returns (address) {
         // slither-disable-next-line unused-return
         (bytes memory value,) = LibConfigRegistry.resolve(
             LibRegistryAuthority.ROOT_AUTHORITY, AUTHORISER_INITIAL_ADMIN_NAME, INITIAL_ADMIN_VALUE_TYPE_HASH
         );
-        if (value.length != 0x20 || abi.decode(value, (uint256)) >> 160 != 0) {
-            revert NonCanonicalInitialAdmin(LibRegistryAuthority.ROOT_AUTHORITY, AUTHORISER_INITIAL_ADMIN_NAME);
-        }
-        return abi.decode(value, (address));
+        return LibOffchainAssetReceiptVaultInitialAdmin.decodeCanonical(
+            LibRegistryAuthority.ROOT_AUTHORITY, AUTHORISER_INITIAL_ADMIN_NAME, value
+        );
     }
 }
