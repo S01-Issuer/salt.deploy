@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {BuildMigrationsScript} from "rain-deploy-0.1.53/src/abstract/BuildMigrationsScript.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {BuildMigrationsScript} from "rain-deploy-0.1.54/src/abstract/BuildMigrationsScript.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.54/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
 import {LibSaltMigrations} from "../src/lib/LibSaltMigrations.sol";
 
 /// @title BuildMigrations

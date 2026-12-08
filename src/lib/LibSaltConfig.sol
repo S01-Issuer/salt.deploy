@@ -2,12 +2,12 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {LibConfigRegistry} from "rain-deploy-0.1.53/src/lib/LibConfigRegistry.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.53/src/lib/LibRegistryAuthority.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.54/src/lib/LibConfigRegistry.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.54/src/lib/LibRegistryAuthority.sol";
 import {
     INITIAL_ADMIN_VALUE_TYPE_HASH,
     LibOffchainAssetReceiptVaultInitialAdmin
-} from "rain-vats-0.2.33/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
+} from "rain-vats-0.2.34/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 
 library LibSaltConfig {
     bytes32 internal constant VAULT_BEACON_NAME = keccak256("s01.salt.vault-beacon.v1");
