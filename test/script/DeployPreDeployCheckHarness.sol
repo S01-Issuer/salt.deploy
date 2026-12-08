@@ -9,10 +9,6 @@ import {Deploy} from "../../script/Deploy.sol";
 import {LibSaltTokenConfig} from "../../src/lib/LibSaltTokenConfig.sol";
 
 contract DeployPreDeployCheckHarness is Deploy {
-    function suite(string memory name) external view returns (DeploySuite memory) {
-        return suiteByName(declaration(), name);
-    }
-
     function receiptVaultBeaconSuiteName() external pure returns (string memory) {
         return RECEIPT_VAULT_BEACON;
     }

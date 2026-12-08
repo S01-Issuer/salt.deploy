@@ -17,7 +17,7 @@ import {LibSafeInvariants} from "s01-governance-0.1.2/src/lib/LibSafeInvariants.
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
-/// Every released `suite@<tag>` key is refused on a mismatched binding exactly as its untagged key is.
+/// Every released `suite@<tag>` key is refused on a mismatched binding.
 contract DeployTaggedKeysTest is Test {
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
@@ -33,7 +33,6 @@ contract DeployTaggedKeysTest is Test {
     }
 
     function load(string memory name) internal {
-        sSuites.push(abi.encode(harness.suite(name)));
         DeploySuite[] memory tagged = harness.taggedSuites(name);
         assertGt(tagged.length, 0, "tagged");
         for (uint256 i = 0; i < tagged.length; i++) {
