@@ -5,7 +5,7 @@ pragma solidity ^0.8.25;
 import {RootLineRecordScriptTest} from "rain-deploy-0.1.54/src/abstract/RootLineRecordScriptTest.sol";
 import {ScriptDeclaration} from "rain-deploy-0.1.54/src/interface/IMigrationScript.sol";
 import {SafeTx} from "rain-deploy-0.1.54/src/lib/LibSafeTx.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.2/src/lib/LibSafeInvariants.sol";
 
 import {
     LibSaltMigrations,

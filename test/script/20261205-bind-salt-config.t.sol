@@ -14,7 +14,7 @@ import {LibSafeTxBuilderJson} from "rain-deploy-0.1.54/src/lib/LibSafeTxBuilderJ
 
 import {SafeNotRootConfigDelegate} from "../../script/20261205-bind-salt-config.s.sol";
 import {RootNameBoundToOther} from "rain-deploy-0.1.54/src/lib/LibRootConfigBinding.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.1/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.2/src/lib/LibSafeInvariants.sol";
 import {
     LibSaltMigrations,
     SaltLineWriterNotApproved,
