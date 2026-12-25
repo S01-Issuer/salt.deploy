@@ -7,11 +7,11 @@ import {RAIN_COPYRIGHT_TEXT, RAIN_SPDX_LICENSE_IDENTIFIER} from "rain-sol-codege
 import {BuildScript, GeneratedContract} from "rain-deploy-0.1.62/src/abstract/BuildScript.sol";
 import {
     DeployDeclaration,
-    DeployDependency,
     DeploySuite,
     SnapshotFile
 } from "rain-deploy-0.1.62/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {DeployDependency, LibRainDeploy} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {LibLazyBytes} from "rain-deploy-0.1.62/src/lib/LibLazyBytes.sol";
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.62/src/lib/LibRainDeployDeclaration.sol";
 import {LibRainDeploySnapshot} from "rain-deploy-0.1.62/src/lib/LibRainDeploySnapshot.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.62/src/lib/LibRainDeployZoltuMechanism.sol";
@@ -19,11 +19,12 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthor
 import {IConfigRegistryV5} from "rain-deploy-0.1.62/src/interface/IConfigRegistryV5.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
+    BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
 } from "rain-deploy-0.1.62/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
-    RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
+    BYTECODE_HASH as CLONE_FACTORY_CODEHASH
 } from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
 import {
     CLONE_UNANCHORABLE_REASON,
@@ -38,8 +39,11 @@ import {
     RegistryBeaconProxyDeploy,
     RegistryBeaconProxyParams
 } from "rain-factory-0.2.40/src/lib/LibRainDeployRegistryBeaconProxy.sol";
-import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceiptVault.sol";
-import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceipt.sol";
+import {
+    BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH,
+    RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE
+} from "../src/generated/candidate/SaltReceiptVault.sol";
+import {BYTECODE_HASH as SALT_RECEIPT_CODEHASH} from "../src/generated/candidate/SaltReceipt.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
@@ -70,11 +74,11 @@ contract Build is BuildScript, SaltDeploySuites {
             "SALT_RECEIPT_VAULT",
             RECEIPT_VAULT,
             RECEIPT_VAULT_PATH,
-            two(
-                CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_RUNTIME_CODE
-            )
+            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_CODEHASH, CLONE_FACTORY_ADDRESS, CLONE_FACTORY_CODEHASH),
+            d.networks
         );
-        contracts[1] = zoltuContract("SaltReceipt", "SALT_RECEIPT", RECEIPT, RECEIPT_PATH, new DeployDependency[](0));
+        contracts[1] =
+            zoltuContract("SaltReceipt", "SALT_RECEIPT", RECEIPT, RECEIPT_PATH, new DeployDependency[](0), d.networks);
         contracts[2] = zoltuContract(
             "SaltReceiptVaultBeacon",
             "SALT_RECEIPT_VAULT_BEACON",
@@ -82,10 +86,11 @@ contract Build is BuildScript, SaltDeploySuites {
             RECEIPT_VAULT_BEACON_PATH,
             two(
                 CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_RUNTIME_CODE,
+                CONFIG_REGISTRY_CODEHASH,
                 LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-                SALT_RECEIPT_VAULT_RUNTIME_CODE
-            )
+                SALT_RECEIPT_VAULT_CODEHASH
+            ),
+            d.networks
         );
         contracts[3] = zoltuContract(
             "SaltReceiptBeacon",
@@ -94,17 +99,19 @@ contract Build is BuildScript, SaltDeploySuites {
             RECEIPT_BEACON_PATH,
             two(
                 CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_RUNTIME_CODE,
+                CONFIG_REGISTRY_CODEHASH,
                 LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
-                SALT_RECEIPT_RUNTIME_CODE
-            )
+                SALT_RECEIPT_CODEHASH
+            ),
+            d.networks
         );
         contracts[4] = zoltuContract(
             "SaltOffchainAssetReceiptVaultAuthorizerV1",
             "SALT_AUTHORIZER",
             AUTHORIZER,
             AUTHORIZER_PATH,
-            one(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_RUNTIME_CODE)
+            one(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_CODEHASH),
+            d.networks
         );
         contracts[5] = factoryContract("SaltAuthorizerClone", factory[0], CLONE_UNANCHORABLE_REASON);
         contracts[6] = factoryContract("SaltToken", factory[1], REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON);
@@ -115,7 +122,7 @@ contract Build is BuildScript, SaltDeploySuites {
     function factorySuites(DeployDeclaration memory d) internal view returns (DeploySuite[] memory) {
         uint256[] memory chainIds = LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks));
         DeploySuite[] memory suites = new DeploySuite[](2);
-        suites[0] = LibRainDeployCloneMechanism.cloneSuite(authoriserClone(), chainIds);
+        suites[0] = LibRainDeployCloneMechanism.cloneSuite(authoriserClone(d.networks), chainIds);
         suites[1] = LibRainDeployCloneMechanism.registryBeaconProxySuite(
             tokenProxy(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds)
         );
@@ -139,14 +146,15 @@ contract Build is BuildScript, SaltDeploySuites {
         string memory constantPrefix,
         string memory suite,
         string memory artifactPath,
-        DeployDependency[] memory dependencies
+        DeployDependency[] memory dependencies,
+        string[] memory networks
     ) internal pure returns (GeneratedContract memory) {
         return GeneratedContract({
             contractName: contractName,
             constantPrefix: constantPrefix,
             suite: suite,
             artifactPath: artifactPath,
-            dependencies: dependencies,
+            dependencies: LibRainDeploy.onNetworks(dependencies, networks),
             mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
             unanchorableReason: ""
         });
@@ -154,7 +162,7 @@ contract Build is BuildScript, SaltDeploySuites {
 
     function factoryContract(string memory contractName, DeploySuite memory suite, string memory unanchorableReason)
         internal
-        pure
+        view
         returns (GeneratedContract memory)
     {
         return GeneratedContract({
@@ -162,13 +170,13 @@ contract Build is BuildScript, SaltDeploySuites {
             constantPrefix: "",
             suite: suite.suite,
             artifactPath: suite.artifactPath,
-            dependencies: suite.dependencies,
-            mechanismData: suite.mechanismData,
+            dependencies: LibLazyBytes.get(suite.dependencies),
+            mechanismData: LibLazyBytes.get(suite.mechanismData),
             unanchorableReason: unanchorableReason
         });
     }
 
-    function authoriserClone() internal pure returns (CloneDeploy memory) {
+    function authoriserClone(string[] memory networks) internal pure returns (CloneDeploy memory) {
         return CloneDeploy({
             suite: AUTHORIZER_CLONE,
             factory: CLONE_FACTORY_ADDRESS,
@@ -177,11 +185,14 @@ contract Build is BuildScript, SaltDeploySuites {
             initDataPerNetwork: false,
             initData: LibRainDeployClone.noInitDataPerNetwork,
             salt: SALT_AUTHORISER_CLONE_SALT,
-            dependencies: two(
-                CLONE_FACTORY_ADDRESS,
-                CLONE_FACTORY_RUNTIME_CODE,
-                LibSaltAuthoriserClone.implementation(),
-                LibSaltAuthoriserClone.implementationRuntimeCode()
+            dependencies: LibRainDeploy.onNetworks(
+                two(
+                    CLONE_FACTORY_ADDRESS,
+                    CLONE_FACTORY_CODEHASH,
+                    LibSaltAuthoriserClone.implementation(),
+                    LibSaltAuthoriserClone.implementationCodeHash()
+                ),
+                networks
             )
         });
     }
@@ -207,20 +218,20 @@ contract Build is BuildScript, SaltDeploySuites {
         });
     }
 
-    function one(address a, bytes memory aCode) internal pure returns (DeployDependency[] memory) {
+    function one(address a, bytes32 aHash) internal pure returns (DeployDependency[] memory) {
         DeployDependency[] memory dependencies = new DeployDependency[](1);
-        dependencies[0] = DeployDependency({deployedAddress: a, runtimeCode: aCode});
+        dependencies[0] = DeployDependency({deployedAddress: a, codeHash: aHash});
         return dependencies;
     }
 
-    function two(address a, bytes memory aCode, address b, bytes memory bCode)
+    function two(address a, bytes32 aHash, address b, bytes32 bHash)
         internal
         pure
         returns (DeployDependency[] memory)
     {
         DeployDependency[] memory dependencies = new DeployDependency[](2);
-        dependencies[0] = DeployDependency({deployedAddress: a, runtimeCode: aCode});
-        dependencies[1] = DeployDependency({deployedAddress: b, runtimeCode: bCode});
+        dependencies[0] = DeployDependency({deployedAddress: a, codeHash: aHash});
+        dependencies[1] = DeployDependency({deployedAddress: b, codeHash: bHash});
         return dependencies;
     }
 
@@ -275,7 +286,7 @@ contract Build is BuildScript, SaltDeploySuites {
             }
         }
 
-        writeTokenProxy(LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
+        writeTokenProxy(d.networks[0], LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
 
         for (uint256 i = 0; i < contracts.length; i++) {
             if (bytes(contracts[i].unanchorableReason).length > 0) {
@@ -301,12 +312,14 @@ contract Build is BuildScript, SaltDeploySuites {
     }
 
     /// The vault beacon is at one address on every network, so the token proxy has one runtime code.
-    function writeTokenProxy(uint256[] memory chainIds) internal {
+    function writeTokenProxy(string memory network, uint256[] memory chainIds) internal {
         bytes memory code = LibRainDeployRegistryBeaconProxy.registryBeaconProxyRuntimeCodeOnNetwork(
             Vm(address(vm)),
             LibSaltTokenParams.tokenParam(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds, hex"00"),
+            network,
+            chainIds[0],
             LibSaltTokenParams.tokenDependencies(),
-            chainIds[0]
+            SALT_RECEIPT_VAULT_RUNTIME_CODE
         );
         vm.writeFile(
             SALT_TOKEN_PROXY_PATH,

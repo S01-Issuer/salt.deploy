@@ -3,7 +3,6 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.62/src/abstract/RainDeploySuitesBase.sol";
 import {IConfigRegistryV5} from "rain-deploy-0.1.62/src/interface/IConfigRegistryV5.sol";
 import {SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
@@ -16,7 +15,7 @@ import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 contract DeployBeaconInitialOwnerTest is Test {
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
-    bytes[] internal sBeaconSuites;
+    string[] internal sBeaconSuites;
     SupportedNetwork internal sNetwork;
 
     function setUp() external {
@@ -30,16 +29,16 @@ contract DeployBeaconInitialOwnerTest is Test {
     }
 
     function load(string memory name) internal {
-        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        string[] memory tagged = harness.taggedSuiteKeys(name);
         assertGt(tagged.length, 0, "tagged");
         for (uint256 i = 0; i < tagged.length; i++) {
-            assertNotEq(tagged[i].suite, name, "untagged");
-            sBeaconSuites.push(abi.encode(tagged[i]));
+            assertNotEq(tagged[i], name, "untagged");
+            sBeaconSuites.push(tagged[i]);
         }
     }
 
     function check(uint256 i) internal view {
-        harness.exposedPreDeployCheck(abi.decode(sBeaconSuites[i], (DeploySuite)), sNetwork);
+        harness.exposedPreDeployCheck(sBeaconSuites[i], sNetwork);
     }
 
     function bindBeaconInitialOwner(address owner) internal {

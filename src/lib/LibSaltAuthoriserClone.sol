@@ -13,7 +13,7 @@ import {
 } from "rain-vats-0.2.44/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS,
-    RUNTIME_CODE as SALT_AUTHORIZER_0_1_4_RUNTIME_CODE
+    BYTECODE_HASH as SALT_AUTHORIZER_0_1_4_BYTECODE_HASH
 } from "../generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 
@@ -26,8 +26,8 @@ library LibSaltAuthoriserClone {
         return SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS;
     }
 
-    function implementationRuntimeCode() internal pure returns (bytes memory) {
-        return SALT_AUTHORIZER_0_1_4_RUNTIME_CODE;
+    function implementationCodeHash() internal pure returns (bytes32) {
+        return SALT_AUTHORIZER_0_1_4_BYTECODE_HASH;
     }
 
     function cloneData() internal pure returns (bytes memory) {

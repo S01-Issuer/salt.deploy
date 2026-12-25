@@ -3,7 +3,6 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.62/src/abstract/RainDeploySuitesBase.sol";
 import {SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
 import {AuthoriserInitialAdminMismatch, BeaconInitialOwnerMismatch, VaultBeaconMismatch} from "../../script/Deploy.sol";
@@ -17,7 +16,7 @@ import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 contract DeployTaggedKeysTest is Test {
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
-    bytes[] internal sSuites;
+    string[] internal sSuites;
     SupportedNetwork internal sNetwork;
 
     function setUp() external {
@@ -29,16 +28,16 @@ contract DeployTaggedKeysTest is Test {
     }
 
     function load(string memory name) internal {
-        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        string[] memory tagged = harness.taggedSuiteKeys(name);
         assertGt(tagged.length, 0, "tagged");
         for (uint256 i = 0; i < tagged.length; i++) {
-            assertNotEq(keccak256(bytes(tagged[i].suite)), keccak256(bytes(name)), "untagged");
-            sSuites.push(abi.encode(tagged[i]));
+            assertNotEq(keccak256(bytes(tagged[i])), keccak256(bytes(name)), "untagged");
+            sSuites.push(tagged[i]);
         }
     }
 
     function check(uint256 i) internal view {
-        harness.exposedPreDeployCheck(abi.decode(sSuites[i], (DeploySuite)), sNetwork);
+        harness.exposedPreDeployCheck(sSuites[i], sNetwork);
     }
 
     function bindAddress(bytes32 name, address value) internal {
