@@ -23,8 +23,8 @@ import {
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
-import {LibSaltReceiptBeaconDeploy} from "../../src/lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptBeaconDeploy} from "../../src/generated/LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 

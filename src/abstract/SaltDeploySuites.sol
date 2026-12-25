@@ -20,7 +20,7 @@ import {
 } from "rain-deploy-0.1.62/src/generated/0_1_29/ConfigRegistry.sol";
 import {LibSaltDeployNetworks} from "../lib/LibSaltDeployNetworks.sol";
 import {TokenConfig} from "../lib/LibSaltTokenConfig.sol";
-import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
+import {LibReleasedSuites} from "../generated/LibReleasedSuites.sol";
 
 /// @title SaltDeploySuites
 /// @notice Every deterministic deployment this repo makes, declared once for

@@ -20,18 +20,13 @@ import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
 } from "rain-vats-0.2.44/src/interface/IOffchainAssetReceiptVaultV2.sol";
-import {BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH} from "../generated/candidate/SaltReceiptVault.sol";
-import {
-    BYTECODE_HASH as SALT_RECEIPT_VAULT_BEACON_CODEHASH
-} from "../generated/candidate/SaltReceiptVaultBeacon.sol";
-import {BYTECODE_HASH as SALT_RECEIPT_BEACON_CODEHASH} from "../generated/candidate/SaltReceiptBeacon.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS,
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH
 } from "../generated/candidate/SaltAuthorizerClone.sol";
-import {LibSaltReceiptVaultDeploy} from "./LibSaltReceiptVaultDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "./LibSaltReceiptVaultBeaconDeploy.sol";
-import {LibSaltReceiptBeaconDeploy} from "./LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptVaultDeploy} from "../generated/LibSaltReceiptVaultDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../generated/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptBeaconDeploy} from "../generated/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltBeaconPerNetwork} from "./LibSaltBeaconPerNetwork.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 import {LibSaltDeployNetworks} from "./LibSaltDeployNetworks.sol";
@@ -99,24 +94,23 @@ library LibSaltTokenParams {
     /// beacon points at.
     function tokenDependencies() internal pure returns (NetworkDependency[] memory) {
         DeployDependency[] memory dependencies = new DeployDependency[](6);
-        dependencies[0] =
-            DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, codeHash: CLONE_FACTORY_CODEHASH});
+        dependencies[0] = DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, codeHash: CLONE_FACTORY_CODEHASH});
         dependencies[1] =
             DeployDependency({deployedAddress: CONFIG_REGISTRY_ADDRESS, codeHash: CONFIG_REGISTRY_CODEHASH});
         dependencies[2] = DeployDependency({
             deployedAddress: LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS,
-            codeHash: SALT_RECEIPT_BEACON_CODEHASH
+            codeHash: LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_CODEHASH
         });
         dependencies[3] = DeployDependency({
             deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, codeHash: SALT_AUTHORIZER_CLONE_CODEHASH
         });
         dependencies[4] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            codeHash: SALT_RECEIPT_VAULT_CODEHASH
+            codeHash: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH
         });
         dependencies[5] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
-            codeHash: SALT_RECEIPT_VAULT_BEACON_CODEHASH
+            codeHash: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH
         });
         return LibRainDeploy.onNetworks(dependencies, LibSaltDeployNetworks.deploymentNetworks());
     }

@@ -7,7 +7,7 @@ import {DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS} from "rain-deploy-0.1.62/sr
 import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
 import {SaltDeploySuites} from "src/abstract/SaltDeploySuites.sol";
 import {LibSaltConfig} from "src/lib/LibSaltConfig.sol";
-import {LibSaltReceiptBeaconDeploy} from "src/lib/LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptBeaconDeploy} from "src/generated/LibSaltReceiptBeaconDeploy.sol";
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibTestDeploy} from "test/lib/LibTestDeploy.sol";
 

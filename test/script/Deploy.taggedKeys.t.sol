@@ -7,7 +7,7 @@ import {SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
 import {AuthoriserInitialAdminMismatch, BeaconInitialOwnerMismatch, VaultBeaconMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";

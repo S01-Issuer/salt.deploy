@@ -20,8 +20,8 @@ import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/gener
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
-import {LibSaltReceiptBeaconDeploy} from "../../src/lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptBeaconDeploy} from "../../src/generated/LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 
 /// @title LibTestSaltBind
 /// @notice Ethereum at a block where the salt line is at genesis, no salt name is bound under the root, and the root

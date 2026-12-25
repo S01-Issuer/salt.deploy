@@ -39,16 +39,17 @@ import {LibSaltTokenReleased} from "./LibSaltTokenReleased.sol";
 /// every check quietly stops asking about.
 library LibReleasedSuites {
     /// Every released suite, in the order the build script lists them.
+    /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
-    function releasedSuites() internal pure returns (DeploySuite[] memory) {
+    function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
         DeploySuite[][] memory released = new DeploySuite[][](7);
-        released[0] = LibSaltReceiptVaultReleased.releasedSuites();
-        released[1] = LibSaltReceiptReleased.releasedSuites();
-        released[2] = LibSaltReceiptVaultBeaconReleased.releasedSuites();
-        released[3] = LibSaltReceiptBeaconReleased.releasedSuites();
-        released[4] = LibSaltOffchainAssetReceiptVaultAuthorizerV1Released.releasedSuites();
-        released[5] = LibSaltAuthorizerCloneReleased.releasedSuites();
-        released[6] = LibSaltTokenReleased.releasedSuites();
+        released[0] = LibSaltReceiptVaultReleased.releasedSuites(networks);
+        released[1] = LibSaltReceiptReleased.releasedSuites(networks);
+        released[2] = LibSaltReceiptVaultBeaconReleased.releasedSuites(networks);
+        released[3] = LibSaltReceiptBeaconReleased.releasedSuites(networks);
+        released[4] = LibSaltOffchainAssetReceiptVaultAuthorizerV1Released.releasedSuites(networks);
+        released[5] = LibSaltAuthorizerCloneReleased.releasedSuites(networks);
+        released[6] = LibSaltTokenReleased.releasedSuites(networks);
         return LibDeploySuiteConcat.concat(released);
     }
 }

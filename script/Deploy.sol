@@ -17,8 +17,8 @@ import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
-import {LibSaltReceiptBeaconDeploy} from "../src/lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptBeaconDeploy} from "../src/generated/LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltTokenConfig, TokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
 
 error BeaconInitialOwnerMismatch(address bound, address expected);

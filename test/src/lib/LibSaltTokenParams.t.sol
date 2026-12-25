@@ -18,8 +18,8 @@ import {
 } from "rain-vats-0.2.44/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {LibSaltTokenParams} from "../../../src/lib/LibSaltTokenParams.sol";
 import {TokenConfig} from "../../../src/lib/LibSaltTokenConfig.sol";
-import {LibSaltReceiptVaultDeploy} from "../../../src/lib/LibSaltReceiptVaultDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptVaultDeploy} from "../../../src/generated/LibSaltReceiptVaultDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 
 contract LibSaltTokenParamsTest is Test {
     function config() internal pure returns (TokenConfig memory) {
