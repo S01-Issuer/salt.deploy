@@ -4,40 +4,40 @@ pragma solidity =0.8.25;
 
 import {Vm} from "forge-std-1.17.0/src/Vm.sol";
 import {RAIN_COPYRIGHT_TEXT, RAIN_SPDX_LICENSE_IDENTIFIER} from "rain-sol-codegen-0.1.39/src/lib/LibCodeGen.sol";
-import {BuildScript, GeneratedContract} from "rain-deploy-0.1.56/src/abstract/BuildScript.sol";
+import {BuildScript, GeneratedContract} from "rain-deploy-0.1.62/src/abstract/BuildScript.sol";
 import {
     DeployDeclaration,
     DeployDependency,
     DeploySuite,
     SnapshotFile
-} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.56/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeploySnapshot} from "rain-deploy-0.1.56/src/lib/LibRainDeploySnapshot.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.56/src/lib/LibRainDeployZoltuMechanism.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
+} from "rain-deploy-0.1.62/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.62/src/lib/LibRainDeployDeclaration.sol";
+import {LibRainDeploySnapshot} from "rain-deploy-0.1.62/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.62/src/lib/LibRainDeployZoltuMechanism.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.62/src/interface/IConfigRegistryV5.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
-} from "rain-deploy-0.1.56/src/generated/0_1_29/ConfigRegistry.sol";
+} from "rain-deploy-0.1.62/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
-} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
 import {
     CLONE_UNANCHORABLE_REASON,
     CloneDeploy,
     LibRainDeployClone
-} from "rain-factory-0.2.33/src/lib/LibRainDeployClone.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.33/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.33/src/lib/LibRainDeployCloneMechanism.sol";
+} from "rain-factory-0.2.40/src/lib/LibRainDeployClone.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     LibRainDeployRegistryBeaconProxy,
     REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON,
     RegistryBeaconProxyDeploy,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.33/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.40/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceiptVault.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../src/generated/candidate/SaltReceipt.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
