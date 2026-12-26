@@ -3,21 +3,20 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
-import {NonCanonicalInitialAdmin} from "rain-vats-0.2.36/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.62/src/interface/IConfigRegistryV5.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
+import {NonCanonicalInitialAdmin} from "rain-vats-0.2.44/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 import {AuthoriserInitialAdminMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.4/src/lib/LibSafeInvariants.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
 contract DeployAuthoriserInitialAdminTest is Test {
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
-    bytes[] internal sSuites;
+    string[] internal sSuites;
     bytes internal sRevertData;
     SupportedNetwork internal sNetwork;
 
@@ -25,11 +24,11 @@ contract DeployAuthoriserInitialAdminTest is Test {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
         string memory name = harness.authoriserCloneSuiteName();
-        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        string[] memory tagged = harness.taggedSuiteKeys(name);
         assertGt(tagged.length, 0, "tagged");
         for (uint256 i = 0; i < tagged.length; i++) {
-            assertNotEq(tagged[i].suite, name, "untagged");
-            sSuites.push(abi.encode(tagged[i]));
+            assertNotEq(tagged[i], name, "untagged");
+            sSuites.push(tagged[i]);
         }
         SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
         assertEq(networks.length, 1, "networks");
@@ -46,7 +45,7 @@ contract DeployAuthoriserInitialAdminTest is Test {
             if (sRevertData.length > 0) {
                 vm.expectRevert(sRevertData);
             }
-            harness.exposedPreDeployCheck(abi.decode(sSuites[i], (DeploySuite)), sNetwork);
+            harness.exposedPreDeployCheck(sSuites[i], sNetwork);
         }
     }
 

@@ -2,38 +2,34 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {DeployDependency} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
+import {DeployDependency, LibRainDeploy, NetworkDependency} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
 import {
     RegistryBeaconOnNetwork,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.33/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.40/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
-    RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
-} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
+    BYTECODE_HASH as CLONE_FACTORY_CODEHASH
+} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
-    RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
-} from "rain-deploy-0.1.56/src/generated/0_1_29/ConfigRegistry.sol";
+    BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH
+} from "rain-deploy-0.1.62/src/generated/0_1_29/ConfigRegistry.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
-} from "rain-vats-0.2.36/src/interface/IOffchainAssetReceiptVaultV2.sol";
-import {RUNTIME_CODE as SALT_RECEIPT_VAULT_RUNTIME_CODE} from "../generated/candidate/SaltReceiptVault.sol";
-import {
-    RUNTIME_CODE as SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE
-} from "../generated/candidate/SaltReceiptVaultBeacon.sol";
-import {RUNTIME_CODE as SALT_RECEIPT_BEACON_RUNTIME_CODE} from "../generated/candidate/SaltReceiptBeacon.sol";
+} from "rain-vats-0.2.44/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS,
-    RUNTIME_CODE as SALT_AUTHORIZER_CLONE_RUNTIME_CODE
+    BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH
 } from "../generated/candidate/SaltAuthorizerClone.sol";
-import {LibSaltReceiptVaultDeploy} from "./LibSaltReceiptVaultDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "./LibSaltReceiptVaultBeaconDeploy.sol";
-import {LibSaltReceiptBeaconDeploy} from "./LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptVaultDeploy} from "../generated/LibSaltReceiptVaultDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../generated/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSaltReceiptBeaconDeploy} from "../generated/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltBeaconPerNetwork} from "./LibSaltBeaconPerNetwork.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
+import {LibSaltDeployNetworks} from "./LibSaltDeployNetworks.sol";
 import {TokenConfig} from "./LibSaltTokenConfig.sol";
 
 /// @title LibSaltTokenParams
@@ -96,27 +92,26 @@ library LibSaltTokenParams {
     /// @notice What the token's `initialize` calls: the factory and registry, the receipt beacon it binds the receipt
     /// to, the authoriser clone the RBAC binding names, the vault beacon it binds, and the vault implementation that
     /// beacon points at.
-    function tokenDependencies() internal pure returns (DeployDependency[] memory) {
+    function tokenDependencies() internal pure returns (NetworkDependency[] memory) {
         DeployDependency[] memory dependencies = new DeployDependency[](6);
-        dependencies[0] =
-            DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, runtimeCode: CLONE_FACTORY_RUNTIME_CODE});
+        dependencies[0] = DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, codeHash: CLONE_FACTORY_CODEHASH});
         dependencies[1] =
-            DeployDependency({deployedAddress: CONFIG_REGISTRY_ADDRESS, runtimeCode: CONFIG_REGISTRY_RUNTIME_CODE});
+            DeployDependency({deployedAddress: CONFIG_REGISTRY_ADDRESS, codeHash: CONFIG_REGISTRY_CODEHASH});
         dependencies[2] = DeployDependency({
             deployedAddress: LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_ADDRESS,
-            runtimeCode: SALT_RECEIPT_BEACON_RUNTIME_CODE
+            codeHash: LibSaltReceiptBeaconDeploy.SALT_RECEIPT_BEACON_DEPLOYED_CODEHASH
         });
         dependencies[3] = DeployDependency({
-            deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, runtimeCode: SALT_AUTHORIZER_CLONE_RUNTIME_CODE
+            deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, codeHash: SALT_AUTHORIZER_CLONE_CODEHASH
         });
         dependencies[4] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            runtimeCode: SALT_RECEIPT_VAULT_RUNTIME_CODE
+            codeHash: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH
         });
         dependencies[5] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
-            runtimeCode: SALT_RECEIPT_VAULT_BEACON_RUNTIME_CODE
+            codeHash: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH
         });
-        return dependencies;
+        return LibRainDeploy.onNetworks(dependencies, LibSaltDeployNetworks.deploymentNetworks());
     }
 }

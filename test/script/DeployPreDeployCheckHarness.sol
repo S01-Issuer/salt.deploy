@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.56/src/lib/LibRainDeployDeclaration.sol";
+import {DeploySuite} from "rain-deploy-0.1.62/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy, SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.62/src/lib/LibRainDeployDeclaration.sol";
 import {Deploy} from "../../script/Deploy.sol";
 import {LibSaltTokenConfig} from "../../src/lib/LibSaltTokenConfig.sol";
 
@@ -33,7 +33,7 @@ contract DeployPreDeployCheckHarness is Deploy {
         return names;
     }
 
-    function taggedSuites(string memory name) external view returns (DeploySuite[] memory) {
+    function taggedSuiteKeys(string memory name) external view returns (string[] memory) {
         DeploySuite[] memory released = declaration().released;
         bytes32 hashed = keccak256(bytes(name));
         uint256 count = 0;
@@ -42,11 +42,11 @@ contract DeployPreDeployCheckHarness is Deploy {
                 count++;
             }
         }
-        DeploySuite[] memory tagged = new DeploySuite[](count);
+        string[] memory tagged = new string[](count);
         count = 0;
         for (uint256 i = 0; i < released.length; i++) {
             if (keccak256(bytes(LibRainDeployDeclaration.suiteKeyName(released[i].suite))) == hashed) {
-                tagged[count++] = released[i];
+                tagged[count++] = released[i].suite;
             }
         }
         return tagged;
@@ -56,7 +56,9 @@ contract DeployPreDeployCheckHarness is Deploy {
         return LibRainDeploy.declaredNetworkConfigs(declaration().deployNetworks);
     }
 
-    function exposedPreDeployCheck(DeploySuite memory checked, SupportedNetwork memory network) external view {
+    function exposedPreDeployCheck(string memory key, SupportedNetwork memory network) external view {
+        DeploySuite memory checked;
+        checked.suite = key;
         preDeployCheck(declaration(), checked, network);
     }
 }

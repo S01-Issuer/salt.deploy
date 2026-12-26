@@ -2,22 +2,25 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {DeployDeclaration, RainDeploySuitesBase} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {ExternalDeployment} from "rain-deploy-0.1.56/src/abstract/RainDeployDeclarationChecks.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.56/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.56/src/lib/LibRainDeployZoltuMechanism.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.33/src/lib/LibRainDeployCloneMechanism.sol";
+import {DeployDeclaration, RainDeploySuitesBase} from "rain-deploy-0.1.62/src/abstract/RainDeploySuitesBase.sol";
+import {ExternalDeployment} from "rain-deploy-0.1.62/src/abstract/RainDeployDeclarationChecks.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.62/src/lib/LibRainDeployDeclaration.sol";
+import {LazyBytes, LazyKeyOutOfRange} from "rain-deploy-0.1.62/src/lib/LibLazyBytes.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.62/src/lib/LibRainDeployZoltuMechanism.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
-    BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
+    BYTECODE_HASH as CLONE_FACTORY_CODEHASH,
+    RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
+} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
-    BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH
-} from "rain-deploy-0.1.56/src/generated/0_1_29/ConfigRegistry.sol";
+    BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH,
+    RUNTIME_CODE as CONFIG_REGISTRY_RUNTIME_CODE
+} from "rain-deploy-0.1.62/src/generated/0_1_29/ConfigRegistry.sol";
 import {LibSaltDeployNetworks} from "../lib/LibSaltDeployNetworks.sol";
 import {TokenConfig} from "../lib/LibSaltTokenConfig.sol";
-import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
+import {LibReleasedSuites} from "../generated/LibReleasedSuites.sol";
 
 /// @title SaltDeploySuites
 /// @notice Every deterministic deployment this repo makes, declared once for
@@ -48,7 +51,9 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
         LibRainDeployDeclaration.setNetworks(declared, LibSaltDeployNetworks.deploymentNetworks());
         LibRainDeployZoltuMechanism.extend(declared);
         LibRainDeployCloneMechanism.extend(declared);
-        LibRainDeployDeclaration.addReleased(declared, LibReleasedSuites.releasedSuites());
+        LibRainDeployDeclaration.addReleased(
+            declared, LibReleasedSuites.releasedSuites(LibRainDeployDeclaration.everyNetwork(declared))
+        );
         declared.externalDeployments = externalDeployments();
         return declared;
     }
@@ -56,10 +61,24 @@ abstract contract SaltDeploySuites is RainDeploySuitesBase {
     /// Dependencies no suite deploys.
     function externalDeployments() internal pure returns (ExternalDeployment[] memory) {
         ExternalDeployment[] memory externals = new ExternalDeployment[](2);
-        externals[0] = ExternalDeployment({deployedAddress: CLONE_FACTORY_ADDRESS, codeHash: CLONE_FACTORY_CODEHASH});
-        externals[1] =
-            ExternalDeployment({deployedAddress: CONFIG_REGISTRY_ADDRESS, codeHash: CONFIG_REGISTRY_CODEHASH});
+        externals[0] = ExternalDeployment({
+            deployedAddress: CLONE_FACTORY_ADDRESS,
+            codeHash: CLONE_FACTORY_CODEHASH,
+            runtimeCode: LazyBytes(externalRuntimeCode, 0)
+        });
+        externals[1] = ExternalDeployment({
+            deployedAddress: CONFIG_REGISTRY_ADDRESS,
+            codeHash: CONFIG_REGISTRY_CODEHASH,
+            runtimeCode: LazyBytes(externalRuntimeCode, 1)
+        });
         return externals;
+    }
+
+    /// @param i The index into `externalDeployments`.
+    function externalRuntimeCode(uint256 i) internal pure returns (bytes memory) {
+        if (i == 0) return CLONE_FACTORY_RUNTIME_CODE;
+        if (i == 1) return CONFIG_REGISTRY_RUNTIME_CODE;
+        revert LazyKeyOutOfRange(i);
     }
 
     /// Suite keys allow only lowercase letters and hyphens; token symbols carry uppercase.

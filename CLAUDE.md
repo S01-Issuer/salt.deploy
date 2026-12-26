@@ -42,9 +42,8 @@ Soldeer dependency.
 
 ## Deploy-pin invariants (the hazards)
 
-- `src/generated/`, `src/lib/LibSalt*Deploy.sol`, `src/lib/Lib*Released.sol`,
-  `src/lib/LibReleasedSuites.sol` and `src/generated/LibSaltTokenProxy.sol` are
-  written by `script/Build.sol`. Do not hand-edit; rerun the build.
+- `src/generated/` is written by `script/Build.sol`. Do not hand-edit; rerun the
+  build.
 - `src/generated/candidate/` is the rolling snapshot. `src/generated/<tag>/` is
   frozen and append-only: a release adds one, never edits or deletes one.
 - `[external.package].version` is the last released version; only a release

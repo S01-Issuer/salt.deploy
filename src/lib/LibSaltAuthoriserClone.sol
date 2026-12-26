@@ -2,18 +2,18 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {LibICloneableFactoryV5} from "rain-factory-0.2.33/src/lib/LibICloneableFactoryV5.sol";
+import {LibICloneableFactoryV5} from "rain-factory-0.2.40/src/lib/LibICloneableFactoryV5.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS
-} from "rain-factory-deploy-0.2.22/src/generated/0_2_5/CloneFactory.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
+} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_AUTHORIZER_V1_CONFIG_V2_TAG,
     OffchainAssetReceiptVaultAuthorizerV1ConfigV2
-} from "rain-vats-0.2.36/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
+} from "rain-vats-0.2.44/src/concrete/authorize/OffchainAssetReceiptVaultAuthorizerV1.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS,
-    RUNTIME_CODE as SALT_AUTHORIZER_0_1_4_RUNTIME_CODE
+    BYTECODE_HASH as SALT_AUTHORIZER_0_1_4_BYTECODE_HASH
 } from "../generated/0_1_4/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 import {LibSaltConfig} from "./LibSaltConfig.sol";
 
@@ -26,8 +26,8 @@ library LibSaltAuthoriserClone {
         return SALT_AUTHORIZER_0_1_4_DEPLOYED_ADDRESS;
     }
 
-    function implementationRuntimeCode() internal pure returns (bytes memory) {
-        return SALT_AUTHORIZER_0_1_4_RUNTIME_CODE;
+    function implementationCodeHash() internal pure returns (bytes32) {
+        return SALT_AUTHORIZER_0_1_4_BYTECODE_HASH;
     }
 
     function cloneData() internal pure returns (bytes memory) {

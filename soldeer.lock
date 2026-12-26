@@ -21,10 +21,10 @@ integrity = "fa706c8a7caf3426c90f75e6aafa3224b0a6c899b490800cf6944e4ec42f9344"
 
 [[dependencies]]
 name = "rain-deploy"
-version = "0.1.56"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-deploy/0_1_56_08-12-2026_21:07:54_rain.zip"
-checksum = "4db598bc66470995d0640e656cfc66e783670440dc6259588792abc0b704f742"
-integrity = "968b61a133cf1ac2493ce7e5cfff3a463d769df794fe5e3b7d30051952136583"
+version = "0.1.62"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-deploy/0_1_62_17-12-2026_15:42:03_rain.zip"
+checksum = "78b1e658c2ebc30e67679a056f921c9125814747362aa5e75f15e691cdfc9118"
+integrity = "33dbc47c270ab8713d885fa8d9f6c75395937717418e5344c2308d0537e86718"
 
 [[dependencies]]
 name = "rain-extrospection"
@@ -35,17 +35,17 @@ integrity = "cc5984c67cf1b096bb4b8337b8b65e8604646c676d063cad791ab69106272b3b"
 
 [[dependencies]]
 name = "rain-factory"
-version = "0.2.33"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-factory/0_2_33_08-12-2026_23:05:38_rain.zip"
-checksum = "814d2368c244c17faaa2a12c50b179d3d5a92ba65c4e83f8ff254c05ea6a6acf"
-integrity = "b8b44c28741b0fea2cb5c6b98cd90a0eb297ca6a512b83f89a510db1b43fb68a"
+version = "0.2.40"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-factory/0_2_40_19-12-2026_23:45:13_rain.zip"
+checksum = "db1e2d633271caca0b9eb3ce0e63f21094e0420075b58b1237a62d4237c67460"
+integrity = "5db0862d4bef0b4c2e4cc9f473275ed212bbfa06412a9ecf85df06deb60584e9"
 
 [[dependencies]]
 name = "rain-factory-deploy"
-version = "0.2.22"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-factory-deploy/0_2_22_08-12-2026_23:15:20_rain.factory.zip"
-checksum = "0bd1d54078c4b0049406165b01fc4472fde11a1b77daf2726fe15945ba4ddbc1"
-integrity = "023e77ba1754119c7c467f71e2dcba5ce59d5d7e5c66c881c45a8b21a4bcc2b0"
+version = "0.2.29"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-factory-deploy/0_2_29_20-12-2026_02:20:28_rain.factory.zip"
+checksum = "ea56655a3d8f71c6595b857cb6939061f7585c6e30ca16cbd8d6236953c44679"
+integrity = "14729f9e9d049555c4732e36c73a8602448c605f6fdaa3d3fc3ccb5710807a95"
 
 [[dependencies]]
 name = "rain-lib-memkv"
@@ -91,17 +91,17 @@ integrity = "e7508cd81a998a67118a0fca314d504dc62850d6b535d29c824f696f214e4b23"
 
 [[dependencies]]
 name = "rain-string"
-version = "0.3.11"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-string/0_3_11_17-11-2026_14:17:32_rain.zip"
-checksum = "dc406b191e47c8c0fdf971c8924e4d26d24cfaaa0bcd6cc8f225941f6ffba09a"
-integrity = "2143e5e700610b6e8d9eb944589b9b56e4e7ce744304dba3e63b44aa39ea922a"
+version = "0.3.12"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-string/0_3_12_14-12-2026_19:14:10_rain.zip"
+checksum = "3577eb0cab2034fa696484f72b0a3e040b6e32590e25e9977389d9fff8b05aee"
+integrity = "046da27331bf5b6093410bd183ef59ba463dfbd3c2f3ca90e22b8b7b41bbd0cb"
 
 [[dependencies]]
 name = "rain-vats"
-version = "0.2.36"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-vats/0_2_36_08-12-2026_23:30:41_rain.zip"
-checksum = "1ab9e2d2c36be7ed733380eb2cfba7ccd55b659fd27460f9ee42094ff4ed0ded"
-integrity = "7c21ce9e120658ac9eb3aaf6cd9b5ecb052ed0134e7b537067ecaf94ed319e5d"
+version = "0.2.44"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-vats/0_2_44_25-12-2026_14:22:06_rain.zip"
+checksum = "9f8ade27ed29f4ac65ca9e638e58e8bb68b5d6e83a49ea99600a8d9713fa3448"
+integrity = "e1aa6f4625b89126fea0e1f02f31a08da81fa6d5789fab13d96eb7e73c7eaba5"
 
 [[dependencies]]
 name = "rain-verify-interface"
@@ -112,10 +112,10 @@ integrity = "f2bcbeb84854cb1f628e2f3cd79cce0444ee21010b4dc368c0410acd17261074"
 
 [[dependencies]]
 name = "s01-governance"
-version = "0.1.3"
-url = "https://soldeer-revisions.s3.amazonaws.com/s01-governance/0_1_3_08-12-2026_21:37:28_s01.zip"
-checksum = "dfb8ce9ba9efde446515212c4ef34aaba596c467a1321dd06bd294d595cb1cc3"
-integrity = "401a23695be83ae7998d7ca071b5595e0b605d42dd441a60489e6ca290a89304"
+version = "0.1.4"
+url = "https://soldeer-revisions.s3.amazonaws.com/s01-governance/0_1_4_26-12-2026_04:25:40_s01.zip"
+checksum = "262bb01ca63e2d94f1ef8cc3cc1f11e3ec213949bd255637d2c1072257e2e50b"
+integrity = "c34ae6771ecbc990fc391fc91b9b58382568d8f63ac4f87ae62c5a92cdc232ba"
 
 [[dependencies]]
 name = "safe-global-safe-smart-account"

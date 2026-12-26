@@ -3,18 +3,17 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {IConfigRegistryV5} from "rain-deploy-0.1.56/src/interface/IConfigRegistryV5.sol";
-import {LibConfigRegistry} from "rain-deploy-0.1.56/src/lib/LibConfigRegistry.sol";
-import {SupportedNetwork} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
-import {LibRegistryAuthority} from "rain-deploy-0.1.56/src/lib/LibRegistryAuthority.sol";
-import {IAuthorizeV1} from "rain-vats-0.2.36/src/interface/IAuthorizeV1.sol";
+import {IConfigRegistryV5} from "rain-deploy-0.1.62/src/interface/IConfigRegistryV5.sol";
+import {LibConfigRegistry} from "rain-deploy-0.1.62/src/lib/LibConfigRegistry.sol";
+import {SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
+import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
+import {IAuthorizeV1} from "rain-vats-0.2.44/src/interface/IAuthorizeV1.sol";
 import {
     NonCanonicalRbac,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE,
     OFFCHAIN_ASSET_RECEIPT_VAULT_RBAC_V1_VALUE_TYPE_HASH,
     OffchainAssetReceiptVaultRbacV1
-} from "rain-vats-0.2.36/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
+} from "rain-vats-0.2.44/src/lib/LibOffchainAssetReceiptVaultRbac.sol";
 import {
     RbacAuthorizerMismatch,
     RbacOwnerMismatch,
@@ -23,9 +22,9 @@ import {
 } from "../../script/Deploy.sol";
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
-import {LibSaltReceiptBeaconDeploy} from "../../src/lib/LibSaltReceiptBeaconDeploy.sol";
-import {LibSaltReceiptVaultBeaconDeploy} from "../../src/lib/LibSaltReceiptVaultBeaconDeploy.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.4/src/lib/LibSafeInvariants.sol";
+import {LibSaltReceiptBeaconDeploy} from "../../src/generated/LibSaltReceiptBeaconDeploy.sol";
+import {LibSaltReceiptVaultBeaconDeploy} from "../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibTestDeploy} from "../lib/LibTestDeploy.sol";
 import {DeployPreDeployCheckHarness} from "./DeployPreDeployCheckHarness.sol";
 
@@ -36,7 +35,7 @@ contract DeployTokenBindingsTest is Test {
 
     DeployPreDeployCheckHarness internal harness;
     /// `abi.encode`d, so `check` makes no external call before the one a revert is expected from.
-    bytes[] internal sSuites;
+    string[] internal sSuites;
     bytes internal sRevertData;
     SupportedNetwork internal sNetwork;
 
@@ -44,11 +43,11 @@ contract DeployTokenBindingsTest is Test {
         harness = new DeployPreDeployCheckHarness();
         LibTestDeploy.etchConfigRegistry(vm);
         string memory name = harness.tokenSuiteName();
-        DeploySuite[] memory tagged = harness.taggedSuites(name);
+        string[] memory tagged = harness.taggedSuiteKeys(name);
         assertGt(tagged.length, 0, "tagged");
         for (uint256 i = 0; i < tagged.length; i++) {
-            assertNotEq(tagged[i].suite, name, "untagged");
-            sSuites.push(abi.encode(tagged[i]));
+            assertNotEq(tagged[i], name, "untagged");
+            sSuites.push(tagged[i]);
         }
         SupportedNetwork[] memory networks = harness.deployNetworkConfigs();
         assertEq(networks.length, 1, "networks");
@@ -65,7 +64,7 @@ contract DeployTokenBindingsTest is Test {
             if (sRevertData.length > 0) {
                 vm.expectRevert(sRevertData);
             }
-            harness.exposedPreDeployCheck(abi.decode(sSuites[i], (DeploySuite)), sNetwork);
+            harness.exposedPreDeployCheck(sSuites[i], sNetwork);
         }
     }
 
