@@ -64,6 +64,14 @@ import {
     DEPENDENCIES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_5_DEPENDENCIES
 } from "./0_1_5/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_BYTECODE_HASH,
+    CREATION_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_CREATION_CODE,
+    RUNTIME_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_RUNTIME_CODE,
+    DEPENDENCY_HASHES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_DEPENDENCY_HASHES
+} from "./0_1_6/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+
 /// @title LibSaltOffchainAssetReceiptVaultAuthorizerV1Released
 /// @notice Every frozen release of `SaltOffchainAssetReceiptVaultAuthorizerV1`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -85,7 +93,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](6);
+        DeploySuite[] memory suites = new DeploySuite[](7);
         suites[0] = DeploySuite({
             suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_0",
             creationCode: LazyBytes(creationCode, 0),
@@ -158,6 +166,18 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[6] = DeploySuite({
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_6",
+            creationCode: LazyBytes(creationCode, 6),
+            storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 6),
+            artifactPath: "src/concrete/authorize/SaltOffchainAssetReceiptVaultAuthorizerV1.sol:SaltOffchainAssetReceiptVaultAuthorizerV1",
+            dependencies: LazyDependencies(dependencies, 6),
+            mechanismData: LazyBytes(mechanismData, 6),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -168,6 +188,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 3) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_3_CREATION_CODE;
         if (i == 4) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_CREATION_CODE;
         if (i == 5) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_5_CREATION_CODE;
+        if (i == 6) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -178,6 +199,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 3) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_3_RUNTIME_CODE;
         if (i == 4) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_RUNTIME_CODE;
         if (i == 5) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_5_RUNTIME_CODE;
+        if (i == 6) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -200,6 +222,10 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 5) {
             return LibRainDeploy.decodedDependencies(SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_5_DEPENDENCIES);
         }
+        if (i == 6) {
+            return
+                LibRainDeploy.decodedDependencyHashes(SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_DEPENDENCY_HASHES);
+        }
         revert LazyKeyOutOfRange(i);
     }
 
@@ -210,6 +236,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 3) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 4) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 5) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 6) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 
