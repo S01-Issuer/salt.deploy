@@ -18,7 +18,7 @@ import {IAuthorizeV1} from "rain-vats-0.2.44/src/interface/IAuthorizeV1.sol";
 
 import {DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS} from "../../src/generated/candidate/SaltAuthorizerClone.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
-import {LibSafeInvariants} from "s01-governance-0.1.3/src/lib/LibSafeInvariants.sol";
+import {LibSafeInvariants} from "s01-governance-0.1.4/src/lib/LibSafeInvariants.sol";
 import {LibSaltMigrations} from "../../src/lib/LibSaltMigrations.sol";
 import {LibSaltReceiptBeaconDeploy} from "../../src/generated/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
