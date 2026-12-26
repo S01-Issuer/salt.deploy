@@ -72,6 +72,22 @@ import {
     DEPENDENCY_HASHES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_DEPENDENCY_HASHES
 } from "./0_1_6/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_BYTECODE_HASH,
+    CREATION_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_CREATION_CODE,
+    RUNTIME_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_RUNTIME_CODE,
+    DEPENDENCY_HASHES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_DEPENDENCY_HASHES
+} from "./0_1_7/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+
+import {
+    DEPLOYED_ADDRESS as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_BYTECODE_HASH,
+    CREATION_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_CREATION_CODE,
+    RUNTIME_CODE as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_RUNTIME_CODE,
+    DEPENDENCY_HASHES as SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_DEPENDENCY_HASHES
+} from "./0_1_8/SaltOffchainAssetReceiptVaultAuthorizerV1.sol";
+
 /// @title LibSaltOffchainAssetReceiptVaultAuthorizerV1Released
 /// @notice Every frozen release of `SaltOffchainAssetReceiptVaultAuthorizerV1`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -93,7 +109,7 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](7);
+        DeploySuite[] memory suites = new DeploySuite[](9);
         suites[0] = DeploySuite({
             suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_0",
             creationCode: LazyBytes(creationCode, 0),
@@ -178,6 +194,30 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[7] = DeploySuite({
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_7",
+            creationCode: LazyBytes(creationCode, 7),
+            storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 7),
+            artifactPath: "src/concrete/authorize/SaltOffchainAssetReceiptVaultAuthorizerV1.sol:SaltOffchainAssetReceiptVaultAuthorizerV1",
+            dependencies: LazyDependencies(dependencies, 7),
+            mechanismData: LazyBytes(mechanismData, 7),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
+        suites[8] = DeploySuite({
+            suite: "salt-offchain-asset-receipt-vault-authorizer@0_1_8",
+            creationCode: LazyBytes(creationCode, 8),
+            storedDeployedAddress: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 8),
+            artifactPath: "src/concrete/authorize/SaltOffchainAssetReceiptVaultAuthorizerV1.sol:SaltOffchainAssetReceiptVaultAuthorizerV1",
+            dependencies: LazyDependencies(dependencies, 8),
+            mechanismData: LazyBytes(mechanismData, 8),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -189,6 +229,8 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 4) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_CREATION_CODE;
         if (i == 5) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_5_CREATION_CODE;
         if (i == 6) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_CREATION_CODE;
+        if (i == 7) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_CREATION_CODE;
+        if (i == 8) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -200,6 +242,8 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 4) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_4_RUNTIME_CODE;
         if (i == 5) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_5_RUNTIME_CODE;
         if (i == 6) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_RUNTIME_CODE;
+        if (i == 7) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_RUNTIME_CODE;
+        if (i == 8) return SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -226,6 +270,14 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
             return
                 LibRainDeploy.decodedDependencyHashes(SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_6_DEPENDENCY_HASHES);
         }
+        if (i == 7) {
+            return
+                LibRainDeploy.decodedDependencyHashes(SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_7_DEPENDENCY_HASHES);
+        }
+        if (i == 8) {
+            return
+                LibRainDeploy.decodedDependencyHashes(SaltOffchainAssetReceiptVaultAuthorizerV1_0_1_8_DEPENDENCY_HASHES);
+        }
         revert LazyKeyOutOfRange(i);
     }
 
@@ -237,6 +289,8 @@ library LibSaltOffchainAssetReceiptVaultAuthorizerV1Released {
         if (i == 4) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 5) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 6) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 7) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 8) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 

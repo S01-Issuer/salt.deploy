@@ -58,6 +58,20 @@ on:
           - salt-offchain-asset-receipt-vault-authorizer@0_1_6
           - salt-authoriser@0_1_6
           - salt-token-tsalt@0_1_6
+          - salt-receipt-vault@0_1_7
+          - salt-receipt@0_1_7
+          - salt-receipt-vault-beacon@0_1_7
+          - salt-receipt-beacon@0_1_7
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_7
+          - salt-authoriser@0_1_7
+          - salt-token-tsalt@0_1_7
+          - salt-receipt-vault@0_1_8
+          - salt-receipt@0_1_8
+          - salt-receipt-vault-beacon@0_1_8
+          - salt-receipt-beacon@0_1_8
+          - salt-offchain-asset-receipt-vault-authorizer@0_1_8
+          - salt-authoriser@0_1_8
+          - salt-token-tsalt@0_1_8
       legacy:
         description: "Send type-0 transactions on every network this run broadcasts to."
         required: false
