@@ -38,6 +38,7 @@ import {
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
+import {LibSaltReceiptVaultDeploy} from "../src/generated/LibSaltReceiptVaultDeploy.sol";
 import {
     DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5,
     BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH_0_1_5
@@ -342,7 +343,7 @@ contract Build is BuildScript, SaltDeploySuites {
             network,
             chainIds[0],
             LibSaltTokenParams.tokenDependencies(),
-            LibRainDeploy.zoltuAddress(vm.getCode(RECEIPT_VAULT_PATH)).code
+            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS.code
         );
         vm.writeFile(
             SALT_TOKEN_PROXY_PATH,
