@@ -70,6 +70,24 @@ import {
     MECHANISM_DATA as SaltToken_0_1_5_MECHANISM_DATA
 } from "./0_1_5/SaltToken.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltToken_0_1_6_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltToken_0_1_6_BYTECODE_HASH,
+    CREATION_CODE as SaltToken_0_1_6_CREATION_CODE,
+    RUNTIME_CODE as SaltToken_0_1_6_RUNTIME_CODE,
+    DEPENDENCY_HASHES as SaltToken_0_1_6_DEPENDENCY_HASHES,
+    MECHANISM_DATA as SaltToken_0_1_6_MECHANISM_DATA
+} from "./0_1_6/SaltToken.sol";
+
+import {
+    DEPLOYED_ADDRESS as SaltToken_0_1_7_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltToken_0_1_7_BYTECODE_HASH,
+    CREATION_CODE as SaltToken_0_1_7_CREATION_CODE,
+    RUNTIME_CODE as SaltToken_0_1_7_RUNTIME_CODE,
+    DEPENDENCY_HASHES as SaltToken_0_1_7_DEPENDENCY_HASHES,
+    MECHANISM_DATA as SaltToken_0_1_7_MECHANISM_DATA
+} from "./0_1_7/SaltToken.sol";
+
 /// @title LibSaltTokenReleased
 /// @notice Every frozen release of `SaltToken`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -91,7 +109,7 @@ library LibSaltTokenReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](6);
+        DeploySuite[] memory suites = new DeploySuite[](8);
         suites[0] = DeploySuite({
             suite: "salt-token-tsalt@0_1_0",
             creationCode: LazyBytes(creationCode, 0),
@@ -164,6 +182,30 @@ library LibSaltTokenReleased {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[6] = DeploySuite({
+            suite: "salt-token-tsalt@0_1_6",
+            creationCode: LazyBytes(creationCode, 6),
+            storedDeployedAddress: SaltToken_0_1_6_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltToken_0_1_6_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 6),
+            artifactPath: "rain-factory/RegistryBeaconProxy.sol:RegistryBeaconProxy",
+            dependencies: LazyDependencies(dependencies, 6),
+            mechanismData: LazyBytes(mechanismData, 6),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
+        suites[7] = DeploySuite({
+            suite: "salt-token-tsalt@0_1_7",
+            creationCode: LazyBytes(creationCode, 7),
+            storedDeployedAddress: SaltToken_0_1_7_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltToken_0_1_7_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 7),
+            artifactPath: "rain-factory/RegistryBeaconProxy.sol:RegistryBeaconProxy",
+            dependencies: LazyDependencies(dependencies, 7),
+            mechanismData: LazyBytes(mechanismData, 7),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -174,6 +216,8 @@ library LibSaltTokenReleased {
         if (i == 3) return SaltToken_0_1_3_CREATION_CODE;
         if (i == 4) return SaltToken_0_1_4_CREATION_CODE;
         if (i == 5) return SaltToken_0_1_5_CREATION_CODE;
+        if (i == 6) return SaltToken_0_1_6_CREATION_CODE;
+        if (i == 7) return SaltToken_0_1_7_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -184,6 +228,8 @@ library LibSaltTokenReleased {
         if (i == 3) return SaltToken_0_1_3_RUNTIME_CODE;
         if (i == 4) return SaltToken_0_1_4_RUNTIME_CODE;
         if (i == 5) return SaltToken_0_1_5_RUNTIME_CODE;
+        if (i == 6) return SaltToken_0_1_6_RUNTIME_CODE;
+        if (i == 7) return SaltToken_0_1_7_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -194,6 +240,8 @@ library LibSaltTokenReleased {
         if (i == 3) return LibRainDeploy.decodedDependencies(SaltToken_0_1_3_DEPENDENCIES);
         if (i == 4) return LibRainDeploy.decodedDependencies(SaltToken_0_1_4_DEPENDENCIES);
         if (i == 5) return LibRainDeploy.decodedDependencies(SaltToken_0_1_5_DEPENDENCIES);
+        if (i == 6) return LibRainDeploy.decodedDependencyHashes(SaltToken_0_1_6_DEPENDENCY_HASHES);
+        if (i == 7) return LibRainDeploy.decodedDependencyHashes(SaltToken_0_1_7_DEPENDENCY_HASHES);
         revert LazyKeyOutOfRange(i);
     }
 
@@ -204,6 +252,8 @@ library LibSaltTokenReleased {
         if (i == 3) return SaltToken_0_1_3_MECHANISM_DATA;
         if (i == 4) return SaltToken_0_1_4_MECHANISM_DATA;
         if (i == 5) return SaltToken_0_1_5_MECHANISM_DATA;
+        if (i == 6) return SaltToken_0_1_6_MECHANISM_DATA;
+        if (i == 7) return SaltToken_0_1_7_MECHANISM_DATA;
         revert LazyKeyOutOfRange(i);
     }
 

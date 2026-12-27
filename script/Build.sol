@@ -99,12 +99,7 @@ contract Build is BuildScript, SaltDeploySuites {
             "SALT_RECEIPT_BEACON",
             RECEIPT_BEACON,
             RECEIPT_BEACON_PATH,
-            two(
-                CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_CODEHASH,
-                SALT_RECEIPT_0_1_5,
-                SALT_RECEIPT_CODEHASH_0_1_5
-            ),
+            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_CODEHASH, SALT_RECEIPT_0_1_5, SALT_RECEIPT_CODEHASH_0_1_5),
             d.networks
         );
         contracts[4] = zoltuContract(
@@ -312,10 +307,7 @@ contract Build is BuildScript, SaltDeploySuites {
 
     /// Deploys the released implementations the beacons wrap where they differ from the candidates.
     function deployBeaconImplementations(DeployDeclaration memory d) internal {
-        address[2] memory implementations = [
-            SALT_RECEIPT_VAULT_0_1_5,
-            SALT_RECEIPT_0_1_5
-        ];
+        address[2] memory implementations = [SALT_RECEIPT_VAULT_0_1_5, SALT_RECEIPT_0_1_5];
         address[2] memory candidates = [
             LibRainDeploy.zoltuAddress(vm.getCode(RECEIPT_VAULT_PATH)),
             LibRainDeploy.zoltuAddress(vm.getCode(RECEIPT_PATH))
