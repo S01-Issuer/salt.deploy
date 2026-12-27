@@ -64,30 +64,6 @@ import {
     DEPENDENCIES as SaltReceiptVault_0_1_5_DEPENDENCIES
 } from "./0_1_5/SaltReceiptVault.sol";
 
-import {
-    DEPLOYED_ADDRESS as SaltReceiptVault_0_1_6_DEPLOYED_ADDRESS,
-    BYTECODE_HASH as SaltReceiptVault_0_1_6_BYTECODE_HASH,
-    CREATION_CODE as SaltReceiptVault_0_1_6_CREATION_CODE,
-    RUNTIME_CODE as SaltReceiptVault_0_1_6_RUNTIME_CODE,
-    DEPENDENCY_HASHES as SaltReceiptVault_0_1_6_DEPENDENCY_HASHES
-} from "./0_1_6/SaltReceiptVault.sol";
-
-import {
-    DEPLOYED_ADDRESS as SaltReceiptVault_0_1_7_DEPLOYED_ADDRESS,
-    BYTECODE_HASH as SaltReceiptVault_0_1_7_BYTECODE_HASH,
-    CREATION_CODE as SaltReceiptVault_0_1_7_CREATION_CODE,
-    RUNTIME_CODE as SaltReceiptVault_0_1_7_RUNTIME_CODE,
-    DEPENDENCY_HASHES as SaltReceiptVault_0_1_7_DEPENDENCY_HASHES
-} from "./0_1_7/SaltReceiptVault.sol";
-
-import {
-    DEPLOYED_ADDRESS as SaltReceiptVault_0_1_8_DEPLOYED_ADDRESS,
-    BYTECODE_HASH as SaltReceiptVault_0_1_8_BYTECODE_HASH,
-    CREATION_CODE as SaltReceiptVault_0_1_8_CREATION_CODE,
-    RUNTIME_CODE as SaltReceiptVault_0_1_8_RUNTIME_CODE,
-    DEPENDENCY_HASHES as SaltReceiptVault_0_1_8_DEPENDENCY_HASHES
-} from "./0_1_8/SaltReceiptVault.sol";
-
 /// @title LibSaltReceiptVaultReleased
 /// @notice Every frozen release of `SaltReceiptVault`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -109,7 +85,7 @@ library LibSaltReceiptVaultReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](9);
+        DeploySuite[] memory suites = new DeploySuite[](6);
         suites[0] = DeploySuite({
             suite: "salt-receipt-vault@0_1_0",
             creationCode: LazyBytes(creationCode, 0),
@@ -182,42 +158,6 @@ library LibSaltReceiptVaultReleased {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
-        suites[6] = DeploySuite({
-            suite: "salt-receipt-vault@0_1_6",
-            creationCode: LazyBytes(creationCode, 6),
-            storedDeployedAddress: SaltReceiptVault_0_1_6_DEPLOYED_ADDRESS,
-            storedBytecodeHash: SaltReceiptVault_0_1_6_BYTECODE_HASH,
-            storedRuntimeCode: LazyBytes(runtimeCode, 6),
-            artifactPath: "src/concrete/SaltReceiptVault.sol:SaltReceiptVault",
-            dependencies: LazyDependencies(dependencies, 6),
-            mechanismData: LazyBytes(mechanismData, 6),
-            networks: networks,
-            describedByMeta: LibLazyBytes.empty()
-        });
-        suites[7] = DeploySuite({
-            suite: "salt-receipt-vault@0_1_7",
-            creationCode: LazyBytes(creationCode, 7),
-            storedDeployedAddress: SaltReceiptVault_0_1_7_DEPLOYED_ADDRESS,
-            storedBytecodeHash: SaltReceiptVault_0_1_7_BYTECODE_HASH,
-            storedRuntimeCode: LazyBytes(runtimeCode, 7),
-            artifactPath: "src/concrete/SaltReceiptVault.sol:SaltReceiptVault",
-            dependencies: LazyDependencies(dependencies, 7),
-            mechanismData: LazyBytes(mechanismData, 7),
-            networks: networks,
-            describedByMeta: LibLazyBytes.empty()
-        });
-        suites[8] = DeploySuite({
-            suite: "salt-receipt-vault@0_1_8",
-            creationCode: LazyBytes(creationCode, 8),
-            storedDeployedAddress: SaltReceiptVault_0_1_8_DEPLOYED_ADDRESS,
-            storedBytecodeHash: SaltReceiptVault_0_1_8_BYTECODE_HASH,
-            storedRuntimeCode: LazyBytes(runtimeCode, 8),
-            artifactPath: "src/concrete/SaltReceiptVault.sol:SaltReceiptVault",
-            dependencies: LazyDependencies(dependencies, 8),
-            mechanismData: LazyBytes(mechanismData, 8),
-            networks: networks,
-            describedByMeta: LibLazyBytes.empty()
-        });
         return suites;
     }
 
@@ -228,9 +168,6 @@ library LibSaltReceiptVaultReleased {
         if (i == 3) return SaltReceiptVault_0_1_3_CREATION_CODE;
         if (i == 4) return SaltReceiptVault_0_1_4_CREATION_CODE;
         if (i == 5) return SaltReceiptVault_0_1_5_CREATION_CODE;
-        if (i == 6) return SaltReceiptVault_0_1_6_CREATION_CODE;
-        if (i == 7) return SaltReceiptVault_0_1_7_CREATION_CODE;
-        if (i == 8) return SaltReceiptVault_0_1_8_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -241,9 +178,6 @@ library LibSaltReceiptVaultReleased {
         if (i == 3) return SaltReceiptVault_0_1_3_RUNTIME_CODE;
         if (i == 4) return SaltReceiptVault_0_1_4_RUNTIME_CODE;
         if (i == 5) return SaltReceiptVault_0_1_5_RUNTIME_CODE;
-        if (i == 6) return SaltReceiptVault_0_1_6_RUNTIME_CODE;
-        if (i == 7) return SaltReceiptVault_0_1_7_RUNTIME_CODE;
-        if (i == 8) return SaltReceiptVault_0_1_8_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -254,9 +188,6 @@ library LibSaltReceiptVaultReleased {
         if (i == 3) return LibRainDeploy.decodedDependencies(SaltReceiptVault_0_1_3_DEPENDENCIES);
         if (i == 4) return LibRainDeploy.decodedDependencies(SaltReceiptVault_0_1_4_DEPENDENCIES);
         if (i == 5) return LibRainDeploy.decodedDependencies(SaltReceiptVault_0_1_5_DEPENDENCIES);
-        if (i == 6) return LibRainDeploy.decodedDependencyHashes(SaltReceiptVault_0_1_6_DEPENDENCY_HASHES);
-        if (i == 7) return LibRainDeploy.decodedDependencyHashes(SaltReceiptVault_0_1_7_DEPENDENCY_HASHES);
-        if (i == 8) return LibRainDeploy.decodedDependencyHashes(SaltReceiptVault_0_1_8_DEPENDENCY_HASHES);
         revert LazyKeyOutOfRange(i);
     }
 
@@ -267,9 +198,6 @@ library LibSaltReceiptVaultReleased {
         if (i == 3) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 4) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 5) return LibRainDeployZoltuMechanism.mechanismData();
-        if (i == 6) return LibRainDeployZoltuMechanism.mechanismData();
-        if (i == 7) return LibRainDeployZoltuMechanism.mechanismData();
-        if (i == 8) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 
