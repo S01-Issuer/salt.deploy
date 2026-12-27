@@ -108,9 +108,8 @@ library LibSaltTokenParams {
         dependencies[3] = DeployDependency({
             deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, codeHash: SALT_AUTHORIZER_CLONE_CODEHASH
         });
-        dependencies[4] = DeployDependency({
-            deployedAddress: SALT_RECEIPT_VAULT_0_1_5, codeHash: SALT_RECEIPT_VAULT_CODEHASH_0_1_5
-        });
+        dependencies[4] =
+            DeployDependency({deployedAddress: SALT_RECEIPT_VAULT_0_1_5, codeHash: SALT_RECEIPT_VAULT_CODEHASH_0_1_5});
         dependencies[5] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
             codeHash: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH
