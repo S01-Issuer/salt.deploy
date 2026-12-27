@@ -24,7 +24,10 @@ import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS,
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH
 } from "../generated/candidate/SaltAuthorizerClone.sol";
-import {LibSaltReceiptVaultDeploy} from "../generated/LibSaltReceiptVaultDeploy.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5,
+    BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH_0_1_5
+} from "../generated/0_1_5/SaltReceiptVault.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltReceiptBeaconDeploy} from "../generated/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltBeaconPerNetwork} from "./LibSaltBeaconPerNetwork.sol";
@@ -56,6 +59,7 @@ library LibSaltTokenParams {
     }
 
     /// @notice The vault beacon is Zoltu-deployed, so it is at one address with one code hash on every network.
+    /// It serves the vault released at 0.1.5 until an upgrade.
     /// @param chainIds The networks.
     /// @param proxyRuntimeCode The token proxy's runtime code.
     function tokenBeaconPerNetwork(uint256[] memory chainIds, bytes memory proxyRuntimeCode)
@@ -67,7 +71,7 @@ library LibSaltTokenParams {
             chainIds,
             LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
             LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH,
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
+            SALT_RECEIPT_VAULT_0_1_5,
             proxyRuntimeCode
         );
     }
@@ -105,8 +109,7 @@ library LibSaltTokenParams {
             deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, codeHash: SALT_AUTHORIZER_CLONE_CODEHASH
         });
         dependencies[4] = DeployDependency({
-            deployedAddress: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            codeHash: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH
+            deployedAddress: SALT_RECEIPT_VAULT_0_1_5, codeHash: SALT_RECEIPT_VAULT_CODEHASH_0_1_5
         });
         dependencies[5] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,

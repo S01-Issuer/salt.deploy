@@ -18,7 +18,7 @@ import {
 } from "rain-vats-0.2.44/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {LibSaltTokenParams} from "../../../src/lib/LibSaltTokenParams.sol";
 import {TokenConfig} from "../../../src/lib/LibSaltTokenConfig.sol";
-import {LibSaltReceiptVaultDeploy} from "../../../src/generated/LibSaltReceiptVaultDeploy.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5} from "../../../src/generated/0_1_5/SaltReceiptVault.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../../../src/generated/LibSaltReceiptVaultBeaconDeploy.sol";
 
 contract LibSaltTokenParamsTest is Test {
@@ -44,7 +44,7 @@ contract LibSaltTokenParamsTest is Test {
         assertEq(p.beaconPerNetwork.length, 2);
     }
 
-    /// Each network gets the vault beacon serving the vault implementation, and the given proxy code.
+    /// Each network gets the vault beacon serving the vault released at 0.1.5, and the given proxy code.
     function testTokenBeaconPerNetwork() external pure {
         bytes memory proxyCode = hex"60016002";
         uint256[] memory ids = chainIds();
@@ -55,7 +55,7 @@ contract LibSaltTokenParamsTest is Test {
             assertEq(entries[i].beacon, LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS);
             assertEq(entries[i].codeHash, LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH);
             assertTrue(entries[i].codeHash != bytes32(0));
-            assertEq(entries[i].implementation, LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS);
+            assertEq(entries[i].implementation, SALT_RECEIPT_VAULT_0_1_5);
             assertEq(entries[i].proxyRuntimeCode, proxyCode);
             assertEq(entries[i].proxyCodeHash, keccak256(proxyCode));
         }
