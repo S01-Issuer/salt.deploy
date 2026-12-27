@@ -10,8 +10,8 @@ import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../../../src/generated/
 import {LibTestDeploy} from "../../lib/LibTestDeploy.sol";
 
 contract SaltReceiptBeaconTest is Test {
-    /// The receipt beacon serves the receipt released at 0.1.5 and is owned by the address the root authority binds as the
-    /// beacon initial owner.
+    /// The receipt beacon serves the receipt released at 0.1.5 and is owned by the address the root authority binds as
+    /// the beacon initial owner.
     function testReceiptBeaconServesTheReceiptOwnedByTheBoundOwner() external {
         address owner = makeAddr("owner");
         LibTestDeploy.etchConfigRegistry(vm);
