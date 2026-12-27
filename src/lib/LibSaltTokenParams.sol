@@ -24,7 +24,10 @@ import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS,
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH
 } from "../generated/candidate/SaltAuthorizerClone.sol";
-import {LibSaltReceiptVaultDeploy} from "../generated/LibSaltReceiptVaultDeploy.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_ADDRESS,
+    BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH
+} from "../generated/candidate/SaltReceiptVault.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltReceiptBeaconDeploy} from "../generated/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltBeaconPerNetwork} from "./LibSaltBeaconPerNetwork.sol";
@@ -67,7 +70,7 @@ library LibSaltTokenParams {
             chainIds,
             LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
             LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH,
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
+            SALT_RECEIPT_VAULT_ADDRESS,
             proxyRuntimeCode
         );
     }
@@ -105,8 +108,8 @@ library LibSaltTokenParams {
             deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, codeHash: SALT_AUTHORIZER_CLONE_CODEHASH
         });
         dependencies[4] = DeployDependency({
-            deployedAddress: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            codeHash: LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH
+            deployedAddress: SALT_RECEIPT_VAULT_ADDRESS,
+            codeHash: SALT_RECEIPT_VAULT_CODEHASH
         });
         dependencies[5] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
