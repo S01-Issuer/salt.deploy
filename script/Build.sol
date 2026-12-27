@@ -39,7 +39,14 @@ import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
 import {LibSaltReceiptVaultDeploy} from "../src/generated/LibSaltReceiptVaultDeploy.sol";
-import {LibSaltReceiptDeploy} from "../src/generated/LibSaltReceiptDeploy.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5,
+    BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH_0_1_5
+} from "../src/generated/0_1_5/SaltReceiptVault.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_RECEIPT_0_1_5,
+    BYTECODE_HASH as SALT_RECEIPT_CODEHASH_0_1_5
+} from "../src/generated/0_1_5/SaltReceipt.sol";
 import {LibSaltTokenConfig, TokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
 import {LibSaltTokenParams} from "../src/lib/LibSaltTokenParams.sol";
 import {LibSaltTokenProxy} from "../src/generated/LibSaltTokenProxy.sol";
@@ -82,8 +89,8 @@ contract Build is BuildScript, SaltDeploySuites {
             two(
                 CONFIG_REGISTRY_ADDRESS,
                 CONFIG_REGISTRY_CODEHASH,
-                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH
+                SALT_RECEIPT_VAULT_0_1_5,
+                SALT_RECEIPT_VAULT_CODEHASH_0_1_5
             ),
             d.networks
         );
@@ -95,8 +102,8 @@ contract Build is BuildScript, SaltDeploySuites {
             two(
                 CONFIG_REGISTRY_ADDRESS,
                 CONFIG_REGISTRY_CODEHASH,
-                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
-                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_CODEHASH
+                SALT_RECEIPT_0_1_5,
+                SALT_RECEIPT_CODEHASH_0_1_5
             ),
             d.networks
         );
@@ -306,8 +313,8 @@ contract Build is BuildScript, SaltDeploySuites {
     /// Deploys the released implementations the beacons wrap where they differ from the candidates.
     function deployBeaconImplementations(DeployDeclaration memory d) internal {
         address[2] memory implementations = [
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS
+            SALT_RECEIPT_VAULT_0_1_5,
+            SALT_RECEIPT_0_1_5
         ];
         address[2] memory candidates = [
             LibRainDeploy.zoltuAddress(vm.getCode(RECEIPT_VAULT_PATH)),

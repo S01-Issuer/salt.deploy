@@ -3,10 +3,9 @@
 pragma solidity =0.8.25;
 
 import {UpgradeableBeacon} from "@openzeppelin-contracts-5.7.0/proxy/beacon/UpgradeableBeacon.sol";
-import {LibSaltReceiptVaultDeploy} from "../generated/LibSaltReceiptVaultDeploy.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5} from "../generated/0_1_5/SaltReceiptVault.sol";
 import {LibSaltConfig} from "../lib/LibSaltConfig.sol";
 
 /// @notice The owner must never call `renounceOwnership`.
-contract SaltReceiptVaultBeacon is
-    UpgradeableBeacon(LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS, LibSaltConfig.beaconInitialOwner())
-{}
+/// @dev Its address follows its first implementation, so that is one frozen release; later vaults arrive by upgrade.
+contract SaltReceiptVaultBeacon is UpgradeableBeacon(SALT_RECEIPT_VAULT_0_1_5, LibSaltConfig.beaconInitialOwner()) {}
