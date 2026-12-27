@@ -7,12 +7,12 @@ import {ExternalDeployment} from "rain-deploy-0.1.62/src/abstract/RainDeployDecl
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.62/src/lib/LibRainDeployDeclaration.sol";
 import {LazyBytes, LazyKeyOutOfRange} from "rain-deploy-0.1.62/src/lib/LibLazyBytes.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.62/src/lib/LibRainDeployZoltuMechanism.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneMechanism.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.41/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH,
     RUNTIME_CODE as CLONE_FACTORY_RUNTIME_CODE
-} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.30/src/generated/0_2_5/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH,

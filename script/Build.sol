@@ -21,25 +21,31 @@ import {
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.30/src/generated/0_2_5/CloneFactory.sol";
 import {
     CLONE_UNANCHORABLE_REASON,
     CloneDeploy,
     LibRainDeployClone
-} from "rain-factory-0.2.40/src/lib/LibRainDeployClone.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneMechanism.sol";
+} from "rain-factory-0.2.41/src/lib/LibRainDeployClone.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.41/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.41/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     LibRainDeployRegistryBeaconProxy,
     REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON,
     RegistryBeaconProxyDeploy,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.40/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.41/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
-import {LibSaltReceiptVaultDeploy} from "../src/generated/LibSaltReceiptVaultDeploy.sol";
-import {LibSaltReceiptDeploy} from "../src/generated/LibSaltReceiptDeploy.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5,
+    BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH_0_1_5
+} from "../src/generated/0_1_5/SaltReceiptVault.sol";
+import {
+    DEPLOYED_ADDRESS as SALT_RECEIPT_0_1_5,
+    BYTECODE_HASH as SALT_RECEIPT_CODEHASH_0_1_5
+} from "../src/generated/0_1_5/SaltReceipt.sol";
 import {LibSaltTokenConfig, TokenConfig} from "../src/lib/LibSaltTokenConfig.sol";
 import {LibSaltTokenParams} from "../src/lib/LibSaltTokenParams.sol";
 import {LibSaltTokenProxy} from "../src/generated/LibSaltTokenProxy.sol";
@@ -82,8 +88,8 @@ contract Build is BuildScript, SaltDeploySuites {
             two(
                 CONFIG_REGISTRY_ADDRESS,
                 CONFIG_REGISTRY_CODEHASH,
-                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-                LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_CODEHASH
+                SALT_RECEIPT_VAULT_0_1_5,
+                SALT_RECEIPT_VAULT_CODEHASH_0_1_5
             ),
             d.networks
         );
@@ -92,12 +98,7 @@ contract Build is BuildScript, SaltDeploySuites {
             "SALT_RECEIPT_BEACON",
             RECEIPT_BEACON,
             RECEIPT_BEACON_PATH,
-            two(
-                CONFIG_REGISTRY_ADDRESS,
-                CONFIG_REGISTRY_CODEHASH,
-                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS,
-                LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_CODEHASH
-            ),
+            two(CONFIG_REGISTRY_ADDRESS, CONFIG_REGISTRY_CODEHASH, SALT_RECEIPT_0_1_5, SALT_RECEIPT_CODEHASH_0_1_5),
             d.networks
         );
         contracts[4] = zoltuContract(
@@ -278,7 +279,7 @@ contract Build is BuildScript, SaltDeploySuites {
             }
         }
 
-        writeTokenProxy(d.networks[0], LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
+        writeTokenProxy(LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
 
         for (uint256 i = 0; i < contracts.length; i++) {
             if (bytes(contracts[i].unanchorableReason).length > 0) {
@@ -305,10 +306,7 @@ contract Build is BuildScript, SaltDeploySuites {
 
     /// Deploys the released implementations the beacons wrap where they differ from the candidates.
     function deployBeaconImplementations(DeployDeclaration memory d) internal {
-        address[2] memory implementations = [
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS,
-            LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS
-        ];
+        address[2] memory implementations = [SALT_RECEIPT_VAULT_0_1_5, SALT_RECEIPT_0_1_5];
         address[2] memory candidates = [
             LibRainDeploy.zoltuAddress(vm.getCode(RECEIPT_VAULT_PATH)),
             LibRainDeploy.zoltuAddress(vm.getCode(RECEIPT_PATH))
@@ -329,14 +327,12 @@ contract Build is BuildScript, SaltDeploySuites {
     }
 
     /// The vault beacon is at one address on every network, so the token proxy has one runtime code.
-    function writeTokenProxy(string memory network, uint256[] memory chainIds) internal {
+    function writeTokenProxy(uint256[] memory chainIds) internal {
         bytes memory code = LibRainDeployRegistryBeaconProxy.registryBeaconProxyRuntimeCodeOnNetwork(
             Vm(address(vm)),
             LibSaltTokenParams.tokenParam(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds, hex"00"),
-            network,
             chainIds[0],
-            LibSaltTokenParams.tokenDependencies(),
-            LibSaltReceiptVaultDeploy.SALT_RECEIPT_VAULT_DEPLOYED_ADDRESS.code
+            SALT_RECEIPT_VAULT_0_1_5.code
         );
         vm.writeFile(
             SALT_TOKEN_PROXY_PATH,

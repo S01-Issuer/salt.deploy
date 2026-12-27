@@ -64,6 +64,14 @@ import {
     DEPENDENCIES as SaltReceiptBeacon_0_1_5_DEPENDENCIES
 } from "./0_1_5/SaltReceiptBeacon.sol";
 
+import {
+    DEPLOYED_ADDRESS as SaltReceiptBeacon_0_1_6_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as SaltReceiptBeacon_0_1_6_BYTECODE_HASH,
+    CREATION_CODE as SaltReceiptBeacon_0_1_6_CREATION_CODE,
+    RUNTIME_CODE as SaltReceiptBeacon_0_1_6_RUNTIME_CODE,
+    DEPENDENCY_HASHES as SaltReceiptBeacon_0_1_6_DEPENDENCY_HASHES
+} from "./0_1_6/SaltReceiptBeacon.sol";
+
 /// @title LibSaltReceiptBeaconReleased
 /// @notice Every frozen release of `SaltReceiptBeacon`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -85,7 +93,7 @@ library LibSaltReceiptBeaconReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](6);
+        DeploySuite[] memory suites = new DeploySuite[](7);
         suites[0] = DeploySuite({
             suite: "salt-receipt-beacon@0_1_0",
             creationCode: LazyBytes(creationCode, 0),
@@ -158,6 +166,18 @@ library LibSaltReceiptBeaconReleased {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[6] = DeploySuite({
+            suite: "salt-receipt-beacon@0_1_6",
+            creationCode: LazyBytes(creationCode, 6),
+            storedDeployedAddress: SaltReceiptBeacon_0_1_6_DEPLOYED_ADDRESS,
+            storedBytecodeHash: SaltReceiptBeacon_0_1_6_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 6),
+            artifactPath: "src/concrete/SaltReceiptBeacon.sol:SaltReceiptBeacon",
+            dependencies: LazyDependencies(dependencies, 6),
+            mechanismData: LazyBytes(mechanismData, 6),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -168,6 +188,7 @@ library LibSaltReceiptBeaconReleased {
         if (i == 3) return SaltReceiptBeacon_0_1_3_CREATION_CODE;
         if (i == 4) return SaltReceiptBeacon_0_1_4_CREATION_CODE;
         if (i == 5) return SaltReceiptBeacon_0_1_5_CREATION_CODE;
+        if (i == 6) return SaltReceiptBeacon_0_1_6_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -178,6 +199,7 @@ library LibSaltReceiptBeaconReleased {
         if (i == 3) return SaltReceiptBeacon_0_1_3_RUNTIME_CODE;
         if (i == 4) return SaltReceiptBeacon_0_1_4_RUNTIME_CODE;
         if (i == 5) return SaltReceiptBeacon_0_1_5_RUNTIME_CODE;
+        if (i == 6) return SaltReceiptBeacon_0_1_6_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -188,6 +210,7 @@ library LibSaltReceiptBeaconReleased {
         if (i == 3) return LibRainDeploy.decodedDependencies(SaltReceiptBeacon_0_1_3_DEPENDENCIES);
         if (i == 4) return LibRainDeploy.decodedDependencies(SaltReceiptBeacon_0_1_4_DEPENDENCIES);
         if (i == 5) return LibRainDeploy.decodedDependencies(SaltReceiptBeacon_0_1_5_DEPENDENCIES);
+        if (i == 6) return LibRainDeploy.decodedDependencyHashes(SaltReceiptBeacon_0_1_6_DEPENDENCY_HASHES);
         revert LazyKeyOutOfRange(i);
     }
 
@@ -198,6 +221,7 @@ library LibSaltReceiptBeaconReleased {
         if (i == 3) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 4) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 5) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 6) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 

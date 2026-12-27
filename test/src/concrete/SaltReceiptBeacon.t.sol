@@ -5,13 +5,13 @@ pragma solidity =0.8.25;
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
 import {SaltReceiptBeacon} from "../../../src/concrete/SaltReceiptBeacon.sol";
-import {LibSaltReceiptDeploy} from "../../../src/generated/LibSaltReceiptDeploy.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_0_1_5} from "../../../src/generated/0_1_5/SaltReceipt.sol";
 import {RUNTIME_CODE as SALT_RECEIPT_RUNTIME_CODE} from "../../../src/generated/candidate/SaltReceipt.sol";
 import {LibTestDeploy} from "../../lib/LibTestDeploy.sol";
 
 contract SaltReceiptBeaconTest is Test {
-    /// The receipt beacon serves the SALT receipt and is owned by the address the root authority binds as the
-    /// beacon initial owner.
+    /// The receipt beacon serves the receipt released at 0.1.5 and is owned by the address the root authority binds as
+    /// the beacon initial owner.
     function testReceiptBeaconServesTheReceiptOwnedByTheBoundOwner() external {
         address owner = makeAddr("owner");
         LibTestDeploy.etchConfigRegistry(vm);
@@ -22,10 +22,10 @@ contract SaltReceiptBeaconTest is Test {
             "address",
             abi.encode(owner)
         );
-        vm.etch(LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS, SALT_RECEIPT_RUNTIME_CODE);
+        vm.etch(SALT_RECEIPT_0_1_5, SALT_RECEIPT_RUNTIME_CODE);
 
         SaltReceiptBeacon beacon = new SaltReceiptBeacon();
-        assertEq(beacon.implementation(), LibSaltReceiptDeploy.SALT_RECEIPT_DEPLOYED_ADDRESS);
+        assertEq(beacon.implementation(), SALT_RECEIPT_0_1_5);
         assertEq(beacon.owner(), owner);
     }
 }

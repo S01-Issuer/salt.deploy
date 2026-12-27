@@ -1,6 +1,6 @@
 [external.package]
 name = "salt-deploy"
-version = "0.1.5"
+version = "0.1.6"
 
 [profile.default]
 src = 'src'
@@ -43,9 +43,9 @@ no_match_contract = "SaltDeploySnapshotTest"
 [dependencies]
 forge-std = "1.17.0"
 "rain-deploy" = "0.1.62"
-"rain-factory" = "0.2.40"
-"rain-factory-deploy" = "0.2.29"
-"rain-vats" = "0.2.44"
+"rain-factory" = "0.2.41"
+"rain-factory-deploy" = "0.2.30"
+"rain-vats" = "0.2.45"
 "rain-metadata" = "0.1.46"
 "rain-sol-codegen" = "0.1.39"
 "rain-string" = "0.3.12"
