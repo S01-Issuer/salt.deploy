@@ -6,7 +6,7 @@ import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {IConfigRegistryV5} from "rain-deploy-0.1.62/src/interface/IConfigRegistryV5.sol";
 import {SupportedNetwork} from "rain-deploy-0.1.62/src/lib/LibRainDeploy.sol";
 import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthority.sol";
-import {NonCanonicalInitialAdmin} from "rain-vats-0.2.44/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
+import {NonCanonicalInitialAdmin} from "rain-vats-0.2.45/src/lib/LibOffchainAssetReceiptVaultInitialAdmin.sol";
 import {AuthoriserInitialAdminMismatch} from "../../script/Deploy.sol";
 import {LibSaltConfig} from "../../src/lib/LibSaltConfig.sol";
 import {LibSafeInvariants} from "s01-governance-0.1.4/src/lib/LibSafeInvariants.sol";

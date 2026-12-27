@@ -7,11 +7,11 @@ import {LibRegistryAuthority} from "rain-deploy-0.1.62/src/lib/LibRegistryAuthor
 import {
     RegistryBeaconOnNetwork,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.40/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.41/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.30/src/generated/0_2_5/CloneFactory.sol";
 import {
     DEPLOYED_ADDRESS as CONFIG_REGISTRY_ADDRESS,
     BYTECODE_HASH as CONFIG_REGISTRY_CODEHASH
@@ -19,15 +19,12 @@ import {
 import {
     OFFCHAIN_ASSET_RECEIPT_VAULT_CONFIG_V4_TAG,
     OffchainAssetReceiptVaultConfigV4
-} from "rain-vats-0.2.44/src/interface/IOffchainAssetReceiptVaultV2.sol";
+} from "rain-vats-0.2.45/src/interface/IOffchainAssetReceiptVaultV2.sol";
 import {
     DEPLOYED_ADDRESS as SALT_AUTHORIZER_CLONE_ADDRESS,
     BYTECODE_HASH as SALT_AUTHORIZER_CLONE_CODEHASH
 } from "../generated/candidate/SaltAuthorizerClone.sol";
-import {
-    DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5,
-    BYTECODE_HASH as SALT_RECEIPT_VAULT_CODEHASH_0_1_5
-} from "../generated/0_1_5/SaltReceiptVault.sol";
+import {DEPLOYED_ADDRESS as SALT_RECEIPT_VAULT_0_1_5} from "../generated/0_1_5/SaltReceiptVault.sol";
 import {LibSaltReceiptVaultBeaconDeploy} from "../generated/LibSaltReceiptVaultBeaconDeploy.sol";
 import {LibSaltReceiptBeaconDeploy} from "../generated/LibSaltReceiptBeaconDeploy.sol";
 import {LibSaltBeaconPerNetwork} from "./LibSaltBeaconPerNetwork.sol";
@@ -59,7 +56,7 @@ library LibSaltTokenParams {
     }
 
     /// @notice The vault beacon is Zoltu-deployed, so it is at one address with one code hash on every network.
-    /// It serves the vault released at 0.1.5 until an upgrade.
+    /// The build and a local deploy have it serve the vault released at 0.1.5.
     /// @param chainIds The networks.
     /// @param proxyRuntimeCode The token proxy's runtime code.
     function tokenBeaconPerNetwork(uint256[] memory chainIds, bytes memory proxyRuntimeCode)
@@ -94,10 +91,9 @@ library LibSaltTokenParams {
     }
 
     /// @notice What the token's `initialize` calls: the factory and registry, the receipt beacon it binds the receipt
-    /// to, the authoriser clone the RBAC binding names, the vault beacon it binds, and the vault implementation that
-    /// beacon points at.
+    /// to, the authoriser clone the RBAC binding names, and the vault beacon it binds.
     function tokenDependencies() internal pure returns (NetworkDependency[] memory) {
-        DeployDependency[] memory dependencies = new DeployDependency[](6);
+        DeployDependency[] memory dependencies = new DeployDependency[](5);
         dependencies[0] = DeployDependency({deployedAddress: CLONE_FACTORY_ADDRESS, codeHash: CLONE_FACTORY_CODEHASH});
         dependencies[1] =
             DeployDependency({deployedAddress: CONFIG_REGISTRY_ADDRESS, codeHash: CONFIG_REGISTRY_CODEHASH});
@@ -108,9 +104,7 @@ library LibSaltTokenParams {
         dependencies[3] = DeployDependency({
             deployedAddress: SALT_AUTHORIZER_CLONE_ADDRESS, codeHash: SALT_AUTHORIZER_CLONE_CODEHASH
         });
-        dependencies[4] =
-            DeployDependency({deployedAddress: SALT_RECEIPT_VAULT_0_1_5, codeHash: SALT_RECEIPT_VAULT_CODEHASH_0_1_5});
-        dependencies[5] = DeployDependency({
+        dependencies[4] = DeployDependency({
             deployedAddress: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_ADDRESS,
             codeHash: LibSaltReceiptVaultBeaconDeploy.SALT_RECEIPT_VAULT_BEACON_DEPLOYED_CODEHASH
         });

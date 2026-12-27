@@ -21,20 +21,20 @@ import {
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDRESS,
     BYTECODE_HASH as CLONE_FACTORY_CODEHASH
-} from "rain-factory-deploy-0.2.29/src/generated/0_2_5/CloneFactory.sol";
+} from "rain-factory-deploy-0.2.30/src/generated/0_2_5/CloneFactory.sol";
 import {
     CLONE_UNANCHORABLE_REASON,
     CloneDeploy,
     LibRainDeployClone
-} from "rain-factory-0.2.40/src/lib/LibRainDeployClone.sol";
-import {LibRainDeployCloneBuild} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneBuild.sol";
-import {LibRainDeployCloneMechanism} from "rain-factory-0.2.40/src/lib/LibRainDeployCloneMechanism.sol";
+} from "rain-factory-0.2.41/src/lib/LibRainDeployClone.sol";
+import {LibRainDeployCloneBuild} from "rain-factory-0.2.41/src/lib/LibRainDeployCloneBuild.sol";
+import {LibRainDeployCloneMechanism} from "rain-factory-0.2.41/src/lib/LibRainDeployCloneMechanism.sol";
 import {
     LibRainDeployRegistryBeaconProxy,
     REGISTRY_BEACON_PROXY_UNANCHORABLE_REASON,
     RegistryBeaconProxyDeploy,
     RegistryBeaconProxyParams
-} from "rain-factory-0.2.40/src/lib/LibRainDeployRegistryBeaconProxy.sol";
+} from "rain-factory-0.2.41/src/lib/LibRainDeployRegistryBeaconProxy.sol";
 import {SaltDeploySuites} from "../src/abstract/SaltDeploySuites.sol";
 import {LibSaltAuthoriserClone, SALT_AUTHORISER_CLONE_SALT} from "../src/lib/LibSaltAuthoriserClone.sol";
 import {LibSaltConfig} from "../src/lib/LibSaltConfig.sol";
@@ -279,7 +279,7 @@ contract Build is BuildScript, SaltDeploySuites {
             }
         }
 
-        writeTokenProxy(d.networks[0], LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
+        writeTokenProxy(LibRainDeploy.networkChainIds(LibRainDeploy.declaredNetworkConfigs(d.networks)));
 
         for (uint256 i = 0; i < contracts.length; i++) {
             if (bytes(contracts[i].unanchorableReason).length > 0) {
@@ -327,13 +327,11 @@ contract Build is BuildScript, SaltDeploySuites {
     }
 
     /// The vault beacon is at one address on every network, so the token proxy has one runtime code.
-    function writeTokenProxy(string memory network, uint256[] memory chainIds) internal {
+    function writeTokenProxy(uint256[] memory chainIds) internal {
         bytes memory code = LibRainDeployRegistryBeaconProxy.registryBeaconProxyRuntimeCodeOnNetwork(
             Vm(address(vm)),
             LibSaltTokenParams.tokenParam(LibSaltTokenConfig.saltTokenConfigs()[0], chainIds, hex"00"),
-            network,
             chainIds[0],
-            LibSaltTokenParams.tokenDependencies(),
             SALT_RECEIPT_VAULT_0_1_5.code
         );
         vm.writeFile(
